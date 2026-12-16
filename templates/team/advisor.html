@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="split wrap drafting advisor">
+  <div>
+    <p class="tag">{{ advisor.role }}</p>
+    <h1 class="display">{{ advisor.title }}</h1>
+    <p>{{ advisor.role }}, {{ site.title }}<br>{{ site.location }}</p>
+    {% if advisor.description %}<p>{{ advisor.description }}</p>{% endif %}
+    <a class="textlink" href="{% url 'core:team' %}">Meet our team ↗</a>
+  </div>
+  {% if advisor.asset %}{% include "parts/image.html" with image=advisor %}{% else %}<div class="monogram" aria-hidden="true">{{ advisor.initials }}</div>{% endif %}
+</div>
+{% endblock %}

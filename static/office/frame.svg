@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" fill="none" stroke="#71d5cc">
+<defs><path id="slab" d="M38 95 248 15 403 78 193 158Z M38 95v5l155 63 210-80v-5M193 158v5"/></defs>
+<g opacity=".38" stroke-width=".7"><path d="M38 0v200M248 0v200M403 0v200M193 0v200M0 110 290 0M0 80l310 120M445 62 85 200M210 0l230 92"/><use href="#slab" y="76"/><use href="#slab" y="38"/></g>
+<path d="M38 100v76M90 121v76M141 142v76M193 163v76M245 143v76M298 123v76M350 103v76M403 83v76M248 20v76" opacity=".65"/>
+<use href="#slab"/><path stroke="#ff8747" stroke-width="2" d="M193 158 403 78"/><circle cx="193" cy="158" r="3" fill="#ff8747" stroke="none"/></svg>

@@ -1,0 +1,6 @@
+{% if image.asset %}
+<figure class="study">
+  {% include 'parts/image.html' with sizes="100vw" priority=priority %}
+  {% if image.image_credit %}<figcaption>{{ image.image_credit }}</figcaption>{% endif %}
+</figure>
+{% endif %}

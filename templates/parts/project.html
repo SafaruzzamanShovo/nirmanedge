@@ -1,0 +1,16 @@
+{% for item in projects %}
+<article class="split feature">
+  {% if item.gallery %}<a class="cover" href="{% url 'core:project' item.slug %}" aria-label="View {{ item.title }} project">
+    {% include "parts/image.html" with image=item.gallery.0 preview=True %}
+    {% if item.gallery.0.bundled_image == "p5" and not item.gallery.0.image %}
+      {% include "parts/elevation.html" %}
+    {% endif %}
+  </a>{% endif %}
+  <div>
+    <p class="tag">{{ item.get_status_display }} · {{ item.year }}</p>
+    <h2 class="display">{{ item.title }}</h2>
+    <p>{{ item.location }}</p>
+    <a class="textlink" href="{% url 'core:project' item.slug %}">View {% if item.status == 'proposed' %}proposal{% else %}project{% endif %} ↗</a>
+  </div>
+</article>
+{% empty %}<p class="wrap">No matching projects.</p>{% endfor %}

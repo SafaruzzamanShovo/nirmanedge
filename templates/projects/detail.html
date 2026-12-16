@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include 'parts/intro.html' with label=project.get_status_display heading=project.title lead=project.description %}
+<div class="project-meta">
+  <p>{{ project.location }} · {{ project.year }}{% if project.category %} · {{ project.category }}{% endif %}</p>
+  {% if project.public_client %}<p>Client · {{ project.public_client }}</p>{% endif %}
+  {% if project.project_type %}<p>Project type · {{ project.project_type }}</p>{% endif %}
+  {% if project.design_scope %}<p>Design scope · {{ project.design_scope }}</p>{% endif %}
+  {% for service in project.public_services %}<a class="textlink" href="{% url 'core:service' service.slug %}">{{ service.title }} ↗</a>{% endfor %}
+</div>
+<div class="gallery wrap">
+  {% for image in project.gallery %}
+  <figure>
+    <a href="{{ image.image_url }}" data-caption="{{ image.title }}" aria-label="Enlarge {{ image.title }}">
+      {% include 'parts/image.html' with preview=True priority=forloop.first sizes="(max-width: 640px) 90vw, 45vw" %}
+    </a>
+    <figcaption>{{ forloop.counter|stringformat:"02d" }} / {{ image.title }} · {{ project.get_status_display }}{% if image.image_credit %} · {{ image.image_credit }}{% endif %}</figcaption>
+  </figure>
+  {% empty %}<p>No images available.</p>{% endfor %}
+</div>
+<dialog aria-label="{{ project.title }} gallery">
+  <div class="bar"><strong>{{ project.title }} · {{ project.get_status_display }}</strong><button aria-label="Close gallery" autofocus>×</button></div>
+  <img alt="">
+  <div class="bar"><button aria-label="Previous image">←</button><span aria-live="polite"></span><button aria-label="Next image">→</button></div>
+</dialog>
+{% endblock %}

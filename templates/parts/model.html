@@ -1,0 +1,60 @@
+<svg viewBox="0 0 800 650" aria-labelledby="model-title">
+  <title id="model-title">Illustrative axonometric drawing of a building with four levels, glazing and a projecting roof</title>
+  <defs>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#122d49"/>
+      <stop offset=".65" stop-color="#608da4"/>
+      <stop offset="1" stop-color="#dab78d"/>
+    </linearGradient>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V5" stroke="#8fe0fd" stroke-opacity=".4"/>
+    </pattern>
+    <g id="bay" stroke-width="1">
+      <path class="window" fill="var(--glass)" d="M0 0H80V58H0Z"/>
+      <path d="M4 55V3H76V55ZM20 3V55M40 3V55M60 3V55M4 45H76"/>
+      <path class="column" fill="var(--pillar)" d="M0 0H6V58H0Z"/>
+    </g>
+    <g id="wall">
+      <use href="#bay"/><use href="#bay" x="80"/><use href="#bay" x="160"/><use href="#bay" x="240"/>
+      <path class="column" fill="var(--pillar)" d="M314 0h6v58h-6Z"/>
+    </g>
+    <g id="slab">
+      <path class="roof" fill="var(--roof)" d="M60 186 400 33 740 186 400 339Z"/>
+      <path class="fascia" fill="var(--edge)" d="M60 186 400 339 740 186v11L400 350 60 197Z"/>
+      <path d="M60 194 400 347 740 194M400 339V350"/>
+    </g>
+    <g id="level">
+      <use href="#wall" transform="matrix(1 .45 0 1 80 207)"/>
+      <use href="#wall" transform="matrix(1 -.45 0 1 400 351)"/>
+      <path class="screen" fill="var(--screen)" d="M96 214 176 250V308L96 272Z"/>
+      <path d="M96 214 176 250V308L96 272Z" fill="url(#hatch)"/>
+      <use href="#slab"/>
+    </g>
+  </defs>
+  <g stroke="#7fc7e9" stroke-width=".9" fill="none">
+    <g opacity=".55" stroke-dasharray="6 5">
+      <path d="M60 122V510M400 8V640M740 122V510M15 166 785 512M15 512 785 166M15 438 450 634M350 634 785 438"/>
+      <path d="M34 178 387 19M413 19 766 178M41 464V176M759 464V176"/>
+    </g>
+    <use href="#slab" y="272"/>
+    <use href="#level" y="204"/>
+    <use href="#level" y="136"/>
+    <use href="#level" y="68"/>
+    <use href="#level"/>
+    <path d="M78 186 400 41 722 186 400 331ZM85 189 400 48 715 189M400 41V48"/>
+    <path stroke-width=".65" opacity=".7" d="M160 149 482 294M240 113 562 258M320 77 642 222M160 223 482 78M240 259 562 114M320 295 642 150"/>
+    <path class="fascia" fill="var(--edge)" d="M301 147 401 102 484 139V162L384 207 301 170Z"/>
+    <path d="M301 147 384 184 484 139M384 184V207M323 147 400 112 462 139 384 174Z"/>
+    <path stroke="#56efe6" d="M292 225 172 85H68M584 323 700 145V109H773M248 477 145 550H41"/>
+    <g class="notes" fill="#96fff0" stroke="none" font-family="monospace" font-size="16">
+      <text x="68" y="75">A / ROOF</text><text x="772" y="99" text-anchor="end">B / GLAZING</text><text x="41" y="540">C / SLAB</text>
+    </g>
+    <g class="markers" fill="#071e35" stroke="#7dffed" stroke-width="2">
+      <g transform="translate(292 225)" aria-label="Roof" data-note="A / Roof — A projecting edge shades the glazing below."></g>
+      <g transform="translate(584 323)" aria-label="Glazing" data-note="B / Glazing — Vertical frames divide each bay into panes."></g>
+      <g transform="translate(248 477)" aria-label="Slab" data-note="C / Slab — The exposed floor edge traces the building perimeter."></g>
+    </g>
+  </g>
+</svg>
+{% load static %}
+<script defer src="{% static 'drawing.js' %}"></script>

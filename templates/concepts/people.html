@@ -1,0 +1,17 @@
+<section id="people">
+  <h2>People</h2>
+  <div>
+    <h3 class="label">Advisor</h3>
+    <p class="headline">Sharifullah Ahmed</p>
+    <p>Geotechnical engineering</p>
+    <h3 class="label">Team</h3>
+    <dl>{% for name, role in team %}<div><dt>{{ name }}</dt><dd>{{ role }}</dd></div>{% endfor %}</dl>
+  </div>
+</section>
+<section id="why">
+  <h2>Why choose us</h2>
+  <div>
+    <p class="headline">One brief, several disciplines.</p>
+    <p>A floor plan raises questions about the ground beneath it, the structure above it and the services running through it. Our team brings structural, mechanical and electrical perspectives to those decisions.</p>
+  </div>
+</section>

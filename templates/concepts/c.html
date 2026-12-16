@@ -1,0 +1,24 @@
+{% extends "concepts/base.html" %}
+{% block hero %}
+<div class="blueprint">
+  <div>
+    <p class="label">Cumilla / Bangladesh</p>
+    <h1>Structure<br>in <em>focus.</em></h1>
+    <a class="explore" href="#services">Explore services <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure>
+    {% include "concepts/model.html" %}
+    <figcaption>
+      <span>Fig. 01 / Illustrative model</span>
+      <button hidden aria-pressed="false">Reveal building</button>
+    </figcaption>
+    <p id="note" aria-live="polite">Select a marker to inspect the drawing.</p>
+  </figure>
+</div>
+{% endblock %}
+{% block body %}
+{% include 'concepts/services.html' %}
+{% include 'concepts/practice.html' %}
+{% include 'concepts/project.html' %}
+{% include 'concepts/people.html' %}
+{% endblock %}

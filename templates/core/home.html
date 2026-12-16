@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block layout %}home{% endblock %}
+{% block content %}
+<div class="cinema">
+  {% for image in studies %}
+  <div class="slide{% if forloop.first %} active{% endif %}" aria-hidden="true" data-caption="{{ image.image_credit }}{% if image.image_credit %} · {% endif %}{{ image.title }}">
+    {% if not forloop.first %}<template>{% endif %}
+    {% include 'parts/image.html' with priority=forloop.first sizes="100vw" %}
+    {% if not forloop.first %}</template>{% endif %}
+  </div>
+  {% endfor %}
+  <div class="hero-copy">
+    <p class="tag">{{ site.location }}</p>
+    <h1>{{ site.headline }}<br><em>{{ site.emphasis }}</em><span class="dot">.</span></h1>
+    <a href="#expertise" class="explore">Explore our services <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="rail">
+    <div class="controls" hidden>
+      <button aria-label="Previous study">←</button><button aria-label="Next study">→</button>
+      <span id="count">01</span><i></i>{{ studies|length|stringformat:"02d" }}
+    </div>
+    <small aria-live="polite">{% if studies.0.image_credit %}{{ studies.0.image_credit }} · {% endif %}{{ studies.0.title }}</small>
+  </div>
+</div>
+<section class="wrap pair">
+  <p class="tag">The practice</p>
+  <div>
+    <h2 class="display">{{ site.practice_title }}</h2>
+    <p>{{ site.practice_text }}</p>
+    <a class="textlink" href="{% url 'core:about' %}">About the practice ↗</a>
+  </div>
+</section>
+<section id="expertise" class="wrap split drafting">
+  <div><h2 class="tag">Engineering services</h2>{% include "parts/index.html" %}</div>
+  {% include "parts/drawing.html" %}
+</section>
+{% if projects %}{% include "parts/project.html" %}{% endif %}
+{% if articles %}
+<section class="wrap">
+  <p class="tag">From the blog</p>
+  {% include "parts/articles.html" %}
+</section>
+{% endif %}
+{% endblock %}

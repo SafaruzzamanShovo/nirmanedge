@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "parts/intro.html" with label="People" lead=site.team_intro %}
+{% regroup members by department as groups %}
+{% for group in groups %}
+<section class="wrap pair roster">
+  <h2 class="tag">{{ group.grouper }}</h2>
+  <div>
+    {% for person in group.list %}
+    <article class="person">{% if person.asset %}{% include "parts/image.html" with image=person %}{% else %}<span aria-hidden="true">{{ person.initials }}</span>{% endif %}<div><h3>{{ person.title }}</h3><p>{{ person.role }}</p>{% if person.description %}<p>{{ person.description }}</p>{% endif %}</div></article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% if advisor %}<section class="wrap pair drafting">
+  <h2 class="tag">Advisor</h2>
+  <a class="display" href="{% url 'core:advisor' %}">{{ advisor.title }} ↗</a>
+</section>
+{% endif %}{% endblock %}

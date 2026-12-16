@@ -1,0 +1,27 @@
+{% extends "concepts/base.html" %}
+{% load static %}
+{% block hero %}
+<div class="cinema">
+  <img src="{% static 'concepts/dusk.png' %}" alt="" fetchpriority="high">
+  <img src="{% static 'concepts/concrete.png' %}" alt="">
+  <div>
+    <p class="label">Cumilla, Bangladesh</p>
+    <h1>Engineering<br><em>that endures</em><b>.</b></h1>
+    <a class="explore" href="#services">Explore our services <span aria-hidden="true">↓</span></a>
+  </div>
+  <aside>
+    <div class="pager" hidden>
+      <button aria-label="Previous image">←</button>
+      <button aria-label="Next image">→</button>
+      <span id="counter">01</span><i></i>02
+    </div>
+    <small aria-live="polite">Temporary AI study · Dusk</small>
+  </aside>
+</div>
+{% endblock %}
+{% block body %}
+{% include 'concepts/practice.html' %}
+{% include 'concepts/services.html' %}
+{% include 'concepts/project.html' %}
+{% include 'concepts/people.html' %}
+{% endblock %}

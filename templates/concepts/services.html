@@ -1,0 +1,22 @@
+{% load static %}
+<section id="services">
+  <div>
+    <h2>Engineering services</h2>
+    {% if variant == 'a' %}
+    <figure>
+      <img src="{% static 'concepts/concrete.png' %}" alt="" loading="lazy">
+      <figcaption>Façade detail · Temporary AI study</figcaption>
+    </figure>
+    {% elif variant == 'b' %}
+    <button class="sort" hidden>Sort A–Z ↓</button>
+    {% endif %}
+  </div>
+  <div id="list">
+    {% for name, description in services %}
+    <details>
+      <summary><small>{{ forloop.counter|stringformat:"02d" }}</small>{{ name }}</summary>
+      <p>{{ description }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>

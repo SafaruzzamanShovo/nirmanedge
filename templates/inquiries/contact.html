@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+{% if consultation %}
+  {% include 'parts/intro.html' with label="Contact" heading=title %}
+{% else %}
+  {% include 'parts/intro.html' with label="Contact" heading=site.contact_heading %}
+{% endif %}
+<div class="split wrap contact">
+  <address>
+    <h2 class="tag">Office</h2>
+    <p>{{ site.address }}</p>
+    <h2 class="tag">Call or write</h2>
+    {% for phone in site.phones.splitlines %}<a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a>{% endfor %}
+    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <a href="{{ site.whatsapp }}">WhatsApp ↗</a>
+  </address>
+  <form method="post" action="{{ request.path }}#result" novalidate>
+    {% csrf_token %}
+    {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+    <div id="result" tabindex="-1">
+      {% for message in messages %}<p class="confirmation" role="status">{{ message }}</p>{% endfor %}
+      <h2>{% if consultation %}Request a consultation{% else %}Send an enquiry{% endif %}</h2>
+      <p>We store your details to respond to this request. Please leave out confidential information.</p>
+      {% if consultation %}
+        <a class="textlink" href="{% url 'core:contact' %}">General enquiry ↗</a>
+      {% else %}
+        <a class="textlink" href="{% url 'core:consultation' %}?service={{ form.service.value|default:''|urlencode }}">Request a consultation ↗</a>
+      {% endif %}
+      {% if form.errors %}
+        <div role="alert">
+          <p>Check your details</p>
+          {{ form.non_field_errors }}
+          {% for field in form.visible_fields %}{% if field.errors %}<a class="error" href="#{{ field.id_for_label }}">{{ field.label }} — {{ field.errors.0 }}</a>{% endif %}{% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    {% for field in form.visible_fields %}
+      <div class="field">
+        {{ field.label_tag }}
+        {% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
+        {{ field }}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <button class="solid" type="submit">{% if consultation %}Request consultation{% else %}Send enquiry{% endif %} →</button>
+  </form>
+</div>
+{% endblock %}

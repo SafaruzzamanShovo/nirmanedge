@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "parts/intro.html" with label="Project guides" %}
+{% include 'parts/search.html' %}
+<section class="wrap">{% include "parts/articles.html" %}</section>
+{% include 'parts/pagination.html' %}
+{% endblock %}

@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-16",
+  "language": "en",
+  "sources": [
+    {
+      "id": "brief",
+      "file": "AGENTS.md",
+      "section": "Owner brief, 2026-12-16"
+    },
+    {
+      "id": "home",
+      "url": "https://nirmanedge.bd/",
+      "http_status": 200,
+      "title": "NirmanEdge - Home",
+      "proposed_path": "/",
+      "question": "Who is NirmanEdge?"
+    },
+    {
+      "id": "about",
+      "url": "https://nirmanedge.bd/about",
+      "http_status": 200,
+      "title": "NirmanEdge - About Us",
+      "proposed_path": "/about",
+      "question": "Who advises and works with the firm?"
+    },
+    {
+      "id": "services",
+      "url": "https://nirmanedge.bd/services",
+      "http_status": 200,
+      "title": "NirmanEdge - Services",
+      "proposed_path": "/services",
+      "question": "What can I commission?"
+    },
+    {
+      "id": "projects",
+      "url": "https://nirmanedge.bd/project",
+      "http_status": 200,
+      "title": "NirmanEdge - Projects",
+      "proposed_path": "/project",
+      "question": "Which projects are documented?"
+    },
+    {
+      "id": "why",
+      "url": "https://nirmanedge.bd/why-us",
+      "http_status": 200,
+      "title": "NirmanEdge - Why Us",
+      "proposed_path": "/why-us",
+      "question": "What evidence supports the claims?"
+    },
+    {
+      "id": "contact",
+      "url": "https://nirmanedge.bd/contact-us",
+      "http_status": 200,
+      "title": "NirmanEdge - Contact Us",
+      "proposed_path": "/contact-us",
+      "question": "How can I reach the office?"
+    },
+    {
+      "id": "kamal",
+      "url": "https://nirmanedge.bd/project/kamal-palace",
+      "http_status": 200,
+      "title": "NirmanEdge - Projects",
+      "proposed_path": "/project/kamal-palace",
+      "question": "What was proposed for Kamal Palace?"
+    }
+  ],
+  "local_asset_directories": [
+    {
+      "path": "brand-assets/logo",
+      "file_count": 0
+    },
+    {
+      "path": "brand-assets/logo/advisor",
+      "file_count": 0
+    },
+    {
+      "path": "brand-assets/logo/advisor/team",
+      "file_count": 0
+    },
+    {
+      "path": "brand-assets/logo/advisor/team/projects",
+      "file_count": 0
+    },
+    {
+      "path": "brand-assets/logo/advisor/team/projects/architectural-renders",
+      "file_count": 0
+    },
+    {
+      "path": "brand-assets/logo/advisor/team/projects/architectural-renders/office",
+      "file_count": 0
+    },
+    {
+      "path": "brand-assets/logo/advisor/team/projects/architectural-renders/office/company-profile",
+      "file_count": 0
+    },
+    {
+      "path": "brand-assets/logo/advisor/team/projects/architectural-renders/office/company-profile/design-reference",
+      "file_count": 0
+    }
+  ],
+  "publication_decisions": {
+    "date": "2026-12-16",
+    "reviewer": "Owner",
+    "scope": "NirmanEdge website",
+    "approved_fields": {
+      "person-1": [
+        "name",
+        "role"
+      ],
+      "person-2": [
+        "name",
+        "role"
+      ],
+      "person-3": [
+        "name",
+        "role"
+      ],
+      "person-4": [
+        "name",
+        "role"
+      ],
+      "person-5": [
+        "name",
+        "role"
+      ],
+      "person-6": [
+        "name",
+        "role"
+      ],
+      "person-7": [
+        "name",
+        "role"
+      ],
+      "person-8": [
+        "name",
+        "role"
+      ],
+      "advisor": [
+        "name"
+      ],
+      "kamal-palace": [
+        "proposed_copy",
+        "status",
+        "name",
+        "project_year",
+        "source_location"
+      ],
+      "phone-1": [
+        "value",
+        "normalized"
+      ],
+      "phone-2": [
+        "value",
+        "normalized"
+      ],
+      "phone-3": [
+        "value",
+        "normalized"
+      ],
+      "office": [
+        "value"
+      ],
+      "email": [
+        "value"
+      ],
+      "whatsapp": [
+        "value",
+        "href"
+      ],
+      "asset-kamal-1": [
+        "website republication of images"
+      ],
+      "asset-kamal-2": [
+        "website republication of images"
+      ],
+      "asset-kamal-3": [
+        "website republication of images"
+      ],
+      "asset-kamal-4": [
+        "website republication of images"
+      ],
+      "asset-kamal-5": [
+        "website republication of images"
+      ]
+    },
+    "policy": "All other fields retain their audit status. Do not import whole records as published."
+  },
+  "records": [
+    {"id":"company","kind":"organization","source_ids":["brief"],"evidence":"owner_confirmed","publication_status":"hold","fields":{"name":"NirmanEdge Engineering Consultants","business":"Engineering consultancy","location":"Cumilla, Bangladesh","website":"https://nirmanedge.bd/"},"proposed_copy":"NirmanEdge Engineering Consultants is an engineering consultancy based in Cumilla, Bangladesh."},
+    {"id":"intro","kind":"introduction","source_ids":["home","about"],"evidence":"site_reported","publication_status":"hold","fields":{"themes":["Design awareness","Safe, functional buildings","Long-term value","Engineering and architectural collaboration"],"unverified_affiliations":["BUET","CUET"]},"proposed_copy":"Our engineers and designers work together to plan buildings around safety, everyday use and long-term value."},
+    {"id":"cta-name","kind":"identity_variant","source_ids":["home","about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"NirmanEdge Engineering Solution","placement":"Call to action"},"proposed_copy":null},
+    {"id":"footer-name","kind":"identity_variant","source_ids":["home","about","services","projects","why","contact","kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"NirmanEdge Ltd.","placement":"Copyright notice","year":2026},"proposed_copy":null},
+    {"id":"value-precision","kind":"value","source_ids":["home","about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Precision"},"proposed_copy":"Plan accurately and check technical details."},
+    {"id":"value-quality","kind":"value","source_ids":["home","about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Quality"},"proposed_copy":"Check the quality of work at each stage."},
+    {"id":"value-reliability","kind":"value","source_ids":["home","about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Reliability"},"proposed_copy":"Take responsibility for commitments."},
+    {"id":"value-safety","kind":"value","source_ids":["home","about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Safety"},"proposed_copy":"Consider the safety of people and sites throughout the work."},
+    {"id":"claim-1","kind":"marketing_claim","source_ids":["home","about","why"],"evidence":"site_reported","publication_status":"hold","fields":{"topic":"Team experience","substantiation":null},"proposed_copy":null},
+    {"id":"claim-2","kind":"marketing_claim","source_ids":["home","about","why"],"evidence":"site_reported","publication_status":"hold","fields":{"topic":"Survey equipment","substantiation":null},"proposed_copy":null},
+    {"id":"claim-3","kind":"marketing_claim","source_ids":["home","about","why"],"evidence":"site_reported","publication_status":"hold","fields":{"topic":"Delivery schedules","substantiation":null},"proposed_copy":null},
+    {"id":"claim-4","kind":"marketing_claim","source_ids":["home","about","why"],"evidence":"site_reported","publication_status":"hold","fields":{"topic":"Quality assurance","substantiation":null},"proposed_copy":null},
+    {"id":"claim-5","kind":"marketing_claim","source_ids":["home","about","why"],"evidence":"site_reported","publication_status":"hold","fields":{"topic":"Infrastructure expertise","substantiation":null},"proposed_copy":null},
+    {"id":"claim-6","kind":"marketing_claim","source_ids":["home","about","why"],"evidence":"site_reported","publication_status":"hold","fields":{"topic":"Support across project stages","substantiation":null},"proposed_copy":null},
+    {"id":"advisor","kind":"advisor","source_ids":["home","about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Sharifullah Ahmed","source_display":"ENGG. DR. SHARIFULLAH AHMED Peng.","role":"Advisor","education":["Ph.D. scholar in geotechnical engineering, BUET","M.Sc. Engg. in geotechnical engineering, BUET. Thesis and publications on ground improvement","M.Sc. Engg. (Structural-Theory Course), BUET","B.Sc. Engg. (Civil), BUET"],"membership_references":["FIEB/13409","MBSGE","Member-BES"],"enlistments":{"RAJUK":"DMINB/CE 230","CDA":"CE/384","RDA":"CE/029","CoxDA":"Engg-0028/17"},"training":["Ground improvement, IGS and NITA, India","Earthquake engineering, NITA, India","Seismology and tectonics, NEIST-CSIR, India","BNBC 2020, Int. Code Co. (ICC) and S.K. Ghosh Associates. Structures, foundations and soil, concrete, steel and construction safety","Earthquake resilience, HBRI, Dhaka","ETABS and SAFE, ESCB, IEB, Dhaka","Green building (LEED)"],"software":["PLAXIS","DEEPSOIL"],"personal_role":"Geotechnical Engineer","personal_assignments":["Dhaka-Chattagram High Speed Railway","Bhanga-Payra Railway","Urban Building Safety Project (JICA)"]},"proposed_copy":"The website lists Sharifullah Ahmed as an advisor and describes his work in geotechnical engineering."},
+    {"id":"group-1","kind":"team_group","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Management","source_heading":"Management Team","roster":"listed"},"proposed_copy":null},
+    {"id":"group-2","kind":"team_group","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Structural","source_heading":"Structural Team","roster":"listed"},"proposed_copy":null},
+    {"id":"group-3","kind":"team_group","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"MEP","source_heading":"MEP Team","roster":"listed"},"proposed_copy":null},
+    {"id":"group-4","kind":"team_group","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Quality Control","source_heading":"Qulity Control Team","roster":"listed"},"proposed_copy":null},
+    {"id":"group-5","kind":"team_group","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Architecture","source_heading":"Architecture Team","roster":"empty"},"proposed_copy":null},
+    {"id":"person-1","kind":"team_member","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Md.Nazmul Shakib","role":"Structural Engineer, Founder & CEO","education":"B.Sc. in Civil Engineering, FEC, DU","group_id":"group-1"},"proposed_copy":null},
+    {"id":"person-2","kind":"team_member","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Shariful Islam Badhon","role":"Managing Director","education":null,"group_id":"group-1"},"proposed_copy":null},
+    {"id":"person-3","kind":"team_member","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Nur Hossain Ridoy","role":"Structural Engineer","education":"M.Sc. in Structural Engineering, MIST","group_id":"group-2"},"proposed_copy":null},
+    {"id":"person-4","kind":"team_member","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Md. Shakib Hossen","role":"Structural Engineer","education":"B.Sc. in Civil Engineering, MEC, DU","group_id":"group-2"},"proposed_copy":null},
+    {"id":"person-5","kind":"team_member","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Gazi Md. Safi Rayhan","role":"Mechanical Engineer","education":"B.Sc. in Mechanical Engineering, CUET","group_id":"group-3"},"proposed_copy":null},
+    {"id":"person-6","kind":"team_member","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Muzahidur Rashid","role":"Electrical Engineer","education":"M.Sc. in EECE, MIST","group_id":"group-3"},"proposed_copy":null},
+    {"id":"person-7","kind":"team_member","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Md Tofayel Ahmed","role":"Quality Control Expert","education":"B.Sc. in Civil Engineering, FEC, DU","group_id":"group-4"},"proposed_copy":null},
+    {"id":"person-8","kind":"team_member","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Md Shahoriar kobir","role":"Quality Control Expert","education":"B.Sc. in Civil Engineering, FEC, DU","group_id":"group-4"},"proposed_copy":null},
+    {"id":"service-1","kind":"service","source_ids":["services"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Structural Design","display_order":1,"standard_claim":"BNBC, edition unspecified"},"proposed_copy":"Design reinforced concrete and steel structures for residential, commercial and industrial buildings."},
+    {"id":"service-2","kind":"service","source_ids":["services"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Architectural Design","display_order":2},"proposed_copy":"Plan layouts, elevations and space use, and prepare building drawings."},
+    {"id":"service-3","kind":"service","source_ids":["services"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Interior Solution","display_order":3},"proposed_copy":"Plan furniture, lighting and finishes for homes, offices and commercial spaces."},
+    {"id":"service-4","kind":"service","source_ids":["services"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Detail Engineering Assessment","display_order":4},"proposed_copy":"Assess construction projects through technical analysis, calculations and documentation."},
+    {"id":"service-5","kind":"service","source_ids":["services"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Project Vetting","display_order":5},"proposed_copy":"Review architectural and structural drawings for compliance, safety and feasibility."},
+    {"id":"service-6","kind":"service","source_ids":["services"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"MEP Design","display_order":6},"proposed_copy":"Plan mechanical, electrical and plumbing systems, including electrical layouts and HVAC."},
+    {"id":"service-7","kind":"service","source_ids":["services"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Soil Investigation","display_order":7},"proposed_copy":"Investigate boreholes, test soil and recommend foundation options."},
+    {"id":"service-8","kind":"service","source_ids":["services"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Land Surveying","display_order":8},"proposed_copy":"Measure sites and carry out digital, topographic and boundary surveys."},
+    {"id":"service-9","kind":"service","source_ids":["services"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Plan Approval","display_order":9},"proposed_copy":"Prepare engineering documents and help with municipal and city corporation plan applications."},
+    {"id":"service-10","kind":"service","source_ids":["services"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Construction Management","display_order":10},"proposed_copy":"Supervise site work, check quality, manage schedules and coordinate contractors."},
+    {"id":"kamal-palace","kind":"project","source_ids":["home","projects","kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"name":"Kamal Palace","status":"proposed","source_location":"Kuchaitoli,Cumilla sadar","project_year":2026,"project_type":null,"description_summary":"Two-unit residential building","client_name":null,"client_disclosure":"Name present on source page. Withheld under customer record policy.","consultancy_role":null,"completion_date":null,"outcome":null},"proposed_copy":"Kamal Palace is a proposed two-unit residential building in Kuchaitoli, Cumilla Sadar. The project page lists 2026."},
+    {"id":"phone-1","kind":"phone","source_ids":["home","about","services","projects","why","contact","kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"value":"+88 01402 536 486","normalized":"+8801402536486"},"proposed_copy":null},
+    {"id":"phone-2","kind":"phone","source_ids":["home","about","services","projects","why","contact","kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"value":"+88 01710 330 386","normalized":"+8801710330386"},"proposed_copy":null},
+    {"id":"phone-3","kind":"phone","source_ids":["home","about","services","projects","why","contact","kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"value":"+88 01521 301 685","normalized":"+8801521301685"},"proposed_copy":null},
+    {"id":"whatsapp","kind":"whatsapp","source_ids":["home","about","services","projects","why","contact","kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"value":"+8801620602180","href":"https://wa.me/8801620602180"},"proposed_copy":null},
+    {"id":"email","kind":"email","source_ids":["home","about","services","projects","why","contact","kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"value":"nirmanedge@gmail.com"},"proposed_copy":null},
+    {"id":"office","kind":"office","source_ids":["home","about","services","projects","why","contact","kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"value":"8/3, Cumilla Heart, Pubali Chattar, Kandirpar, Cumilla"},"proposed_copy":null},
+    {"id":"asset-logo","kind":"asset_reference","source_ids":["home","about","services","projects","why","contact","kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/storage/logo/logo.png","label":"Header and footer logo","related_id":"company","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-secondary","kind":"asset_reference","source_ids":["home","about"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/images/nirman%20another%20version.png","label":"Secondary mark","related_id":"company","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-advisor","kind":"asset_reference","source_ids":["home","about"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/images/team/advisor.png","label":"Advisor portrait slot","related_id":"advisor","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-person-1","kind":"asset_reference","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/storage/teams/1785270857_6a69124996d72.jpeg","label":"Profile slot 1","related_id":"person-1","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-person-2","kind":"asset_reference","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/storage/teams/1785271374_6a69144ec1c6c.jpeg","label":"Profile slot 2","related_id":"person-2","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-person-3","kind":"asset_reference","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/storage/teams/1785271457_6a6914a18f314.jpeg","label":"Profile slot 3","related_id":"person-3","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-person-4","kind":"asset_reference","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/storage/teams/1785271479_6a6914b7875e1.jpeg","label":"Profile slot 4","related_id":"person-4","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-person-5","kind":"asset_reference","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/storage/teams/1785271496_6a6914c8dc5d4.jpeg","label":"Profile slot 5","related_id":"person-5","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-person-6","kind":"asset_reference","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/storage/teams/1785271507_6a6914d32e5de.png","label":"Profile slot 6","related_id":"person-6","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-person-7","kind":"asset_reference","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/storage/teams/1785271517_6a6914ddcb485.png","label":"Profile slot 7","related_id":"person-7","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-person-8","kind":"asset_reference","source_ids":["about"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/storage/teams/1785271526_6a6914e6336f4.png","label":"Profile slot 8","related_id":"person-8","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-kamal-1","kind":"asset_reference","source_ids":["home","projects","kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/projects/1790353159_6ab69f07e8b07.jpeg","label":"Proposal image 1","related_id":"kamal-palace","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-kamal-2","kind":"asset_reference","source_ids":["kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/projects/1790353159_6ab69f07e9102.jpeg","label":"Proposal image 2","related_id":"kamal-palace","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-kamal-3","kind":"asset_reference","source_ids":["kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/projects/1790353160_6ab69f0828296.jpeg","label":"Proposal image 3","related_id":"kamal-palace","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-kamal-4","kind":"asset_reference","source_ids":["kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/projects/1790353160_6ab69f08287a6.jpeg","label":"Proposal image 4","related_id":"kamal-palace","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-kamal-5","kind":"asset_reference","source_ids":["kamal"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/projects/1790353160_6ab69f08292b9.jpeg","label":"Proposal image 5","related_id":"kamal-palace","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-skyline","kind":"asset_reference","source_ids":["contact"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/images/skyline.png","label":"Office icon","related_id":"office","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-phone","kind":"asset_reference","source_ids":["contact"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/images/phone.png","label":"Call icon","related_id":"phone-1","rights":"unknown","local_file":null},"proposed_copy":null},
+    {"id":"asset-mail-2","kind":"asset_reference","source_ids":["contact"],"evidence":"site_reported","publication_status":"hold","fields":{"url":"https://nirmanedge.bd/images/mail-2.png","label":"Mail icon","related_id":"email","rights":"unknown","local_file":null},"proposed_copy":null}
+  ]
+}

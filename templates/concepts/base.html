@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>NirmanEdge Engineering Consultants | Concept {{ variant|upper }}</title>
+  <link rel="stylesheet" href="{% static 'concepts/site.css' %}">
+  <script defer src="{% static 'concepts/site.js' %}"></script>
+</head>
+<body class="{{ variant }}" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="#top" aria-label="NirmanEdge Engineering Consultants">
+    <svg viewBox="0 0 48 46" aria-hidden="true">
+      <path fill="currentColor" d="M1 44V11L11 5v33zm13-8V3l20 23V4l10-4v44h-7L23 28v13z"/>
+      <path fill="var(--accent)" d="M14 3h10l7 8v11z"/>
+    </svg>
+    <span>NirmanEdge<small>Engineering Consultants</small></span>
+  </a>
+  <button class="menu" hidden aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    {% for section in sections %}<a href="#{{ section }}">{{ section|capfirst }}</a>{% endfor %}
+    <a class="cta" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main">
+  {% block hero %}{% endblock %}
+  {% block body %}{% endblock %}
+  <section id="contact">
+    <h2>Contact</h2>
+    <div>
+      <a class="headline" href="mailto:nirmanedge@gmail.com">Discuss a project <span aria-hidden="true">↗</span></a>
+      <p>nirmanedge@gmail.com</p>
+      <p>8/3, Cumilla Heart, Pubali Chattar, Kandirpar, Cumilla</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>NirmanEdge Engineering Consultants</span>
+  <span>Local design study {{ variant|upper }} · Content pending approval</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "concepts/base.html" %}
+{% load static %}
+{% block hero %}
+<div class="swiss">
+  <div>
+    <h1>Engineering<br>Consultants</h1>
+    <div class="index">
+      <p>NirmanEdge<br>Cumilla, Bangladesh</p>
+      <a href="#projects">Project index <span aria-hidden="true">↘</span></a>
+    </div>
+  </div>
+  <figure>
+    <img src="{% static 'concepts/concrete.png' %}" alt="Temporary AI study of concrete fins in sunlight">
+    <figcaption>Fig. 01 &nbsp; / &nbsp; Concrete and light <span>Temporary AI study</span></figcaption>
+  </figure>
+</div>
+{% endblock %}
+{% block body %}
+{% include 'concepts/project.html' %}
+{% include 'concepts/practice.html' %}
+{% include 'concepts/people.html' %}
+{% include 'concepts/services.html' %}
+{% endblock %}

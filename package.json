@@ -1,0 +1,26 @@
+{
+  "name": "nirmanedge",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k \"npm run css -- --watch=always\" \"npm run js -- --watch=forever\"",
+    "build": "npm run css -- --minify && npm run js -- --minify",
+    "css": "tailwindcss -i assets/main.css -o static/build/main.css",
+    "js": "esbuild assets/main.js assets/motion.js --bundle --outdir=static/build"
+  },
+  "dependencies": {
+    "alpinejs": "3.17.6",
+    "gsap": "3.15.1",
+    "htmx.org": "2.0.11",
+    "lucide": "1.93.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@tailwindcss/cli": "4.3.5",
+    "axe-core": "4.14.1",
+    "concurrently": "10.1.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
+    "tailwindcss": "4.3.5"
+  }
+}

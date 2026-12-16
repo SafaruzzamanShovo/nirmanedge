@@ -1,0 +1,122 @@
+import assert from "node:assert/strict";
+import { mkdirSync } from "node:fs";
+import { chromium } from "playwright-core";
+
+const baseURL = process.env.SITE_URL || "http://127.0.0.1:8000";
+assert.equal(new URL(baseURL).hostname, "127.0.0.1");
+const browser = await chromium.launch({channel:"chrome"});
+mkdirSync(".qa/motion", {recursive:true});
+const errors = [];
+async function open(options = {}) {
+  const page = await browser.newPage({baseURL, viewport:{width:1440,height:900}, ...options});
+  page.setDefaultTimeout(5000);
+  page.on("pageerror", err => errors.push(err.message));
+  page.on("response", r => { if (r.status() >= 400) errors.push(new URL(r.url()).pathname); });
+  return page;
+}
+const scroll = (page, selector, offset) => page.locator(selector).first().evaluate(
+  (el, top) => window.scrollBy({top:el.getBoundingClientRect().top-top,behavior:"instant"}), offset);
+const loaded = page => page.evaluate(()=>!!document.querySelector('script[src*="motion.js"]'));
+try {
+  const page = await open();
+  await page.addInitScript(()=>{
+    window.shifts = [];
+    new PerformanceObserver(list=>list.getEntries().forEach(e=>{
+      if (!e.hadRecentInput) window.shifts.push([e.startTime,e.value,e.sources.map(s=>[s.node?.nodeName,s.node?.className,s.previousRect.y,s.currentRect.y])]);
+    })).observe({type:"layout-shift",buffered:true});
+  });
+  await page.goto("/");
+  assert.equal(await loaded(page),false);
+  await page.getByLabel("Next study").click();
+  await page.getByLabel("Previous study").click();
+  assert.equal(await page.locator(".slide.active").count(),1);
+  await scroll(page,".drawing",50);
+  await page.locator(".service-index summary").first().hover();
+  await page.locator(".service-preview:not(:empty)").waitFor();
+  await page.waitForTimeout(250);
+  await page.screenshot({path:".qa/motion/service.png"});
+  await page.locator(".service-index summary").first().press("Enter");
+  await page.locator("[data-note]").last().press("Space");
+  assert.match(await page.locator("#note").innerText(),/Slab/);
+  const toggle = page.locator(".drawing button");
+  for (let i=0;i<3;i++) await toggle.press("Enter");
+  await page.waitForTimeout(1000);
+  assert.equal(await toggle.innerText(),"Show blueprint");
+  assert.equal(await page.locator("#slab .roof").evaluate(el=>getComputedStyle(el).fill),"rgb(245, 237, 222)");
+  await page.locator(".drawing").screenshot({path:".qa/motion/model.png"});
+  await scroll(page,".cover",1050);
+  await page.waitForFunction(()=>document.querySelector('script[src*="motion.js"]'));
+  await page.waitForFunction(()=>document.querySelector(".structure path").style.strokeDasharray);
+  await page.locator(".cover img").evaluate(img=>img.decode());
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Performance.enable");
+  const metrics = async()=>Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map(m=>[m.name,m.value]));
+  const trace = [];
+  cdp.on("Tracing.dataCollected", ({value})=>trace.push(...value));
+  await cdp.send("Tracing.start",{categories:"devtools.timeline",transferMode:"ReportEvents"});
+  const before = await metrics();
+  await scroll(page,".cover",24);
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector(".elevation")).visibility==="visible");
+  await page.waitForFunction(()=>parseFloat(document.querySelector(".structure path").style.strokeDashoffset)<.9);
+  await page.waitForTimeout(650);
+  await page.screenshot({path:".qa/motion/trace.png"});
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector(".elevation")).visibility==="hidden");
+  const after = await metrics();
+  const done = new Promise(resolve=>cdp.once("Tracing.tracingComplete",resolve));
+  await cdp.send("Tracing.end");
+  await done;
+  const layouts = trace.filter(e=>e.name==="Layout" && e.dur);
+  console.log("Longest layout (ms)",Math.max(0,...layouts.map(e=>e.dur))/1000);
+  console.log("Reveal layouts",after.LayoutCount-before.LayoutCount,"layout ms",(after.LayoutDuration-before.LayoutDuration)*1000,
+    "shifts",await page.evaluate(()=>JSON.stringify(window.shifts)));
+  await page.screenshot({path:".qa/motion/final.png"});
+  await page.goto("/why-us");
+  await page.waitForFunction(()=>document.querySelector(".study img").style.transform);
+  const start = await page.locator(".study img").evaluate(img=>img.style.transform);
+  await scroll(page,".process",350);
+  await page.waitForFunction(()=>parseFloat(document.querySelector(".process li").style.getPropertyValue("--draw"))>0);
+  assert.notEqual(await page.locator(".study img").evaluate(img=>img.style.transform),start);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.waitForFunction(()=>!document.querySelector(".study img").style.transform);
+  await page.goto("/project/kamal-palace");
+  assert.equal(await loaded(page),false);
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.waitForFunction(()=>document.querySelector('script[src*="motion.js"]'));
+  await page.locator(".gallery a").first().press("Enter");
+  for (const key of ["ArrowRight","ArrowRight","ArrowLeft"]) await page.keyboard.press(key);
+  assert.match(await page.locator("dialog span").innerText(),/2 \/ 5/);
+  await page.keyboard.press("Escape");
+  assert(await page.locator(".gallery a:focus").count());
+  await page.goto("/team");
+  await page.locator(".person").first().hover();
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector(".person > :first-child")).transform!=="none");
+  await page.close();
+
+  for (const javaScriptEnabled of [true,false]) {
+    const mobile = await open({javaScriptEnabled,viewport:{width:390,height:844},hasTouch:true});
+    await mobile.goto("/");
+    if (javaScriptEnabled) {
+      await mobile.locator("#menu").tap();
+      await mobile.keyboard.press("Escape");
+      assert(await mobile.locator("#menu:focus").count());
+    } else {
+      await mobile.locator(".fallback-menu summary").tap();
+      assert(await mobile.locator("#nav").isVisible());
+      await mobile.locator(".fallback-menu summary").tap();
+      assert(await mobile.locator(".drawing svg").isVisible());
+    }
+    await mobile.locator(".service-index summary").first().tap();
+    assert(await mobile.locator("details[open] a").isVisible());
+    await mobile.locator(".cover").scrollIntoViewIfNeeded();
+    assert.equal(await loaded(mobile),false);
+    assert.equal(await mobile.locator(".elevation").isVisible(),false);
+    await mobile.locator(".cover").tap();
+    await mobile.waitForURL("**/project/kamal-palace");
+    if (!javaScriptEnabled) {
+      await mobile.locator(".gallery a").first().tap();
+      await mobile.waitForURL("**/*.webp");
+    }
+    await mobile.close();
+  }
+  assert.deepEqual(errors,[]);
+} finally { await browser.close(); }

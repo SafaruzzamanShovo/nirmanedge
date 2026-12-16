@@ -1,0 +1,54 @@
+{% extends "admin/base.html" %}
+{% block title %}Overview | {{ site_title }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+{% block content %}
+<div class="ne-board">
+  <header class="ne-banner">
+    <p>{{ today|date:"l · j F Y" }}</p>
+    <h1>Site overview</h1>
+    <a href="{{ site_url|default:'/' }}">View website <span aria-hidden="true">↗</span></a>
+  </header>
+  {% if stats %}
+    <section class="ne-stats" aria-label="Website statistics">
+      {% for entry in stats %}
+        <a href="{{ entry.url }}"><span class="material-symbols-outlined" aria-hidden="true">{{ entry.icon }}</span>
+          <strong>{{ entry.count }}</strong>{{ entry.label }}</a>
+      {% endfor %}
+    </section>
+  {% endif %}
+  {% if quick %}
+    <nav class="ne-actions" aria-label="Quick actions">
+      {% for label, url, icon in quick %}
+        <a href="{{ url }}"><span class="material-symbols-outlined" aria-hidden="true">{{ icon }}</span>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+  <div class="ne-panels">
+    {% if show_inbox %}
+      <section>
+        <h2>Recent inquiries <a href="{% url 'admin:inquiries_inquiry_changelist' %}">View all</a></h2>
+        {% for item in recent %}
+          <a class="ne-row" href="{% url 'admin:inquiries_inquiry_change' item.pk %}">
+            <span>Inquiry #{{ item.pk }}<small>{{ item.get_status_display }} · {{ item.created_at|date:"j M, H:i" }}</small></span>
+            <small {% if not item.is_read %}class="ne-unread"{% endif %}>{{ item.is_read|yesno:"Read,Unread" }}</small>
+          </a>
+        {% empty %}<p>No inquiries yet.</p>{% endfor %}
+      </section>
+    {% endif %}
+    {% if show_updates %}
+      <section>
+        <h2>Recent content updates</h2>
+        {% for item in updates %}
+          <a class="ne-row" href="{{ item.url }}">
+            <span>{{ item.title }}<small>{{ item.type }}</small></span>
+            <small>{{ item.updated_at|date:"j M, H:i" }}</small>
+          </a>
+        {% empty %}<p>No content yet.</p>{% endfor %}
+      </section>
+    {% endif %}
+    {% if not show_inbox and not show_updates and not quick %}
+      <p>Ask a site administrator for access to a workspace.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

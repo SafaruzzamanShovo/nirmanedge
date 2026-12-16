@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include "parts/metadata.html" %}
+  <link rel="preload" href="{% static 'concepts/manrope-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'concepts/space-grotesk-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="{% static 'mark.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'build/main.css' %}">
+  <script defer data-motion="{% static 'build/motion.js' %}" src="{% static 'build/main.js' %}"></script>
+</head>
+<body id="top" class="{% block layout %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  {% include "parts/brand.html" %}
+  <details class="fallback-menu"><summary aria-controls="nav">Menu</summary></details>
+  <button id="menu" hidden aria-controls="nav" aria-expanded="false">Menu</button>
+  <nav id="nav" aria-label="Main">
+    {% for label, key in nav %}
+      <a href="{% url 'core:'|add:key %}" {% if request.resolver_match.url_name == key %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+    <a class="outline" href="{% url 'core:contact' %}">Contact <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+{% if request.resolver_match.url_name != 'contact' and not consultation %}
+<div class="band drafting">
+  <p class="tag">{{ site.location }}</p>
+  <a class="display" href="{% url 'core:contact' %}">{{ site.contact_heading }} <span>↗</span></a>
+</div>
+{% endif %}
+<footer>
+  {% include "parts/brand.html" %}
+  <nav aria-label="Footer">
+    {% for label,key in nav %}<a href="{% url 'core:'|add:key %}">{{ label }}</a>{% endfor %}
+    <a href="{% url 'core:advisor' %}">Advisor</a>
+    <a href="{% url 'core:contact' %}">Contact</a>
+  </nav>
+  <address>{{ site.address }}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
+    {% with phone=site.phones.splitlines.0 %}<a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a>{% endwith %}
+  </address>
+  <div class="end"><small>© {% now "Y" %} {{ site.title }}</small><a href="#top">Back to top ↑</a></div>
+</footer>
+</body>
+</html>

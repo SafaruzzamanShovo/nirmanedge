@@ -1,0 +1,15 @@
+<div class="service-index">
+  <div class="filters" hidden aria-label="Filter services" role="group">
+    <button aria-pressed="true">All</button>
+    <button aria-pressed="false">Design</button>
+    <button aria-pressed="false">Review</button>
+    <button aria-pressed="false">Site</button>
+  </div>
+  {% for s in services %}
+  <details data-category="{{ s.category }}">
+    <summary data-preview="{{ s.description }}"><span>{{ forloop.counter|stringformat:"02d" }}</span>{{ s.title }}</summary>
+    <p>{{ s.description }}</p>
+    <a class="textlink" href="{% url 'core:service' s.slug %}">Explore {{ s.title }} ↗</a>
+  </details>
+  {% endfor %}
+</div>

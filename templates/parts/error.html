@@ -1,0 +1,20 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ status }} | NirmanEdge</title>
+  <link rel="stylesheet" href="{% static 'build/main.css' %}">
+</head>
+<body class="drafting failure">
+<main class="wrap">
+  {% include 'parts/brand.html' %}
+  <p class="tag">Error {{ status }}</p>
+  <h1 class="display">{{ heading }}</h1>
+  <p>{{ message }}</p>
+  <a class="textlink" href="{% url 'core:home' %}">Return home ↗</a>
+</main>
+</body>
+</html>

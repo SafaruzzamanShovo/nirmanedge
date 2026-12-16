@@ -1,0 +1,107 @@
+# Progress
+
+## 2026-12-16 | Workspace baseline and contributor rules
+
+Completed recursive inventory, tool checks and root guidance. Git started on master with no commits, project source or remote. Preserved .git and .venv.
+
+Keep Python 3.13 as the target. The existing environment uses 3.14.7 and lacks Django. Resolve interpreter selection before development. Next complete the local skills, planning documents and configuration checks.
+
+## 2026-12-16 | Repository skills
+
+Created ten instruction-only workflows in .agents/skills with task-specific triggers and verification steps. Kept them local and dependency-free. The bundled validator requires unavailable PyYAML. Next check metadata independently and finish the planning references.
+
+## 2026-12-16 | Planning and verification
+
+Completed the README, project plan, design system, content inventory, architecture, deployment and QA records. Verified the exact 19-file inventory, ten skill structures and 20 relative links. Configuration is complete. No website implementation or live changes occurred.
+
+Treat the visual direction, page map and deployment design as proposals. Next resolve Python 3.13 availability, confirm publication rights and choose the contact workflow. Django remains absent. Full skill discovery, application tests and release rehearsal remain unverified. See QA_REPORT.md for the environment and validation limits.
+
+## 2026-12-16 | Django development environment
+
+Preserved the original pip-only environment in ignored .venv-backup-314 and
+rebuilt .venv with Python 3.13.17. Installed Django 5.2.20 and pinned packages.
+Created config, core, services, projects, team, inquiries and blog. Applied
+built-in migrations. Configured SQLite, local media, Unfold, Asia/Dhaka time,
+logging, error templates and separate production settings for PostgreSQL,
+WhiteNoise, optional Cloudinary storage and Linux Gunicorn.
+
+Verified the Tailwind CLI and esbuild watchers, minified build and temporary
+Django homepage. See [QA](QA_REPORT.md) and [local commands](../README.md).
+Still pending are editorial roles, publication rights, contact workflow, final
+design, domain models and deployment rehearsal. HSTS expansion requires host
+review. No production changes were made.
+
+## 2026-12-16 | Public content audit
+
+Reviewed six requested pages and the linked Kamal Palace proposal. Recorded
+the owner-confirmed identity separately from website claims and draft edits.
+Indexed ten services, one advisor, eight named staff, five team headings,
+contact channels and 19 public image references. The eight nested local
+asset directories contain no files. No completed company work was verified.
+
+See [inventory](CONTENT_INVENTORY.md), [issues](CONTENT_ISSUES.md),
+[assets](ASSET_INVENTORY.md), [URL map](URL_MAPPING.md) and
+[staging data](content_dataset.json). All 64 records remain on hold.
+Next confirm identity variants, advisor credentials, incomplete profiles,
+project scope, contact ownership and media permissions. Domain models and
+an import command remain future work. No publishing or database changes.
+
+## 2026-12-16 | Three local design prototypes
+
+Implemented [three design directions](DESIGN_CONCEPTS.md) at /concept-a/,
+/concept-b/ and /concept-c/ for loopback development review. Added a
+manual gallery, sortable service index and annotated SVG material reveal.
+Preserved the original home route. See [QA](QA_REPORT.md) for checks.
+
+No design selected. The supplied asset chain remains empty. Replace the
+temporary illustrations, mark and photographs with approved assets before
+release. Confirm the website-reported details and proposed copy with the
+owner. No live deployment or database changes.
+
+## 2026-12-16 | Concept C selection
+
+The owner selected [Concept C, Interactive Blueprint](DESIGN_CONCEPTS.md). Carry the dark grid, interactive structural drawing and material reveal into the next design phase. Content and asset approvals remain open. No homepage or live changes.
+
+## 2026-12-16 | Combined A and C production frontend
+
+The owner selected the cinematic cover and interactive drafting treatment.
+Implemented all 14 page types, preserving the seven legacy paths. Added ten
+service details, the five-image Kamal Palace proposal gallery, people and
+advisor pages, two original blog guides, a validated email draft interface
+and custom error responses. Excluded concept routes from production.
+Recorded the owner approvals in the [inventory](CONTENT_INVENTORY.md).
+See [design system](DESIGN_SYSTEM.md) and [QA](QA_REPORT.md).
+
+The site uses typed editorial records ready for future model integration.
+Contact submissions prepare an email draft without saving the form or
+delivering email. The N mark and AI architectural studies remain illustrative.
+No official portraits or further credentials were supplied. Remaining work
+includes real-device accessibility checks, editorial review and separate
+deployment authorization. No production service was changed.
+
+
+## 2026-12-16 | Django backend and contact storage
+
+Applied six initial migrations to local SQLite. Implemented all 17 requested models and a database counter for shared rate limits. Connected the approved templates to ORM content, added publication checks, SEO fields, image validation, search, pagination, project filtering and role-based Unfold administration. The initial seed created 45 records including four draft values. Repeated runs created none. Created three groups with no user assignments.
+
+The two contact forms now store validated requests and show a receipt after redirect. Notifications remain disabled by default. See [backend notes](BACKEND.md) and [QA](QA_REPORT.md). Before release, confirm the retention policy, operators, pending editorial details and the PostgreSQL deployment environment. No production changes.
+
+## 2026-12-16 | Unfold administration
+
+Implemented a branded, permission-aware overview and sidebar, content metrics, recent activity and quick actions. Added gallery inlines, thumbnails, scheduling and parent visibility filters, validated bulk actions, scoped publication rights and shared read state for both inboxes. Added editable page introductions and headings. Applied core, projects and inquiries migrations and ran setup_roles locally. Preserved existing grants and memberships. The [administrator guide](ADMIN_GUIDE.md) covers each content type.
+
+All 30 tests passed including Chrome. Before production, review group membership, approve any pending content, rehearse the migrations and confirm the inbox retention process. No live changes or user provisioning.
+
+## 2026-12-16 | Public motion
+
+Added the proposal trace and reveal, SVG material transitions, service previews, heading and navigation feedback, gallery transitions, study parallax, portrait and initials feedback and process timeline. Kept native scrolling, static media and keyboard alternatives. Separated the optional GSAP bundle and kept all existing content and URLs. See the [design system](DESIGN_SYSTEM.md) and [QA report](QA_REPORT.md). Physical device and assistive technology checks remain before release. No live deployment.
+
+## 2026-12-16 | Technical and local SEO
+
+Implemented named-route metadata, canonical URLs, Open Graph and Twitter cards, local brand artwork, business and breadcrumb JSON-LD, sitemap, robots and host-gated indexing. Retained all audited routes. Improved WebP selection, hero loading, mobile menu stability and service query projections. Documented qualitative local research and release checks in the [SEO guide](SEO_GUIDE.md). All 37 tests passed. Local simulated mobile performance measured 100, 100 and 97 on the homepage, structural design and Kamal Palace respectively. See [QA](QA_REPORT.md).
+
+Keep indexing off until authorized launch. Confirm host routing, staging access restrictions, uploaded image sizing and production field performance separately. No external submissions or deployment.
+
+## 2026-12-16 | Full local QA review
+
+Completed 207 public page and viewport combinations, 40 internal GET checks, dashboard coverage at all nine requested sizes, axe-core scans, keyboard and visual checks and fresh Lighthouse measurements. Fixed form error alignment, keyboard access to related actions, deprecated admin popup cleanup and standalone favicon handling. The final 38-test suite passed. See the [QA report](QA_REPORT.md) for failures, fixes, evidence and limitations. Production deployment checks retain W005 and W021 pending domain review. No live changes or outbound delivery.

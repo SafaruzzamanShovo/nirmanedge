@@ -1,0 +1,7 @@
+<a class="brand" href="{% url 'core:home' %}">
+  <svg viewBox="0 0 48 46" aria-hidden="true">
+    <path fill="currentColor" d="M1 44V11L11 5v33zm13-8V3l20 23V4l10-4v44h-7L23 28v13z"/>
+    <path fill="#ff8747" d="M14 3h10l7 8v11z"/>
+  </svg>
+  <span>{{ site.brand|default:"NirmanEdge" }}<small>{{ site.subtitle|default:"Engineering Consultants" }}</small></span>
+</a>

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "parts/intro.html" with label="Expertise" lead=site.services_intro %}
+<div class="split wrap drafting">
+  {% include "parts/index.html" %}
+  {% include "parts/drawing.html" %}
+</div>
+{% endblock %}

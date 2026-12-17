@@ -1,5 +1,14 @@
 # QA report | 2026-12-17
 
+## Sections below the cover | 17 December 2026
+
+- All 50 tests passed, 46 in the standard run and the 4 browser tests separately in Chrome. The seven demo tests passed with DEMO_MODE=True.
+- Cover and header screenshots before and after matched exactly at 1920, 1440, 1024 and 390 px.
+- The matrix test found a skipped heading level on Services. Corrected, and all 14 widths passed.
+- The motion and preview tests follow the new service sheet and open the building model on Services.
+- axe reported no violations on 12 pages at 1440 and 390 px.
+- Lighthouse, physical devices, screen readers and other browser engines were not tested.
+
 ## Identity redesign and live content | 17 December 2026
 
 - Build, Django check and migration drift check passed. All 50 tests passed, 46 in the standard run and the 4 browser tests separately in Chrome. The seven demo tests passed with DEMO_MODE=True.

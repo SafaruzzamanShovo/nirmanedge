@@ -8,18 +8,18 @@ Open with an architectural study, the company identity and a direct route to ser
 
 ## Visual language
 
-Treat each page as a spread with a clear reading order. Colour and geometry come from the company logo: sky blue and near-black ink on white. One typeface carries the site, wider in headings and normal in text. Reserve the dark field for services, the proposal and the principles. Solid blue belongs to the advisor and the closing invitation, never to two adjoining sections. The [review](DESIGN_REVIEW.md) explains how the interior layouts differ.
+Treat each page as a spread with a clear reading order. Colour and geometry come from the company logo: sky blue and near-black ink on white. One typeface carries the site, wider in headings and normal in text. Reserve the dark field for services, the proposal and the principles. The cover pairs a picture with a fine drawing. Every later section is led by one or the other, and large blocks of solid blue are not used. The [review](DESIGN_REVIEW.md) explains how the interior layouts differ.
 
 | Element | Specification |
 | --- | --- |
 | Paper, ink and dark field | #FFFFFF, #00061E and #071127 |
 | Signal and contrast | #28AAE1 for marks and controls with dark text, #0A6A99 for text on light ground, #8FD6F6 on navy |
 | Type | Local Archivo variable, 112 percent width for headings. Ubuntu Bold appears in the logo only. Retain Bengali system fallbacks and avoid forcing Latin tracking onto Bangla. |
-| Measure | Body 1–1.25 rem. Cover 3.2–6.6 rem on desktop and 1.85–5 rem on smaller screens. Keep the summary around 36 characters per line. |
+| Measure | Body 1–1.25 rem. Cover 3.2–6.6 rem on desktop and 1.85–5 rem on smaller screens. The owner asked for small type below the cover: page titles to 2.85 rem, section headings to 2 rem, item headings 1–1.125 rem and text 0.875–1.0625 rem. Keep the summary around 36 characters per line. |
 | Grid | 5.55vw gutters expanding beyond 1664 px of content, section padding 3.5–8 rem and gaps 1.5–6 rem |
 | Feedback | 180 ms controls, manual 650 ms crossfade after decoding and one 1.52 s proposal reveal |
 
-Build assets/main.css as a single stylesheet. Foundation holds global defaults, cover handles the opening composition, editorial contains the interior layouts and brand, loaded last, sets the identity and the content sections. Keep contact and navigation actions recognisable with text and visible focus. Never convey status through colour alone.
+Build assets/main.css as a single stylesheet. Foundation holds global defaults, cover handles the opening composition, editorial contains the interior layouts and brand sets the identity and cover. sections, loaded last, holds everything below the cover. Keep contact and navigation actions recognisable with text and visible focus. Never convey status through colour alone.
 
 ## Cover
 
@@ -30,13 +30,13 @@ The desktop drawing and rendering share a 2:1 artboard. Keep the silhouette regi
 - In templates/parts, brand, intro, image, study, project, articles, index and drawing components accept view context. Page templates inherit base.html. The two error pages use a smaller shell without data or script dependencies.
 - A compact navigation disclosure replaces the horizontal links at 900 px. Escape restores focus. Without scripts a native disclosure provides the links. Main content comes before the repeated contact invitation and footer.
 - At 900 px most split sections stack. Gallery, editorial and project columns stack by 640 px. Preserve proposal image proportions. Use responsive WebP widths of 560 for phone gallery previews, 640, 1024 and source width. See [asset register](ASSET_INVENTORY.md).
-- Filter service rows by design, review or site. Native disclosure elements retain detail links without JavaScript. Keep filtering independent of the SVG. All drawing markers support Enter and Space. Illustrations must never be presented as project drawings.
+- The service sheet links each cell to its service and filters by need. All ten cells show without JavaScript. The figures come from assets/figures.py, which writes templates/parts/figures. A service added in the administration uses the structural frame. Keep filtering independent of the SVG. All drawing markers support Enter and Space. Illustrations must never be presented as project drawings.
 - The native image dialog supports Escape, previous and next buttons and arrow keys. With no script, ordinary image links open full-size views. Respect reduced motion throughout.
 - Keep visible form labels and linked errors. A successful submission redirects to an acknowledgement. A requested consultation date awaits confirmation. Keep personal data out of success messages. Keep phone and email links available independently.
 
 ## Motion
 
-The logo has four pieces and the practice names four principles. Each principle reached while scrolling puts its piece in place. Without script the logo is complete. The practice statement, advisor portrait and closing line use CSS scroll timelines and show their final state where those are unsupported or motion is reduced.
+The logo has four pieces and the practice names four principles. Each principle shows the logo with one more piece, in CSS alone. Highlighted lines in a service figure redraw on hover. The closing drawing uses a CSS scroll timeline and appears complete where that is unsupported or motion is reduced.
 
 The featured Kamal Palace corner view uses a decorative perspective trace aligned to the 640 × 800 derivative of p5. The lines describe visible edges only. Keep the proposed label. An uploaded replacement or different cover automatically omits this overlay. The separate four-storey services model is illustrative.
 

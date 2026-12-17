@@ -33,8 +33,10 @@
 </main>
 {% if request.resolver_match.url_name != 'contact' and not consultation %}
 <section class="band" aria-label="Start a project">
-  <p class="display">Every remarkable project begins with a vision.</p>
-  <a class="solid" href="{% url 'core:contact' %}">{{ site.contact_heading }} <span aria-hidden="true">↗</span></a>
+  {% include "parts/outline.html" %}
+  <div><p class="display">Every remarkable project begins with a vision.</p>
+  <p>Tell us about the site, the building you have in mind or the drawings you already have.</p>
+  <a class="solid" href="{% url 'core:contact' %}">{{ site.contact_heading }} <span aria-hidden="true">↗</span></a></div>
 </section>
 {% endif %}
 <footer>

@@ -1,5 +1,4 @@
 import "./studies.js";
-import "./values.js";
 
 const header = document.querySelector(".mast");
 const menu = document.querySelector("#menu");
@@ -36,31 +35,9 @@ if (filters) {
   filters.hidden = false;
   const buttons = filters.querySelectorAll("button");
   const items = document.querySelectorAll("[data-category]");
-  const preview = document.querySelector(".service-preview");
-  for (const summary of filters.parentElement.querySelectorAll("summary")) {
-    const show = () => {
-      if (preview && !summary.parentElement.open) preview.textContent = summary.dataset.preview;
-    };
-    const clear = () => { if (preview) preview.textContent = ""; };
-    summary.onpointerenter = show;
-    summary.onfocus = show;
-    summary.onpointerleave = summary.onblur = summary.onclick = clear;
-  }
   const guide = filters.nextElementSibling;
-  for (const shortcut of document.querySelectorAll("[data-need]")) {
-    shortcut.onclick = event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const button = [...buttons].find(item => item.dataset.group === shortcut.dataset.need);
-      if (!button) return;
-      event.preventDefault();
-      button.click();
-      button.focus({preventScroll:true});
-      document.getElementById("expertise").scrollIntoView();
-    };
-  }
   buttons.forEach(button => {
     button.onclick = () => {
-      if (preview) preview.textContent = "";
       buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
       items.forEach(item => {
         item.hidden = !!button.dataset.group && item.dataset.category !== button.dataset.group;
@@ -131,7 +108,7 @@ if (result && location.hash === "#result") result.focus();
 // Leave core controls independent of the optional desktop effects bundle.
 const motionURL = document.currentScript.dataset.motion;
 const desktopMotion = matchMedia("(min-width: 901px) and (prefers-reduced-motion: no-preference)");
-const target = document.querySelector("#expertise .drawing, .cover, .gallery, .study, .process");
+const target = document.querySelector(".cover, .gallery, .study, .process");
 if (target && "IntersectionObserver" in window && !navigator.connection?.saveData) {
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting) || !desktopMotion.matches) return;

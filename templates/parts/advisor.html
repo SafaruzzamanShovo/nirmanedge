@@ -1,6 +1,6 @@
 {% if advisor %}
-<section class="counsel">
-  {% if advisor.asset %}{% include "parts/image.html" with image=advisor %}{% endif %}
+<section class="wrap counsel">
+  {% if advisor.asset %}<div class="bust">{% include "parts/figures/strata.html" %}{% include "parts/image.html" with image=advisor %}</div>{% endif %}
   <div>
     <p class="tag">Our honourable advisor</p>
     <h2 class="display">{{ advisor.title }}</h2>

@@ -1,0 +1,263 @@
+/* Everything below the cover. The cover pairs a picture with a fine drawing, so each
+   section is led by one or the other and text stays small. */
+:root{--sky:#eaf2fb;--mist:#f5f9fd;--body:#46536a;--hair:#00061e1f}
+.display,.intro h1{font-weight:620!important;letter-spacing:-.028em!important}
+main p:not(.tag,.hero-summary){color:var(--body)}
+.drafting p:not(.tag){color:#b9c9de}
+main .tag:not(.hero-copy .tag){font-size:.875rem;font-weight:560;color:var(--rust)}
+.wrap+.wrap,.feature+.wrap,.wrap+.feature{border-top:0}
+.section-row{align-items:end;margin-bottom:clamp(1.5rem,2.6vw,2.5rem)}
+.section-row .textlink{margin:0}
+
+/* Isometric service figures, drawn by assets/figures.py */
+.figure{display:block;width:100%;height:auto;fill:none;stroke:var(--fig,#2b4a6e);stroke-width:1;stroke-linejoin:round;stroke-linecap:round;--f1:#fff;--f2:#e3eef8;--f3:#d0e2f2;--f4:#b3d8ee}
+.drafting .figure{--fig:#8fc7e6;--f1:#0c1c3a;--f2:#0a1833;--f3:#0f2347;--f4:#173a63}
+.figure .face{fill:var(--f1)}
+.figure .shade{fill:var(--f2)}
+.figure .dim{fill:var(--f3)}
+.figure .glass{fill:var(--f4)}
+.figure :is(.grid,.faint){stroke-opacity:.3}
+.figure .mesh{stroke-opacity:.6;stroke-width:.65}
+.figure .hi{stroke:var(--blue);stroke-width:1.7}
+.figure .fill{fill:#28aae133}
+.figure .thin{stroke-width:1}
+.figure .bold{stroke-width:2.6}
+.figure .dash{stroke-dasharray:3 3}
+
+/* Practice */
+.practice{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:center}
+.practice .display{max-width:22ch}
+.practice p{max-width:46ch}
+.practice figure,.strengths figure{position:relative}
+.practice img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.practice figcaption{position:absolute;left:0;bottom:0;background:#fff;color:var(--ink);padding:8px 14px 0 0;font-size:.8125rem}
+
+/* Services, one drawing sheet with ten cells */
+.service-index .filters{gap:0;margin:clamp(1.2rem,2vw,1.8rem) 0 0;border-bottom:1px solid var(--line)}
+.service-index .filters button{font-size:.9375rem;padding:8px 0;margin-right:clamp(18px,2.2vw,34px);margin-bottom:-1px;color:#b9c9de}
+.service-index .filters button:hover{color:#fff}
+.service-index .filters [aria-pressed=true]{color:#fff;border-color:var(--blue)}
+.service-list .filters{margin-top:0}
+.filter-guide:not(:empty){font-size:.9375rem;margin:1rem 0 0;color:var(--aqua)}
+.sheet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(1rem,1.8vw,1.6rem);border:solid var(--line);border-width:1px 0 0 1px}
+.sheet li{border:solid var(--line);border-width:0 1px 1px 0;background:var(--night)}
+.sheet a{display:block;height:100%;padding:clamp(14px,1.35vw,22px);position:relative}
+.sheet a:hover{text-decoration:none;background:#0c1c3a}
+.sheet a:after{content:"↗";position:absolute;top:14px;right:16px;font:1rem Arial;color:var(--blue);opacity:0}
+.sheet a:is(:hover,:focus-visible):after{opacity:1}
+.sheet :is(h2,h3){font-size:1rem;font-weight:620;letter-spacing:-.01em;line-height:1.3;margin-top:14px}
+.sheet p{font-size:.875rem;line-height:1.5;margin-top:6px}
+
+/* Building model */
+.model-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:var(--gap);align-items:center;background:var(--sky)}
+.model-intro .drawing{position:relative;top:auto;background:var(--night);color:#fff;--line:#92c7e261;padding:clamp(16px,2vw,32px)}
+.model-intro p{max-width:38ch}
+.model-intro .drawing p{color:#b9c9de}
+.model-study .drawing{padding-bottom:1rem}
+
+/* Project mosaic. The renderings do the talking. */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1vw,16px)}
+.feature .cover,.feature .view{overflow:hidden;background:var(--sky)}
+.feature .view img{width:100%;height:100%;object-fit:cover}
+.mosaic{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto auto}
+.mosaic .cover{grid-area:1/1/4/6}
+.mosaic .feature-copy{grid-area:1/6/2/10}
+.mosaic .view:nth-of-type(2){grid-area:1/10/2/13}
+.mosaic .view:nth-of-type(3){grid-area:2/6/4/9}
+.mosaic .view:nth-of-type(4){grid-area:2/9/3/13}
+.mosaic .view:nth-of-type(5){grid-area:3/9/4/13}
+.mosaic .view:nth-of-type(n+4){aspect-ratio:16/9}
+.mosaic .view:nth-of-type(3) img{object-position:50% 40%}
+.feature-copy{padding:clamp(4px,1vw,16px) clamp(16px,2.2vw,36px) clamp(20px,2.6vw,40px);align-self:center}
+.feature-copy:only-child{grid-column:1/-1;padding-left:0}
+.feature h2{margin-top:.35rem}
+.feature-copy p:not(.tag){font-size:.9375rem;max-width:40ch}
+.feature dl{margin-top:1.1rem;font-size:.9375rem}
+.feature dl div{display:grid;grid-template-columns:5.5rem 1fr;padding:7px 0;border-top:1px solid var(--hair)}
+.feature dt{color:var(--body)}
+.feature dd{font-weight:600}
+.feature .textlink{margin-top:.8rem}
+.refine+.feature{margin-top:0}
+
+/* Principles. Four pieces of the mark, one more with each. */
+.principles{background:var(--sky)}
+.principles ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(1.6rem,3vw,3rem);border-left:1px solid var(--hair)}
+.principles li{padding:4px clamp(16px,1.8vw,30px) 0;border-right:1px solid var(--hair)}
+.principles .mark{height:clamp(110px,11vw,170px);width:auto;display:block;margin-bottom:clamp(1.2rem,2vw,2rem)}
+.principles li:nth-child(1) path:nth-child(n+2),.principles li:nth-child(2) path:nth-child(n+3),.principles li:nth-child(3) path:nth-child(n+4){fill:transparent;stroke:#6f93b3;stroke-width:5;stroke-dasharray:16 13}
+.principles h3{font-size:var(--h3);font-weight:620}
+.principles p{font-size:.9375rem;margin-top:.35rem;max-width:30ch}
+
+/* People */
+.people .display{margin-bottom:clamp(1.5rem,2.6vw,2.5rem)}
+.faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,1.6vw,26px) clamp(10px,1vw,16px)}
+.faces li{display:flex;flex-direction:column;isolation:isolate;background:#d5e8f6}
+.faces :is(img,.initials){width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 12%}
+.faces li>div{background:#fff;padding-top:10px;flex:1}
+.faces h3{font-size:.9375rem;font-weight:620;line-height:1.3}
+.faces p{font-size:.8125rem;line-height:1.4;margin-top:2px}
+.faces li:first-child{grid-area:span 2/span 2}
+.faces li:first-child>:is(img,.initials){flex:1;min-height:0;aspect-ratio:auto;object-position:50% 20%}
+.faces li:first-child>div{flex:none}
+.faces .more{background:var(--sky)}
+.more a{flex:1;display:flex;justify-content:space-between;align-items:end;gap:8px;padding:14px;font-size:.9375rem;font-weight:620;line-height:1.3;min-height:64px}
+.more a:hover{background:var(--deep);color:#fff;text-decoration:none}
+.initials{display:grid;place-items:center;font:600 1.75rem var(--type)}
+/* Only the bundled white-backdrop portraits blend. Uploaded photographs stay untouched. */
+:is(.faces,.person) .portrait{mix-blend-mode:multiply}
+
+/* Advisor, a geotechnical engineer in front of ground layers */
+.counsel,.wrap.advisor{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--gap);align-items:center}
+.counsel{padding-top:0}
+.bust{position:relative;background:linear-gradient(#dae6f4,#eef5fb);overflow:hidden;display:grid;justify-items:center;align-items:end;padding-top:clamp(24px,3vw,48px)}
+.bust .strata{position:absolute;inset:0;height:100%;--fig:#3d6d99}
+.bust>img{position:relative;width:auto;height:clamp(260px,25vw,380px);max-width:none}
+.counsel ul{margin-top:1.3rem;max-width:30rem}
+.counsel li{border-top:1px solid var(--hair);padding:.6rem 0;font-size:.9375rem;font-weight:560}
+.counsel .tag+.display,.advisor .tag+h1{margin-top:.35rem}
+
+/* Client reasons */
+.strengths{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--gap);background:var(--mist)}
+.strengths .display{max-width:12ch}
+.strengths ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.6rem,2.6vw,2.6rem) clamp(1.5rem,2.6vw,3rem)}
+.strengths li{border-top:2px solid var(--blue);padding-top:.9rem}
+.strengths li :is(h2,h3){font-size:1rem;font-weight:620;line-height:1.35}
+.strengths li p{font-size:.9375rem;margin-top:.3rem;line-height:1.55}
+.strengths.listed{grid-template-columns:100%}
+.path .display{margin-bottom:0}
+.path{padding-top:var(--space)}
+.process{margin-top:1.8rem}
+
+/* Journal */
+.journal .articles,.articles{margin-top:0;gap:clamp(2rem,3vw,3rem) var(--gap)}
+.articles article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,1.8vw,28px);align-items:center}
+.articles article:not(:has(figure)){grid-template-columns:100%}
+.articles figure{aspect-ratio:4/3}
+.articles article .tag{margin:0}
+.articles h2{margin-top:.4rem;font-size:1.125rem}
+.articles h2+p{font-size:.9375rem;margin-top:.5rem}
+.articles figcaption{display:none}
+
+/* Closing invitation and footer read as one dark drawing */
+.band{position:relative;overflow:hidden;background:var(--deep);color:#fff;display:grid;align-items:center;min-height:clamp(300px,29vw,460px)}
+.band>div{position:relative;max-width:27rem}
+.band .display{font-size:var(--h2)}
+.band p:not(.display){color:#b9c9de;max-width:40ch}
+.band .solid{margin-top:1.6rem;padding:14px 20px;color:var(--deep);align-items:center}
+.band .solid:hover{background:#fff;color:var(--deep)}
+.outline-drawing{position:absolute;right:0;top:0;width:62%;height:100%;stroke:#9fd0ea;stroke-width:1.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.outline-drawing .faint{opacity:.4}
+.outline-drawing .guide{opacity:.35;stroke-dasharray:9 6}
+.outline-drawing .hi{stroke:var(--blue);stroke-width:3}
+footer{padding-block:clamp(2.5rem,4vw,4rem) 18px;font-size:.9375rem;gap:2rem var(--gap);border-top:1px solid #ffffff26}
+footer .brand{font-size:22px}
+footer .sign p{margin-top:1rem;max-width:26ch;color:#b9c9de}
+footer nav a,footer address a{padding-block:5px}
+.office-label{font-size:.875rem;margin-bottom:6px}
+
+/* Inner page openings sit on the cover's sky */
+.intro{background:linear-gradient(90deg,var(--sky) 40%,transparent),linear-gradient(#3d6d9914 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,#3d6d9914 1px,transparent 1px) 0 0/36px 36px,var(--sky);padding-block:clamp(2.2rem,4.2vw,4.2rem)}
+.intro h1{margin-top:.5rem;max-width:22ch}
+.intro .lead{padding-bottom:.2em}
+.story{padding-top:var(--space)}
+.refine{border-bottom:1px solid var(--hair)}
+.refine summary{font-size:.9375rem}
+.case{background:var(--sky);padding-block:clamp(2.2rem,4.2vw,4.2rem);align-items:end}
+.case .intro{background:none}
+.case .project-meta dt{font-size:.8125rem;font-weight:500}
+.case .project-meta dl{padding-top:.8rem;grid-template-columns:repeat(4,auto);gap:12px 24px}
+.case .project-meta p{font-size:.9375rem;margin-top:1rem}
+.gallery.wrap{padding-top:clamp(1.5rem,3vw,3rem);gap:clamp(1rem,1.6vw,1.6rem)}
+.gallery figcaption{margin:8px 0 10px}
+.gallery a:after{width:44px;height:44px;padding:0;place-items:center;font-size:22px;bottom:12px;right:12px}
+.diagram{padding:clamp(18px,2.4vw,40px);--fig:#8fc7e6}
+.diagram .figure{max-width:520px;margin:0 auto 18px}
+.diagram figcaption{font-size:.8125rem}
+.brief{padding-top:var(--space)}
+.row{padding:13px 0}
+.departments{margin-top:0;border-top:0}
+.roster{padding-block:clamp(1.8rem,3.2vw,3.2rem)}
+.roster{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
+.roster+.roster,.roster+.counsel{border-top:1px solid var(--hair)}
+.roster+.counsel{padding-top:var(--space)}
+.roster h2.display{font-size:1.25rem}
+.roster>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,40px)}
+.person{justify-content:start;gap:clamp(14px,1.5vw,24px);isolation:isolate}
+.person>:is(img,span){flex:none;width:clamp(96px,10.5vw,150px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border:0}
+/* A tinted tile behind the blended portrait, kept off the text. */
+.person{background:linear-gradient(#d5e8f6,#d5e8f6) 0 50%/clamp(96px,10.5vw,150px) auto no-repeat}
+.person>span{background:#d5e8f6}
+.person h3{font-size:1.0625rem;font-weight:620}
+.person p{font-size:.9375rem;margin-top:3px}
+.person p+p{color:var(--rust)!important;font-size:.875rem}
+.wrap.advisor{background:var(--sky);grid-template-columns:minmax(0,6fr) minmax(0,5fr);padding-block:0}
+.wrap.advisor>div:first-child{padding-block:clamp(2rem,4vw,4rem)}
+.credentials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,3.4vw,3.4rem) var(--gap)}
+.credential h2{font-size:var(--h3);font-weight:620;margin-bottom:.7rem}
+.credential li{font-size:.9375rem;font-weight:430;padding:.55rem 0;border-color:var(--hair)}
+.credential li:before{content:none}
+.enquiry{padding-block:clamp(2.2rem,4.4vw,4.4rem);background:linear-gradient(90deg,var(--sky) 0 46%,#fff 46%)}
+.enquiry .intro{background:none}
+.contact form{background:#fff;border:1px solid var(--hair)}
+.contact address p{font-size:1rem;margin-bottom:28px}
+
+@media(max-width:1180px){
+  .sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet a{display:grid;grid-template-columns:clamp(112px,16vw,170px) 1fr;column-gap:18px;align-content:center}
+  .sheet .figure{grid-row:1/3;align-self:center}
+  .sheet :is(h2,h3){margin:0;align-self:end}
+  .mosaic .feature-copy{grid-area:1/6/2/13}
+  .mosaic .view:nth-of-type(2){display:none}
+}
+@media(max-width:900px){
+  .practice,.model-intro,.counsel,.wrap.advisor,.strengths,.credentials,.roster{grid-template-columns:100%}
+  .principles ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.2rem}
+  .faces{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .strengths ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strengths .display{max-width:none}
+  .roster>div{grid-template-columns:100%}
+  .articles article{grid-template-columns:100%;align-content:start}
+  .wrap.advisor>div:first-child{padding-bottom:0}
+  .enquiry{background:var(--sky)}
+  .case .project-meta dl{grid-template-columns:1fr 1fr}
+  .outline-drawing{width:80%;opacity:.5}
+  footer .sign{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .feature,.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+  .feature>*,.mosaic>*{grid-area:auto!important}
+  .feature .cover,.feature-copy{grid-column:1/-1!important}
+  .feature-copy{padding:10px 0 14px}
+  .mosaic .view:nth-of-type(n){display:block;aspect-ratio:4/3}
+  .service-index .filters{overflow:visible;display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:28px;border:0}
+  .service-index .filters button{text-align:left;margin:0;width:fit-content}
+  .sheet{grid-template-columns:100%}
+  .sheet a{grid-template-columns:112px 1fr;column-gap:16px;padding:12px}
+  .sheet p{margin-top:3px;font-size:.8125rem}
+  .sheet a:after{content:none}
+  .faces{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faces li:first-child>:is(img,.initials){aspect-ratio:1;flex:none}
+  .strengths ul{grid-template-columns:100%;gap:1.4rem}
+  .articles article{grid-template-columns:110px 1fr;align-items:start}
+  .articles figure{aspect-ratio:1}
+  .articles h2+p{display:none}
+  .contact form{border:0}
+  .band{min-height:0;padding-block:3rem}
+  .outline-drawing{opacity:.28;width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sheet a{transition:background-color .25s}
+  .sheet a:after{transition:opacity .2s}
+  .feature .view img,.faces img,.practice img{transition:scale .7s var(--ease)}
+  .feature .view:hover img,.practice figure:hover img{scale:1.03}
+  .faces li{overflow:hidden}
+  .sheet a:is(:hover,:focus-visible) .hi[pathLength]{stroke-dasharray:1;animation:trace .9s var(--ease)}
+  /* Browsers without scroll timelines show the finished drawing. */
+  @supports(animation-timeline:view()){
+    .outline-drawing,.diagram .figure,.bust .strata{animation:unveil linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    .principles li{animation:settle-up linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  }
+}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes unveil{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes settle-up{from{translate:0 18px}}

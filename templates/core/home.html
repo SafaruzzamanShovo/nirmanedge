@@ -31,25 +31,18 @@
     <small aria-live="polite">{% if show_cover %}AI architectural study · Cantilever{% elif studies %}{{ studies.0.image_credit }}{% if studies.0.image_credit %} · {% endif %}{{ studies.0.title }}{% endif %}</small>
   </div>
 </section>
-<section class="wrap pair practice">
-  <div class="start-here">
-    <p class="tag">Where to start</p>
-    <nav aria-label="Find services by project need">
-      <a href="#expertise" data-need="Design">I’m planning a building <span>↓</span></a>
-      <a href="#expertise" data-need="Review">I need a design review <span>↓</span></a>
-      <a href="#expertise" data-need="Site">I have a site to assess <span>↓</span></a>
-    </nav>
-  </div>
+<section class="wrap practice">
   <div>
-    <h2 class="display statement">{{ site.practice_title }}</h2>
+    <h2 class="display">{{ site.practice_title }}</h2>
     <p>{{ site.practice_text }}</p>
     <a class="textlink" href="{% url 'core:about' %}">About the practice ↗</a>
     <a class="textlink" href="{% url 'core:team' %}">Meet our team ↗</a>
   </div>
+  {% if practice_image.asset %}<figure>{% include "parts/image.html" with image=practice_image sizes="(max-width: 900px) 100vw, 55vw" %}{% if practice_image.image_credit %}<figcaption>{{ practice_image.image_credit }}</figcaption>{% endif %}</figure>{% endif %}
 </section>
-<section id="expertise" class="wrap split drafting">
-  <div><h2 class="display">Complete engineering solutions</h2>{% include "parts/index.html" %}</div>
-  {% include "parts/drawing.html" %}
+<section id="expertise" class="wrap drafting">
+  <h2 class="display">Complete engineering solutions</h2>
+  {% include "parts/index.html" %}
 </section>
 {% if projects %}{% include "parts/project.html" %}{% endif %}
 {% if studies_preview %}{% include 'demo/collection.html' with entries=studies_preview heading='Selected concepts' %}{% endif %}

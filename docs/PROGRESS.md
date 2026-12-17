@@ -135,3 +135,7 @@ Existing databases need migrate and then import_site_content. The earlier Manrop
 ## 2026-12-17 | Owner answers applied
 
 Corrected Kamal Palace to two units on each floor in the seed, import and local database. Recorded the advisor, publication and portrait decisions in CONTENT_ISSUES.md. Larger portraits can replace the current three through the administration.
+
+## 2026-12-17 | Sections below the cover redesigned
+
+The owner kept the cover and asked for a new design everywhere else with smaller type. Added ten isometric service figures, a service sheet, a project mosaic, a principles row built from the logo, a compact team grid, an advisor panel with ground layers, and a closing drawing that returns to the cover building. The building model moved from the homepage to Services. Inner pages share a short sky heading. The cover and header render pixel for pixel as before.

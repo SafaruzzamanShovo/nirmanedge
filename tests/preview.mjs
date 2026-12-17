@@ -50,13 +50,14 @@ try {
       await page.getByLabel("Next study").click();
       assert.equal(await page.locator("#count").innerText(),"02");
       await page.locator(".filters button").last().click();
-      assert.equal(await page.locator("details:visible").count(),3);
-      await page.locator("summary:visible").first().click();
+      assert.equal(await page.locator(".sheet li:visible").count(),3);
+      const service=await page.locator(".sheet a:visible").first().getAttribute("href");
+      await page.goto("/services");
       await page.locator("[data-note]").first().press("Enter");
       assert.match(await page.locator("#note").innerText(),/Roof/);
       await page.locator(".drawing button").click();
       assert(await page.locator(".built").count());
-      await page.locator("details[open] a").click();
+      await page.goto(service);
       await page.locator('a[href*="?service="]').click();
       assert.equal(await page.locator("select").inputValue(),"soil-investigation");
       await page.locator("form button").click();

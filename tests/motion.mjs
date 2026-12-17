@@ -43,16 +43,16 @@ try {
   await page.getByLabel("Previous study").click();
   await page.locator(".slide.cantilever.active").waitFor();
   assert.equal(await page.locator(".slide.active").count(),1);
-  await page.locator('[data-need="Review"]').press("Enter");
-  assert(await page.locator('[data-group="Review"]:focus').count());
-  assert.equal(await page.locator(".service-index details:visible").count(),3);
+  await page.locator('[data-group="Review"]').press("Enter");
+  assert.equal(await page.locator(".sheet li:visible").count(),3);
+  assert.match(await page.locator(".filter-guide").innerText(),/Check existing work/);
   await page.locator(".filters button").first().click();
-  await scroll(page,".drawing",50);
-  await page.locator(".service-index summary").first().hover();
-  await page.locator(".service-preview:not(:empty)").waitFor();
-  await page.waitForTimeout(250);
+  assert.equal(await page.locator(".sheet li:visible").count(),10);
+  await page.locator(".sheet a").first().hover();
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector(".sheet .hi[pathLength]")).animationName==="trace");
   await page.screenshot({path:".qa/motion/service.png"});
-  await page.locator(".service-index summary").first().press("Enter");
+  await page.goto("/services");
+  await scroll(page,".drawing",50);
   await page.locator("[data-note]").last().press("Space");
   assert.match(await page.locator("#note").innerText(),/Slab/);
   const toggle = page.locator(".drawing button");
@@ -61,6 +61,7 @@ try {
   assert.equal(await toggle.innerText(),"Show blueprint");
   assert.equal(await page.locator("#slab .roof").evaluate(el=>getComputedStyle(el).fill),"rgb(245, 237, 222)");
   await page.locator(".drawing").screenshot({path:".qa/motion/model.png"});
+  await page.goto("/");
   await scroll(page,".cover",1050);
   await page.waitForFunction(()=>document.querySelector('script[src*="motion.js"]'));
   await page.waitForFunction(()=>document.querySelector(".structure path").style.strokeDasharray);
@@ -132,10 +133,8 @@ try {
       assert(await mobile.locator("#nav").isVisible());
       assert.equal(await mobile.locator("#cut").isVisible(),false);
       await mobile.locator(".fallback-menu summary").tap();
-      assert(await mobile.locator(".drawing svg").isVisible());
     }
-    await mobile.locator(".service-index summary").first().tap();
-    assert(await mobile.locator("details[open] a").isVisible());
+    assert.equal(await mobile.locator(".sheet a:visible").count(),10);
     await mobile.locator(".cover").scrollIntoViewIfNeeded();
     assert.equal(await loaded(mobile),false);
     assert.equal(await mobile.locator(".elevation").isVisible(),false);

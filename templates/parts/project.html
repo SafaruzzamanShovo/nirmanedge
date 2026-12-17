@@ -1,5 +1,5 @@
 {% for item in projects %}
-<article class="split feature">
+<article class="feature{% if item.gallery|length > 4 %} mosaic{% endif %}">
   {% if item.gallery %}<a class="cover" href="{% url 'core:project' item.slug %}" aria-label="View {{ item.title }} project">
     {% include "parts/image.html" with image=item.gallery.0 preview=True %}
     {% if item.gallery.0.bundled_image == "p5" and not item.gallery.0.image %}
@@ -7,14 +7,18 @@
     {% endif %}
   </a>{% endif %}
   <div class="feature-copy">
-    <p class="tag">{{ item.get_status_display }} · {{ item.year }}</p>
+    <p class="tag">{{ item.get_status_display }}</p>
     <h2 class="display">{{ item.title }}</h2>
-    <p>{{ item.location }}</p>
-    {% if item.category %}<p class="classification">{{ item.category }}</p>{% endif %}
-    {% if item.gallery|length > 1 %}<div class="views">
-      {% for view in item.gallery|slice:"1:5" %}<a href="{% url 'core:project' item.slug %}" tabindex="-1" aria-hidden="true">{% include "parts/image.html" with image=view preview=True sizes="200px" %}</a>{% endfor %}
-    </div>{% endif %}
+    {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+    <dl>
+      <div><dt>Location</dt><dd>{{ item.location }}</dd></div>
+      <div><dt>Year</dt><dd>{{ item.year }}</dd></div>
+      {% if item.category %}<div><dt>Type</dt><dd>{{ item.category }}</dd></div>{% endif %}
+    </dl>
     <a class="textlink" href="{% url 'core:project' item.slug %}">View {% if item.status == 'proposed' %}proposal{% else %}project{% endif %} ↗</a>
   </div>
+  {% if item.gallery|length > 4 %}{% for view in item.gallery|slice:"1:5" %}
+  <a class="view" href="{% url 'core:project' item.slug %}" tabindex="-1" aria-hidden="true">{% include "parts/image.html" with image=view sizes="(max-width: 640px) 50vw, 33vw" %}</a>
+  {% endfor %}{% endif %}
 </article>
 {% empty %}{% include 'parts/empty.html' with section='projects' %}{% endfor %}

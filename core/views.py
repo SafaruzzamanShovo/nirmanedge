@@ -24,7 +24,9 @@ def home(request: HttpRequest) -> HttpResponse:
     return render(request, "core/home.html", {
         "title": "Engineering Consultants",
         "studies": studies, "show_cover": cover,
-        "services": Service.objects.published().only("title", "description", "slug", "category"),
+        # The cover drawing replaces the first study, which then introduces the practice.
+        "practice_image": studies[0] if studies else None,
+        "services": Service.objects.published().only("title", "description", "slug", "category", "seed_key"),
         "projects": public_projects()[:1],
         "articles": public_articles()[:2],
         "values": CoreValue.objects.published(), "strengths": Strength.objects.published(),

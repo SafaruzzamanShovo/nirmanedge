@@ -6,7 +6,7 @@
 .plate>div:first-child{overflow:hidden;background:var(--warm)}
 .plate img{width:100%;height:auto;aspect-ratio:74/30;object-fit:cover}
 .plate .tag,.biography .tag,.folio .tag{margin:1.35rem 0 .7rem}
-.plate h3,.portrait-row h3,.sample-service h2,.folio h2,.biography h2{font:500 clamp(1.55rem,2.6vw,3.4rem)/1.13 var(--type);letter-spacing:-.046em;margin:0 0 .65rem}
+.plate h3,.portrait-row h3,.sample-service h2,.folio h2,.biography h2{font:500 1.25rem/1.13 var(--type);letter-spacing:-.02em;margin:0 0 .65rem}
 .plate p:last-child,.portrait-row p:last-child{max-width:48ch;color:#354953}
 .plate:is(:hover,:focus-visible) h3,.portrait-row:is(:hover,:focus-visible) h3{color:var(--rust)}
 .portrait-row{display:grid;grid-template-columns:clamp(90px,12vw,170px) 1fr minmax(0,32%);align-items:center;gap:3.5vw;border-top:1px solid var(--line);padding:1.3rem 0}
@@ -20,7 +20,7 @@
 .facts{margin-top:2rem}
 .facts dt{border-top:1px solid var(--line);padding-top:1rem;font-weight:800}
 .facts dd,.answers details p{margin:0 0 1rem}
-.answers summary{display:list-item;cursor:pointer;color:var(--ink);font:500 clamp(1.2rem,1.6vw,2rem)/1.35 var(--type);padding:1rem 0}
+.answers summary{display:list-item;cursor:pointer;color:var(--ink);font:500 1.0625rem/1.35 var(--type);padding:1rem 0}
 .answers summary:hover{color:var(--rust)}
 .answers details{border-top:1px solid var(--line)}
 .folio header{padding-bottom:2.4rem}
@@ -32,7 +32,7 @@
 .folio .gallery .discipline-link{margin-bottom:.5rem}
 @media(min-width:1024px){
   .plates:has(.plate:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
-  .plates:has(.plate:nth-child(3):last-child) h3{font-size:clamp(1.35rem,2.1vw,2.5rem)}
+  .plates:has(.plate:nth-child(3):last-child) h3{font-size:1.2rem}
 }
 @media(max-width:760px){
   .folio .gallery{gap:1.6rem}

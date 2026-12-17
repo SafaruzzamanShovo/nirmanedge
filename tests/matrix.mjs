@@ -6,7 +6,7 @@ import axe from "axe-core";
 const baseURL = process.env.SITE_URL;
 assert.equal(new URL(baseURL).hostname, "127.0.0.1");
 assert.equal(process.env.DJANGO_TEST_SERVER, "1");
-const screens = [[1920,1080],[1440,900],[1366,768],[1024,768],[768,1024],
+const screens = [[2560,1080],[1920,1080],[1280,800],[320,720],[844,390],[901,900],[1440,900],[1366,768],[1024,768],[768,1024],
   [430,932],[390,844],[375,812],[360,800]];
 const browser = await chromium.launch({channel:"chrome"});
 const output = ".qa/matrix";
@@ -70,6 +70,9 @@ try {
         for(const el of document.querySelectorAll("h1,h2,h3,nav a,button,summary,input,select,textarea")){
           if(el.clientWidth && el.scrollWidth>el.clientWidth+2) issues.push("clipped "+el.tagName+" "+el.textContent.trim().slice(0,28));
         }
+        for (const link of document.querySelectorAll("#nav a:not(.outline)")){
+          if(link.offsetHeight>60) issues.push("navigation wrap "+link.textContent);
+        }
         const hrefs = [];
         for (const a of document.links) {
           const url = new URL(a.href);
@@ -87,7 +90,17 @@ try {
         await page.screenshot({path:output+"/"+width+(path==="/"?"-home":path.replaceAll("/","-"))+".png"});
       }
       if ([390,1440].includes(width)) await scan(page,label);
-      if(path==="/" && width<=768) {
+      if(path==="/") {
+        const trace = page.locator(".trace-switch");
+        assert.equal(await trace.getAttribute("aria-expanded"),"true");
+        await trace.press("Enter");
+        assert.equal(await trace.getAttribute("aria-expanded"),"false");
+        assert(await page.locator("#cut").isHidden());
+        await trace.press("Space");
+        assert.equal(await trace.getAttribute("aria-expanded"),"true");
+        assert(await page.locator("#cut").isVisible());
+      }
+      if(path==="/" && width<=900) {
         await page.locator("#menu").press("Enter");
         await page.keyboard.press("Tab");
         assert(await page.locator("#nav a:focus").count());

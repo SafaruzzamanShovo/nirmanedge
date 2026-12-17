@@ -50,7 +50,12 @@ gsap.matchMedia().add("(min-width: 901px) and (prefers-reduced-motion: no-prefer
   const index = document.querySelector(".service-index");
   let observer;
   if (index && "ResizeObserver" in window) {
-    observer = new ResizeObserver(() => ScrollTrigger.refresh(true));
+    let height = index.offsetHeight;
+    observer = new ResizeObserver(() => {
+      if (index.offsetHeight === height) return;
+      height = index.offsetHeight;
+      ScrollTrigger.refresh(true);
+    });
     observer.observe(index);
   }
   return () => {

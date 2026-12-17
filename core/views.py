@@ -15,9 +15,13 @@ def favicon(request: HttpRequest) -> HttpResponse:
 
 
 def home(request: HttpRequest) -> HttpResponse:
+    studies = list(HeroSlide.objects.published())
+    # The linework only accompanies the original study sequence. An editor's
+    # replacement or reordered first slide takes precedence.
+    cover = bool(studies and studies[0].bundled_image == "dusk" and not studies[0].image)
     return render(request, "core/home.html", {
         "title": "Engineering Consultants",
-        "studies": HeroSlide.objects.published(),
+        "studies": studies, "show_cover": cover,
         "services": Service.objects.published().only("title", "description", "slug", "category"),
         "projects": public_projects()[:1],
         "articles": public_articles()[:2],

@@ -1,10 +1,11 @@
 <div class="service-index">
   <div class="filters" hidden aria-label="Filter services" role="group">
-    <button aria-pressed="true">All</button>
-    <button aria-pressed="false">Design</button>
-    <button aria-pressed="false">Review</button>
-    <button aria-pressed="false">Site</button>
+    <button data-group="" aria-pressed="true">All</button>
+    <button data-group="Design" data-guide="Plan the layout, frame, interiors and building services." aria-pressed="false">Design</button>
+    <button data-group="Review" data-guide="Check existing work or prepare drawings for submission." aria-pressed="false">Review</button>
+    <button data-group="Site" data-guide="Survey a plot, investigate soil conditions or manage work on site." aria-pressed="false">Site</button>
   </div>
+  <p class="filter-guide" role="status" aria-atomic="true"></p>
   {% for s in services %}
   <details data-category="{{ s.category }}">
     <summary data-preview="{{ s.description }}"><span>{{ forloop.counter|stringformat:"02d" }}</span>{{ s.title }}</summary>

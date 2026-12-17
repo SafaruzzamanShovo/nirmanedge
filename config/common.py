@@ -7,7 +7,10 @@ from .office import UNFOLD
 BASE_DIR = Path(__file__).resolve().parent.parent
 env = environ.Env()
 
+DEMO_MODE = False
+
 INSTALLED_APPS = [
+    "demo",
     "unfold",
     "django.contrib.admin",
     "django.contrib.auth",
@@ -46,6 +49,7 @@ TEMPLATES = [{
         "context_processors": [
             "django.template.context_processors.request",
             "core.site.site",
+            "demo.views.preview",
             "django.contrib.auth.context_processors.auth",
             "django.contrib.messages.context_processors.messages",
         ],

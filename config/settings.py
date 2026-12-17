@@ -14,3 +14,10 @@ DATABASES = {
 }
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 LOCAL_CONCEPTS = DEBUG
+
+DEMO_MODE = DEBUG and env.bool("DEMO_MODE", default=False)
+if DEMO_MODE:
+    ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
+    ALLOW_INDEXING = False
+    MIDDLEWARE = ["demo.middleware.LocalPreview", *MIDDLEWARE]
+    LOCAL_CONCEPTS = False

@@ -1,26 +1,20 @@
 {% extends "base.html" %}
 {% block content %}
+<div class="enquiry">
 {% if consultation %}
-  {% include 'parts/intro.html' with label="Contact" heading=title %}
+  {% include 'parts/intro.html' with label="Contact" heading="Request a consultation" %}
 {% else %}
   {% include 'parts/intro.html' with label="Contact" heading=site.contact_heading %}
 {% endif %}
+<nav aria-label="Contact options" class="contact-options">{% with phone=site.phones.splitlines.0 %}{% if phone %}<a href="tel:{{ phone|cut:' ' }}">Call the office ↗</a>{% endif %}{% endwith %}<a href="#office">Office details ↓</a></nav>
 <div class="split wrap contact">
-  <address>
-    <h2 class="tag">Office</h2>
-    <p>{{ site.address }}</p>
-    <h2 class="tag">Call or write</h2>
-    {% for phone in site.phones.splitlines %}<a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a>{% endfor %}
-    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-    <a href="{{ site.whatsapp }}">WhatsApp ↗</a>
-  </address>
-  <form method="post" action="{{ request.path }}#result" novalidate>
+  <form id="enquiry-form" method="post" action="{{ request.path }}#result" novalidate>
     {% csrf_token %}
     {% for field in form.hidden_fields %}{{ field }}{% endfor %}
     <div id="result" tabindex="-1">
       {% for message in messages %}<p class="confirmation" role="status">{{ message }}</p>{% endfor %}
-      <h2>{% if consultation %}Request a consultation{% else %}Send an enquiry{% endif %}</h2>
-      <p>We store your details to respond to this request. Please leave out confidential information.</p>
+      <h2>{% if consultation %}Choose a date{% else %}What are you planning?{% endif %}</h2>
+      <p>Tell us where the site is and what you need help with. We store your details to reply. Leave out confidential information.</p>
       {% if consultation %}
         <a class="textlink" href="{% url 'core:contact' %}">General enquiry ↗</a>
       {% else %}
@@ -35,8 +29,8 @@
       {% endif %}
     </div>
     {% for field in form.visible_fields %}
-      <div class="field">
-        {{ field.label_tag }}
+      <div class="field field-{{ field.name }}">
+        {{ field.label_tag }}{% if not field.field.required %}<small>Optional</small>{% endif %}
         {% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
         {{ field }}
         {{ field.errors }}
@@ -44,5 +38,14 @@
     {% endfor %}
     <button class="solid" type="submit">{% if consultation %}Request consultation{% else %}Send enquiry{% endif %} →</button>
   </form>
+  <address id="office">
+    <h2 class="tag">Cumilla office</h2>
+    <p>{{ site.address }}</p>
+    <h2 class="tag">Call or write</h2>
+    {% for phone in site.phones.splitlines %}<a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a>{% endfor %}
+    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <a href="{{ site.whatsapp }}">WhatsApp ↗</a>
+  </address>
+</div>
 </div>
 {% endblock %}

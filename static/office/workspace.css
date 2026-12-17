@@ -27,7 +27,7 @@
 .ne-panels h2 a{font:600 13px sans-serif;color:var(--accent)}
 .ne-row{border-top:1px solid var(--edge);font-weight:600;overflow-wrap:anywhere}
 .ne-row small{display:block;color:var(--muted);font-size:12px;font-weight:400}
-.ne-row>small{flex:none}
+.ne-row>small{flex:none;text-align:right}
 .ne-row .ne-unread{color:var(--accent);font-weight:700;background:var(--wash);padding:4px 9px;border-radius:4px}
 .ne-stats a:hover,.ne-row:hover,.ne-actions a:hover{background:var(--wash)}
 @media(max-width:1050px){.ne-banner{background-position:right -120px center,0 0,0 0,0 0}}

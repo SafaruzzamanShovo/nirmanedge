@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+{% with frames=sample.pictures.all %}
+{% if sample.kind == "person" %}
+<article class="wrap split biography">
+  {% include 'demo/img.html' with frame=frames.0 eager=True %}
+  <div><p class="tag"><a href="{% url 'core:team' %}#sample-team">Team</a> / Fictional profile</p>
+    <h1 class="display">{{ sample.title }}</h1><h2>{{ sample.role }}</h2>
+    <p>{{ sample.category }}</p>{{ sample.body|linebreaks }}
+    <p class="tag">Areas of focus</p><p>{{ sample.scope }}</p></div>
+</article>
+{% elif sample.kind == "project" %}
+<article class="folio">
+  <header class="wrap">
+    <p class="tag"><a href="{% url 'core:projects' %}">Projects</a> / Fictional concept · {{ sample.year }}</p>
+    <h1 class="display">{{ sample.title }}</h1>
+    <p>{{ sample.category }} · {{ sample.location }}, Bangladesh</p>
+  </header>
+  <div class="gallery wrap">
+  {% for frame in frames %}
+    <figure>
+      <a href="{% url 'demo-art' frame.pk 'full' %}" data-caption="{{ frame.image_alt }}">
+        {% if forloop.first %}{% include 'demo/img.html' with eager=True sizes="90vw" %}
+        {% else %}{% include 'demo/img.html' %}{% endif %}
+      </a>
+      <figcaption>{{ forloop.counter|stringformat:"02d" }} / {{ frame.image_alt }} · Illustration</figcaption>
+    </figure>
+    {% if forloop.first %}
+    <section class="pair">
+      <div><h2>{{ sample.summary }}</h2>{{ sample.body|linebreaks }}</div>
+      <div><h3 class="tag">Engineering scope</h3><p>{{ sample.scope }}</p>
+      <h3 class="tag">Design considerations</h3><p>{{ sample.considerations }}</p>
+      {% for service in disciplines %}<a class="textlink discipline-link" href="{% url 'core:service' service.slug %}">{{ service.title }} ↗</a>{% endfor %}</div>
+    </section>
+    {% endif %}
+  {% endfor %}
+  </div>
+  {% include 'parts/viewer.html' with title=sample.title %}
+  {% if previous %}<nav class="study-nav" aria-label="Demo projects">
+    <a href="{% url 'demo-detail' previous %}">← Previous project</a>
+    <a href="{% url 'demo-detail' following %}">Next project →</a>
+  </nav>{% endif %}
+</article>
+{% include 'demo/collection.html' with entries=examples heading="Related studies" %}
+{% else %}
+<article class="wrap reading sample-article">
+  <p class="tag"><a href="{% url 'core:blog' %}">Journal</a> / Demo · {{ sample.category }}</p>
+  <h1 class="display">{{ sample.title }}</h1><p>{{ sample.summary }}</p>
+  {% include 'demo/img.html' with frame=frames.0 eager=True sizes="90vw" %}
+  {{ sample.body|linebreaks }}<small>Illustrative article for discussion. Seek advice from a qualified professional for your site.</small>
+</article>
+{% endif %}
+{% endwith %}
+{% endblock %}

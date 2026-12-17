@@ -1,0 +1,5 @@
+<dialog aria-label="{{ title }} gallery">
+  <div class="bar"><strong>{{ title }} · {% if project %}{{ project.get_status_display }}{% else %}Fictional concept{% endif %}</strong><button aria-label="Close gallery" autofocus>×</button></div>
+  <img alt="">
+  <div class="bar"><button aria-label="Previous image">←</button><span aria-live="polite"></span><button aria-label="Next image">→</button></div>
+</dialog>

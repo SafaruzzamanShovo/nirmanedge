@@ -1,0 +1,50 @@
+{% load static %}
+<div class="slide active cantilever" data-caption="AI architectural study · Cantilever">
+  <div class="artboard">
+    <img width="1774" height="887" fetchpriority="high" decoding="async"
+         src="{% static 'images/cantilever-1774.webp' %}"
+         srcset="{% static 'images/cantilever-800.webp' %} 800w, {% static 'images/cantilever-1280.webp' %} 1280w, {% static 'images/cantilever-1774.webp' %} 1774w"
+         sizes="(max-width:600px) 140vw, 100vw"
+         alt="Illustrative study of a concrete cantilever above timber fins and glazing">
+    <svg viewBox="0 0 1774 887" aria-hidden="true" fill="none">
+      <g class="extension">
+        <path d="M776 683 1358 54 1400 9M1358 0V887M776 683 699 766M776 683V841M776 686 623 642M1318 287 1318 192"/>
+        <path d="M749 656 1304 54M1289 39l30 30M733 642l31 30"/>
+      </g>
+      <g class="anchors"><circle cx="776" cy="683" r="6"/><circle cx="1357" cy="54" r="6"/></g>
+    </svg>
+    <div class="ink-layer">
+      <svg viewBox="0 0 1774 887" aria-hidden="true" fill="none">
+      <defs>
+        <pattern id="sun-fins" width="17" height="12" patternUnits="userSpaceOnUse">
+          <path d="M0 0V12M5 0V12" opacity=".75"/>
+        </pattern>
+        <pattern id="soffit" width="9" height="9" patternUnits="userSpaceOnUse">
+          <path d="M0 9 9 0" opacity=".3"/>
+        </pattern>
+      </defs>
+      <path d="M776 687 1318 288V492L979 744Z" fill="url(#soffit)"/>
+      <path d="M1405 230 1650 453V661L1405 511Z" fill="url(#sun-fins)"/>
+      <path opacity=".56" d="M776 685 1357 89 1405 126M979 746 1357 469 1650 649M979 859 1318 783M990 738V864M1057 689V850M1121 636V836M1225 560V813M1417 240V512M1367 98V887M1379 109V887M1392 117V887M1405 510V887M1487 562V887M1569 610V887M1650 661V887M1650 451 1774 406M1650 477 1774 437M1638 329 1774 267"/>
+      <path stroke-dasharray="9 5" opacity=".65" d="M716 746 1410 0M1318 0V887M1357 0V887M744 676 1710 885M1100 32H1644M770 631 1357 5 1681 322M960 773 1375 458 1750 689"/>
+      <path stroke="#ff985b" stroke-width="2" d="M1100 55H1504M1357 0V97M1310 288h16m-8-8v16M1348 480h18m-9-9v18M971 744h16m-8-8v16"/>
+      <g class="outline-study">
+        <path pathLength="1" d="M776 681 1357 54 1638 329 1569 367 1405 225V511L1650 661M1357 54V887M776 681v6l542-399v508l-339 75V744L776 687M979 744l339-252M1405 225v-99l-48-37M1570 367l204-87M1650 661V451l124-45"/>
+        <path pathLength="1" d="M1065 685V851M1129 629V835M1233 553V816M1357 480 1664 672M1318 287 1357 253M1318 494l-208 121M1472 275v280M1501 301v268M1528 324v262M1555 346v256M1583 378v240M1610 405v228M1634 427v221"/>
+        <path class="datum" pathLength="1" d="M776 687 1318 288 1318 795 979 870"/>
+      </g>
+      <g class="anchors"><circle cx="776" cy="683" r="6"/><circle cx="1357" cy="54" r="6"/></g>
+      </svg>
+    </div>
+  </div>
+</div>
+<button type="button" class="trace-switch" aria-controls="compare-view" aria-expanded="false" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+  <span>Drawing view</span>
+</button>
+<div id="compare-view" class="comparison" hidden>
+  
+  <input type="range" id="cut" min="0" max="100" value="54" aria-label="Compare rendering and drawing" aria-describedby="cut-note">
+  <span class="cut-line" aria-hidden="true"><span>↔</span></span>
+  <span id="cut-note" class="sr-only">Slide left for more of the drawing or right for more of the rendering. Use arrow keys for smaller changes.</span>
+</div>

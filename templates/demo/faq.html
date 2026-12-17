@@ -1,0 +1,8 @@
+<section class="wrap pair answers">
+  <h2 class="display">Common questions</h2>
+  <div>{% for question,answer in supplement.questions %}<details>
+    <summary>{{ question }}</summary><p>{{ answer }}</p>
+  </details>{% endfor %}
+  <a class="textlink" href="{% url 'core:consultation' %}?service={{ service.slug }}">Request a consultation ↗</a></div>
+</section>
+{% include 'demo/collection.html' with entries=examples heading="Design examples" %}

@@ -18,6 +18,12 @@ def advisor(request: HttpRequest) -> HttpResponse:
     person = Advisor.objects.published().first()
     if not person:
         raise Http404
+    sections = (
+        ("Education", person.education), ("Specialization", person.specialization),
+        ("Experience", person.experience), ("Memberships", person.memberships),
+        ("International training", person.training),
+    )
     return render(request, "team/advisor.html", {
+        "credentials": [(key, text.splitlines()) for key, text in sections if text.strip()],
         "title": f"{person.title} | {person.role}", "advisor": person, "seo": person,
     })

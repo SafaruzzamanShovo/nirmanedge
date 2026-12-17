@@ -2,7 +2,7 @@
 {% if image.asset %}
 {% if preview and not image.image %}
 <picture>
-  <source media="(max-width: 480px)" srcset="{% static image.asset.small %}">
+  <source media="(max-width: 480px)" srcset="{% static image.asset.preview %}">
 {% endif %}
 <img src="{{ image.image_url }}"
      {% if not image.image %}

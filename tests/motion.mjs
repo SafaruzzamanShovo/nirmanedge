@@ -27,9 +27,26 @@ try {
   });
   await page.goto("/");
   assert.equal(await loaded(page),false);
+  const drawingView = page.locator(".trace-switch");
+  const divider = page.locator("#cut");
+  assert(await divider.isVisible());
+  await divider.press("ArrowRight");
+  assert.equal(await divider.inputValue(), "55");
+  await divider.press("Escape");
+  assert(await drawingView.evaluate(el=>el===document.activeElement));
+  await drawingView.press("Enter");
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector(".outline-study")).opacity==="1");
+  await page.screenshot({path:".qa/motion/cover-lines.png"});
+  await drawingView.press("Space");
   await page.getByLabel("Next study").click();
+  await page.locator(".slide.active:not(.cantilever) img").waitFor();
   await page.getByLabel("Previous study").click();
+  await page.locator(".slide.cantilever.active").waitFor();
   assert.equal(await page.locator(".slide.active").count(),1);
+  await page.locator('[data-need="Review"]').press("Enter");
+  assert(await page.locator('[data-group="Review"]:focus').count());
+  assert.equal(await page.locator(".service-index details:visible").count(),3);
+  await page.locator(".filters button").first().click();
   await scroll(page,".drawing",50);
   await page.locator(".service-index summary").first().hover();
   await page.locator(".service-preview:not(:empty)").waitFor();
@@ -87,6 +104,10 @@ try {
   assert.match(await page.locator("dialog span").innerText(),/2 \/ 5/);
   await page.keyboard.press("Escape");
   assert(await page.locator(".gallery a:focus").count());
+  await page.goto("/services/structural-design");
+  await page.locator(".model-study summary").press("Enter");
+  await page.locator(".drawing button").click();
+  assert(await page.locator(".drawing.built").count());
   await page.goto("/team");
   await page.locator(".person").first().hover();
   await page.waitForFunction(()=>getComputedStyle(document.querySelector(".person > :first-child")).transform!=="none");
@@ -96,12 +117,17 @@ try {
     const mobile = await open({javaScriptEnabled,viewport:{width:390,height:844},hasTouch:true});
     await mobile.goto("/");
     if (javaScriptEnabled) {
+      const slider = mobile.locator("#cut");
+      await slider.tap({position:{x:80,y:28}});
+      assert(Number(await slider.inputValue()) < 40);
       await mobile.locator("#menu").tap();
       await mobile.keyboard.press("Escape");
       assert(await mobile.locator("#menu:focus").count());
     } else {
+      assert.equal(await mobile.locator("#cut").isVisible(),false);
       await mobile.locator(".fallback-menu summary").tap();
       assert(await mobile.locator("#nav").isVisible());
+      assert.equal(await mobile.locator("#cut").isVisible(),false);
       await mobile.locator(".fallback-menu summary").tap();
       assert(await mobile.locator(".drawing svg").isVisible());
     }

@@ -68,3 +68,10 @@ Publish **Blog categories** before assigning **Articles**. Add optional **Tags**
 Open **Inquiries** or **Consultations**. Search by numeric reference and filter by read state, workflow status or date. Both lists omit private contact details. Open one record to review it privately. A preferred consultation date is a request, not a confirmed appointment.
 
 Set **Is read** explicitly or use **Mark selected as read** or **Mark selected as unread**. Opening a message alone leaves it unchanged. Read state is shared by staff. Older records start unread after migration. Move workflow status from **New** to **Reviewing** to **Closed** as appropriate. These changes do not send replies. Submitted fields remain read-only. Keep personal data out of screenshots, logs and editorial content. Follow the approved retention and response process.
+## Choosing the opening image
+
+The initial bundled dusk slide also enables an introductory AI study called Cantilever with a drawing switch. Put a different published slide first or upload a replacement on that first slide to lead with your own image and omit the paired study. Check the caption, alternative text and mobile crop after saving. Keep illustrative studies distinct from commissioned work.
+
+## Local collection | 17 December 2026
+
+[Demo management](DEMO_CONTENT_GUIDE.md) covers the separate preview sidebar and [content replacement](CONTENT_REPLACEMENT_GUIDE.md) covers uploads, draft status and advisor fields. Standard publication actions cannot publish entries in this collection.

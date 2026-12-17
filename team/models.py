@@ -29,4 +29,8 @@ class TeamMember(Person):
 
 
 class Advisor(Person):
-    pass
+    education = models.TextField(blank=True, help_text="Verified timeline, one dated entry per line")
+    memberships = models.TextField(blank=True)
+    specialization = models.TextField(blank=True)
+    training = models.TextField(blank=True, help_text="Confirmed international training")
+    experience = models.TextField(blank=True)

@@ -1,19 +1,24 @@
 {% extends "base.html" %}
 {% block content %}
 {% include "parts/intro.html" with label="The practice" heading="About us" lead=site.description %}
-{% include "parts/study.html" with priority=True %}
-<section class="wrap pair">
-  <h2 class="tag">Our work</h2>
+<section class="story wrap split">
+  {% include "parts/study.html" with priority=True %}
   <div>
-    <h3 class="display">{{ site.about_heading }}</h3>
+    <h2 class="display">{{ site.about_heading }}</h2>
     {{ site.about_text|linebreaks }}
     <a class="textlink" href="{% url 'core:services' %}">Explore services ↗</a>
     <a class="textlink" href="{% url 'core:team' %}">Meet the team ↗</a>
   </div>
 </section>
 {% if values %}
-<section class="wrap pair"><h2 class="tag">Core values</h2>
+<section class="wrap pair">
+  <h2 class="tag">Core values</h2>
   <div class="prose">{% for item in values %}<h3>{{ item.title }}</h3><p>{{ item.description }}</p>{% endfor %}</div>
 </section>
 {% endif %}
+<section class="wrap pair drafting purpose">
+  <h2 class="tag">Our work</h2>
+  <div><p class="display">{{ site.practice_text }}</p>
+  <a href="{% url 'core:why' %}" class="textlink">How we approach a project ↗</a></div>
+</section>
 {% endblock %}

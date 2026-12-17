@@ -1,14 +1,20 @@
 {% extends "base.html" %}
 {% block content %}
-<article>
-  {% include "parts/intro.html" with label=article.category.title heading=article.title lead=article.description %}
+<article class="essay">
+  {% include "parts/intro.html" with parent="blog" parent_label="Journal" label=article.category.title heading=article.title lead=article.description %}
   {% include "parts/study.html" with image=article priority=True %}
-  <div class="wrap prose reading">
-    {% for heading,text in article.sections %}
-    {% if heading %}<h2>{{ heading }}</h2>{% endif %}<p>{{ text }}</p>
-    {% endfor %}
-    {% for tag in article.public_tags %}<a class="textlink" href="{% url 'core:blog' %}?tag={{ tag.slug }}">{{ tag.title }}</a>{% endfor %}
-    <a href="{% url 'core:blog' %}" class="textlink">Back to blog ↗</a>
+  <div class="wrap pair">
+    <nav aria-label="Article sections" class="guide-index">
+      <p class="tag">In this guide</p>
+      {% for heading,text in article.sections %}{% if heading %}<a href="#section-{{ forloop.counter }}">{{ heading }}</a>{% endif %}{% endfor %}
+    </nav>
+    <div class="prose reading">
+      {% for heading,text in article.sections %}
+      {% if heading %}<h2 id="section-{{ forloop.counter }}">{{ heading }}</h2>{% endif %}<p>{{ text }}</p>
+      {% endfor %}
+      {% for tag in article.public_tags %}<a class="textlink" href="{% url 'core:blog' %}?tag={{ tag.slug }}">{{ tag.title }}</a>{% endfor %}
+      <a href="{% url 'core:blog' %}" class="textlink">Back to journal ↗</a>
+    </div>
   </div>
 </article>
 {% endblock %}

@@ -1,13 +1,24 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="split wrap drafting advisor">
+<article class="split wrap advisor">
   <div>
-    <p class="tag">{{ advisor.role }}</p>
+    <p class="tag"><a href="{% url 'core:team' %}">Our team /</a> {{ advisor.role }}</p>
     <h1 class="display">{{ advisor.title }}</h1>
     <p>{{ advisor.role }}, {{ site.title }}<br>{{ site.location }}</p>
-    {% if advisor.description %}<p>{{ advisor.description }}</p>{% endif %}
+    {% if advisor.description %}{{ advisor.description|linebreaks }}{% endif %}
     <a class="textlink" href="{% url 'core:team' %}">Meet our team ↗</a>
   </div>
-  {% if advisor.asset %}{% include "parts/image.html" with image=advisor %}{% else %}<div class="monogram" aria-hidden="true">{{ advisor.initials }}</div>{% endif %}
-</div>
+  {% if advisor.asset %}{% include "parts/image.html" with image=advisor priority=True %}{% else %}
+  <div class="monogram drafting" aria-hidden="true">
+    <svg viewBox="0 0 400 400" fill="none" stroke="currentColor">
+      <path d="M24 320 200 42 376 320ZM24 80 200 358 376 80ZM200 0V400M0 200H400" opacity=".22"/>
+      <circle cx="200" cy="200" r="158" stroke-dasharray="1 7"/>
+      <path d="M24 320H376M200 35V49M193 42H207" stroke="#ff8946"/>
+    </svg>{{ advisor.initials }}</div>{% endif %}
+</article>
+{% for heading,lines in credentials %}
+<section class="wrap pair credential">
+  <h2 class="display">{{ heading }}</h2><ul>{% for line in lines %}{% if line %}<li>{{ line }}</li>{% endif %}{% endfor %}</ul>
+</section>
+{% endfor %}
 {% endblock %}

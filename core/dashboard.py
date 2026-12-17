@@ -6,6 +6,7 @@ from django.http import HttpRequest
 from django.urls import reverse
 from django.utils import timezone
 
+from demo.models import Sample
 from blog.models import Article, Category, Tag
 from inquiries.models import ConsultationRequest, Inquiry
 from projects.models import Project, ProjectCategory, ProjectImage
@@ -72,6 +73,10 @@ def navigation(request: HttpRequest) -> list:
         ]
         if items:
             groups.append({"title": section, "items": items})
+    if visible(request, Sample):
+        groups.append({"title": "Local preview", "items": [dict(
+            title="Demonstration content", icon="science", link=link(Sample),
+        )]})
     return groups
 
 
@@ -83,7 +88,7 @@ def recent_content(request: HttpRequest) -> list:
     }
     queries = [
         model.objects.order_by().annotate(kind=Value(key)).values(
-            "id", "title", "updated_at", "kind",
+            "id", "title", "updated_at", "kind", "is_published", "publish_at",
         )
         for key, model in allowed.items()
     ]
@@ -93,6 +98,8 @@ def recent_content(request: HttpRequest) -> list:
     rows = combined.order_by("-updated_at", "kind", "-id")[:6]
     return [
         {**row, "type": allowed[row["kind"]]._meta.verbose_name.capitalize(),
+         "state": ("Draft" if not row["is_published"] else
+                   "Scheduled" if row["publish_at"] > timezone.now() else ""),
          "url": link(allowed[row["kind"]], "change", row["id"])}
         for row in rows
     ]

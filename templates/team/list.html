@@ -2,9 +2,14 @@
 {% block content %}
 {% include "parts/intro.html" with label="People" lead=site.team_intro %}
 {% regroup members by department as groups %}
+{% if groups %}
+<nav class="departments" aria-label="Departments">
+  {% for group in groups %}<a href="#group-{{ group.grouper.pk }}">{{ group.grouper }} <span aria-hidden="true">↓</span></a>{% endfor %}
+</nav>
+{% endif %}
 {% for group in groups %}
-<section class="wrap pair roster">
-  <h2 class="tag">{{ group.grouper }}</h2>
+<section class="wrap pair roster" id="group-{{ group.grouper.pk }}">
+  <h2 class="tag">{{ forloop.counter|stringformat:"02d" }} / {{ group.grouper }}</h2>
   <div>
     {% for person in group.list %}
     <article class="person">{% if person.asset %}{% include "parts/image.html" with image=person %}{% else %}<span aria-hidden="true">{{ person.initials }}</span>{% endif %}<div><h3>{{ person.title }}</h3><p>{{ person.role }}</p>{% if person.description %}<p>{{ person.description }}</p>{% endif %}</div></article>
@@ -12,7 +17,8 @@
   </div>
 </section>
 {% endfor %}
-{% if advisor %}<section class="wrap pair drafting">
+{% if demo_mode %}{% include 'demo/people.html' %}{% endif %}
+{% if advisor %}<section class="wrap pair drafting advisor-link">
   <h2 class="tag">Advisor</h2>
   <a class="display" href="{% url 'core:advisor' %}">{{ advisor.title }} ↗</a>
 </section>

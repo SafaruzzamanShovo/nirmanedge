@@ -11,10 +11,14 @@
 <body class="drafting failure">
 <main class="wrap">
   {% include 'parts/brand.html' %}
-  <p class="tag">Error {{ status }}</p>
+  <div class="fault">
+    <span aria-hidden="true">{{ status }}</span>
+    <p class="tag">Error {{ status }}</p>
   <h1 class="display">{{ heading }}</h1>
   <p>{{ message }}</p>
   <a class="textlink" href="{% url 'core:home' %}">Return home ↗</a>
+  <a class="textlink" href="{% url 'core:contact' %}">Contact the office ↗</a>
+  </div>
 </main>
 </body>
 </html>

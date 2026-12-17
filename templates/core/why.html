@@ -1,10 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
-{% include "parts/intro.html" with label="Our approach" lead=site.why_intro %}
-{% include "parts/study.html" with priority=True %}
-<section class="wrap pair">
-  <h2 class="tag">Where to begin</h2>
-  <div class="prose">
+{% include "parts/intro.html" with label="Our approach" heading="How a project takes shape" lead=site.why_intro %}
+<section class="wrap split path">
+  <div>
+    <h2 class="tag">Project decisions</h2>
     <ol class="process" role="list">
       {% for step in steps %}
       <li><h3>{{ step.title }}</h3><p>{{ step.description }}</p></li>
@@ -12,5 +11,6 @@
     </ol>
     <a class="textlink" href="{% url 'core:services' %}">Compare services ↗</a>
   </div>
+  {% include "parts/study.html" with priority=True %}
 </section>
 {% endblock %}

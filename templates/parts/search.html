@@ -1,3 +1,5 @@
+<details class="refine" {% if request.GET %}open{% endif %}>
+<summary>Search and filter</summary>
 <form class="lookup" method="get" role="search">
   <label>Search<input name="q" type="search" maxlength="100" value="{{ request.GET.q }}"></label>
   <label>Category<select name="category"><option value="">All categories</option>
@@ -11,3 +13,4 @@
   </select></label>{% endif %}
   <button class="solid">Apply</button><a class="textlink" href="{{ request.path }}">Reset</a>
 </form>
+</details>

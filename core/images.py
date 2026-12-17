@@ -18,6 +18,12 @@ class Image:
         return f"images/{self.key}-1024.webp"
 
     @property
+    def preview(self) -> str:
+        if self in PROPOSAL_IMAGES:
+            return f"images/{self.key}-560.webp"
+        return self.small
+
+    @property
     def small(self) -> str:
         return f"images/{self.key}-640.webp"
 

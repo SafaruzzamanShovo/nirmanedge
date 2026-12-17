@@ -1,0 +1,17 @@
+{% if entries %}
+<section class="wrap samples">
+  <div class="section-row"><h2 class="display">{{ heading }}</h2><p class="tag">Demo · Fictional studies</p></div>
+  <div class="plates{% if request.resolver_match.url_name == 'projects' %} portfolio-plates{% elif request.resolver_match.url_name == 'blog' %} journal-plates{% endif %}">
+  {% for entry in entries %}
+    <a class="plate" href="{{ entry.get_absolute_url }}">
+      <div>{% include "demo/img.html" with frame=entry.pictures.all.0 eager=False %}</div>
+      <div class="plate-copy">
+      <p class="tag">{{ entry.category }}{% if entry.year %} / {{ entry.year }}{% endif %}</p>
+      <h3>{{ entry.title }}<span aria-hidden="true">↗</span></h3>
+      <p>{{ entry.summary }}</p>
+      </div>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}

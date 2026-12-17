@@ -1,0 +1,640 @@
+[
+  {
+    "kind": "project",
+    "slug": "brick-veil-house",
+    "title": "Brick Veil House",
+    "category": "Luxury duplex",
+    "location": "Cumilla",
+    "year": 2026,
+    "summary": "A garden behind a perforated brick wall.",
+    "body": "Two generations share the garden without sharing every room. The entrance turns past a small fountain before reaching the main stair. Upstairs, a reading corner borrows light through the brickwork while the street stays out of view.",
+    "scope": "Study the stair opening, screen supports and courtyard drainage together.",
+    "considerations": "Leave access for cleaning both faces of the brick screen. Look at low afternoon sun from the sitting position.",
+    "services": [
+      "structural-design",
+      "architectural-design",
+      "plan-approval"
+    ],
+    "pictures": [
+      [
+        "p0-0",
+        "Brick garden wall and recessed upper terrace"
+      ],
+      [
+        "p0-1",
+        "Fountain beside a sheltered entry"
+      ],
+      [
+        "p0-2",
+        "Sunlight through the perforated screen"
+      ]
+    ],
+    "is_featured": true,
+    "position": 11
+  },
+  {
+    "kind": "project",
+    "slug": "sky-orchard",
+    "title": "Sky Orchard",
+    "category": "Residential buildings",
+    "location": "Dhaka",
+    "year": 2025,
+    "summary": "A planted balcony for each apartment.",
+    "body": "Projecting terraces give the tower an irregular outline. From the pavement they read as a canopy, while inside an apartment the planter edge becomes a foreground to the city. The entrance sits back from the building line to allow a shaded pause.",
+    "scope": "Compare balcony projections with planter loads, drainage routes and the frame grid.",
+    "considerations": "Allow for wet soil, safe maintenance access and an overflow route away from entrances.",
+    "services": [
+      "structural-design",
+      "mep-design",
+      "soil-investigation"
+    ],
+    "pictures": [
+      [
+        "p1-0",
+        "Apartment tower with staggered planters"
+      ],
+      [
+        "p1-1",
+        "Planted entrance canopy"
+      ],
+      [
+        "p1-2",
+        "Terrace overlooking the city"
+      ]
+    ],
+    "is_featured": false,
+    "position": 12
+  },
+  {
+    "kind": "project",
+    "slug": "copper-exchange",
+    "title": "Copper Exchange",
+    "category": "Commercial offices",
+    "location": "Chattogram",
+    "year": 2024,
+    "summary": "A vertical screen gives the office frontage depth.",
+    "body": "The office starts with a short walk under the facade. Closely spaced fins frame the entry and continue above the work floors. A quieter lobby repeats the same rhythm at the scale of a door handle and a desk.",
+    "scope": "Coordinate facade brackets, floor edges and cooling distribution at the perimeter.",
+    "considerations": "Compare screen spacing against views from a desk and access for glass cleaning.",
+    "services": [
+      "architectural-design",
+      "project-vetting",
+      "mep-design"
+    ],
+    "pictures": [
+      [
+        "p2-0",
+        "Office tower with bronze fins"
+      ],
+      [
+        "p2-1",
+        "Vertical fins at the threshold"
+      ],
+      [
+        "p2-2",
+        "Warm metal finishes inside the lobby"
+      ]
+    ],
+    "is_featured": false,
+    "position": 13
+  },
+  {
+    "kind": "project",
+    "slug": "northlight-works",
+    "title": "Northlight Works",
+    "category": "Industrial buildings",
+    "location": "Gazipur",
+    "year": 2023,
+    "summary": "A production hall organised around daylight.",
+    "body": "The roof profile repeats along the long side of the workshop. Inside, the tall lights establish a rhythm that a future production line could follow. A separate arrival bay keeps visitor movement away from the loading apron.",
+    "scope": "Map crane clearances, frame spacing and roof drainage against a trial equipment layout.",
+    "considerations": "Reserve room for future extraction ducts and check access for roof maintenance.",
+    "services": [
+      "structural-design",
+      "mep-design",
+      "construction-management"
+    ],
+    "pictures": [
+      [
+        "p3-0",
+        "Factory roof against the sky"
+      ],
+      [
+        "p3-1",
+        "Entrance to the metal workshop"
+      ],
+      [
+        "p3-2",
+        "Daylit production hall"
+      ]
+    ],
+    "is_featured": true,
+    "position": 14
+  },
+  {
+    "kind": "project",
+    "slug": "arcade-school",
+    "title": "Arcade School",
+    "category": "Education",
+    "location": "Feni",
+    "year": 2026,
+    "summary": "A shaded route around a shared green.",
+    "body": "At break time the courtyard becomes the centre of the school. A brick arcade makes the walk between classrooms part of that space. Wider bays at the stairs give groups a place to gather without filling the whole passage.",
+    "scope": "Compare classroom spans and covered circulation with the courtyard levels.",
+    "considerations": "Trace arrival in rain and check sightlines from classrooms to the play area.",
+    "services": [
+      "architectural-design",
+      "land-surveying",
+      "plan-approval"
+    ],
+    "pictures": [
+      [
+        "p4-0",
+        "School wings enclosing a lawn"
+      ],
+      [
+        "p4-1",
+        "Brick arches at the entrance"
+      ],
+      [
+        "p4-2",
+        "Shaded school corridor"
+      ]
+    ],
+    "is_featured": false,
+    "position": 15
+  },
+  {
+    "kind": "project",
+    "slug": "garden-clinic",
+    "title": "Garden Clinic",
+    "category": "Healthcare",
+    "location": "Sylhet",
+    "year": 2025,
+    "summary": "A planted waiting edge with a clear arrival sequence.",
+    "body": "The canopy marks the first decision on arrival. A visitor can see the reception point before leaving the drop-off zone. Low planting and shaded glass bring the garden into the waiting room while a separate route serves staff.",
+    "scope": "Test room adjacencies, ventilation zones and equipment access with a clinical planner.",
+    "considerations": "Review privacy, accessible routes and separation of clean and service traffic with users.",
+    "services": [
+      "architectural-design",
+      "mep-design",
+      "project-vetting"
+    ],
+    "pictures": [
+      [
+        "p5-0",
+        "White clinic with horizontal shading"
+      ],
+      [
+        "p5-1",
+        "Covered arrival court"
+      ],
+      [
+        "p5-2",
+        "Waiting seats facing greenery"
+      ]
+    ],
+    "is_featured": true,
+    "position": 16
+  },
+  {
+    "kind": "project",
+    "slug": "a-room-in-teak",
+    "title": "A Room in Teak",
+    "category": "Interior design",
+    "location": "Dhaka",
+    "year": 2024,
+    "summary": "One joinery line connects living and dining.",
+    "body": "The wall changes use as it passes from a window seat to the dining table. Open timber slats mark the turn into the passage. The design studies how much furniture the room needs once storage has a permanent place.",
+    "scope": "Set out built-in storage, light positions and cable routes on a common elevation.",
+    "considerations": "Review full-size samples at morning and evening light levels and retain access to outlets.",
+    "services": [
+      "interior-solution",
+      "mep-design"
+    ],
+    "pictures": [
+      [
+        "p6-0",
+        "Living room with timber furniture"
+      ],
+      [
+        "p6-1",
+        "Dining area and pendant light"
+      ],
+      [
+        "p6-2",
+        "Vertical timber joinery"
+      ]
+    ],
+    "is_featured": false,
+    "position": 17
+  },
+  {
+    "kind": "project",
+    "slug": "open-frame",
+    "title": "Open Frame",
+    "category": "Structural engineering",
+    "location": "Cumilla",
+    "year": 2023,
+    "summary": "A frame study for adaptable floor plans.",
+    "body": "A regular line of columns leaves several ways to divide a floor. The study follows one bay from the street to the concrete soffit, then down to the reinforcement at a joint. It asks which future changes the original brief needs to anticipate.",
+    "scope": "Compare the proposed grid with existing drawings, measured geometry and possible service penetrations.",
+    "considerations": "Flag changes in use and missing records for investigation before considering alterations.",
+    "services": [
+      "detailed-engineering-assessment",
+      "structural-design",
+      "project-vetting"
+    ],
+    "pictures": [
+      [
+        "p7-0",
+        "Exposed concrete skeleton"
+      ],
+      [
+        "p7-1",
+        "Column and beam alignment"
+      ],
+      [
+        "p7-2",
+        "Reinforcement at a column"
+      ]
+    ],
+    "is_featured": false,
+    "position": 18
+  },
+  {
+    "kind": "project",
+    "slug": "canal-crossing",
+    "title": "Canal Crossing",
+    "category": "Steel structures",
+    "location": "Narayanganj",
+    "year": 2026,
+    "summary": "A light pedestrian connection between two banks.",
+    "body": "From a distance the truss reads as a single stroke over the canal. On the deck, its repeated diagonals frame short views of the water. The study brings the approaches and the steelwork into the same section.",
+    "scope": "Review spans, bearing locations and approach levels against a surveyed canal section.",
+    "considerations": "Keep inspection access to connections and identify flood and navigation constraints for specialist review.",
+    "services": [
+      "structural-design",
+      "land-surveying",
+      "soil-investigation"
+    ],
+    "pictures": [
+      [
+        "p8-0",
+        "Steel crossing over a canal"
+      ],
+      [
+        "p8-1",
+        "Pedestrian view along the deck"
+      ],
+      [
+        "p8-2",
+        "Bolted steel connection"
+      ]
+    ],
+    "is_featured": true,
+    "position": 19
+  },
+  {
+    "kind": "project",
+    "slug": "market-steps",
+    "title": "Market Steps",
+    "category": "Mixed use",
+    "location": "Chattogram",
+    "year": 2025,
+    "summary": "A retail base gives an office block a public edge.",
+    "body": "The shopping frontage follows the pavement while the offices above step away. A second entrance keeps the office lobby usable before shops open. The study traces the route of a delivery all the way to a store cupboard.",
+    "scope": "Overlay tenant layouts with shared risers, transfer zones and loading access.",
+    "considerations": "Test after-hours circulation and the separation of public and service entrances.",
+    "services": [
+      "project-vetting",
+      "architectural-design",
+      "plan-approval"
+    ],
+    "pictures": [
+      [
+        "p9-0",
+        "Offices over a brick retail base"
+      ],
+      [
+        "p9-1",
+        "Street-level pedestrian route"
+      ],
+      [
+        "p9-2",
+        "Sheltered retail frontage"
+      ]
+    ],
+    "is_featured": false,
+    "position": 20
+  },
+  {
+    "kind": "project",
+    "slug": "monsoon-walk",
+    "title": "Monsoon Walk",
+    "category": "Landscape architecture",
+    "location": "Brahmanbaria",
+    "year": 2024,
+    "summary": "A slow path along the changing edge of a pond.",
+    "body": "The walk widens at bends to leave space for a seat and a view back across the water. Bands of planting mark a lower edge. A section through the path records how a visitor might experience the same place in two seasons.",
+    "scope": "Connect a level survey to an initial grading and surface-water study.",
+    "considerations": "Record high-water evidence and identify an accessible route away from low ground.",
+    "services": [
+      "land-surveying",
+      "soil-investigation",
+      "architectural-design"
+    ],
+    "pictures": [
+      [
+        "p10-0",
+        "Pond and planted promenade"
+      ],
+      [
+        "p10-1",
+        "Curved path at the water’s edge"
+      ],
+      [
+        "p10-2",
+        "Planting beside stone edging"
+      ]
+    ],
+    "is_featured": false,
+    "position": 21
+  },
+  {
+    "kind": "project",
+    "slug": "blue-valve-station",
+    "title": "Blue Valve Station",
+    "category": "Infrastructure",
+    "location": "Chandpur",
+    "year": 2023,
+    "summary": "A compact service building beside a canal.",
+    "body": "A brick enclosure gives the pump equipment a sheltered address. The layout begins with the largest component a technician might have to replace. From that point the study works back to the door, the lifting area and the service road.",
+    "scope": "Coordinate equipment bases, pipe corridors and access for maintenance vehicles.",
+    "considerations": "Check local water levels and agree isolation and replacement procedures with the operator.",
+    "services": [
+      "mep-design",
+      "construction-management",
+      "soil-investigation"
+    ],
+    "pictures": [
+      [
+        "p11-0",
+        "Brick pump pavilion at the canal"
+      ],
+      [
+        "p11-1",
+        "Service access to the pavilion"
+      ],
+      [
+        "p11-2",
+        "Pipes and valves in the plant room"
+      ]
+    ],
+    "is_featured": false,
+    "position": 22
+  },
+  {
+    "kind": "person",
+    "slug": "raisa-karim",
+    "title": "Raisa Karim",
+    "category": "Architecture",
+    "role": "Project architect",
+    "summary": "Project architect",
+    "body": "Raisa starts with a walk from the gate to the kitchen. She uses short sections to compare how daylight reaches each room.",
+    "scope": "Housing layouts and courtyard studies",
+    "pictures": [
+      [
+        "face0",
+        "Illustrative portrait of Raisa Karim"
+      ]
+    ],
+    "position": 23
+  },
+  {
+    "kind": "person",
+    "slug": "zahid-hasan",
+    "title": "Zahid Hasan",
+    "category": "Geotechnical Engineering",
+    "role": "Ground investigation lead",
+    "summary": "Ground investigation lead",
+    "body": "Zahid organises field notes by location so that a designer can trace each observation back to the investigation plan.",
+    "scope": "Sampling records and ground profiles",
+    "pictures": [
+      [
+        "face1",
+        "Illustrative portrait of Zahid Hasan"
+      ]
+    ],
+    "position": 24
+  },
+  {
+    "kind": "person",
+    "slug": "anika-rahman",
+    "title": "Anika Rahman",
+    "category": "Interior Design",
+    "role": "Interior designer",
+    "summary": "Interior designer",
+    "body": "Anika builds a small material palette for each room and checks it against the proposed lighting and furniture arrangement.",
+    "scope": "Joinery and finishes",
+    "pictures": [
+      [
+        "face2",
+        "Illustrative portrait of Anika Rahman"
+      ]
+    ],
+    "position": 25
+  },
+  {
+    "kind": "person",
+    "slug": "farhan-alam",
+    "title": "Farhan Alam",
+    "category": "Mechanical Engineering",
+    "role": "Mechanical designer",
+    "summary": "Mechanical designer",
+    "body": "Farhan studies how ducts travel from the plant room to occupied spaces. His drawings allow for inspection and equipment changes.",
+    "scope": "Ventilation and plant access",
+    "pictures": [
+      [
+        "face3",
+        "Illustrative portrait of Farhan Alam"
+      ]
+    ],
+    "position": 26
+  },
+  {
+    "kind": "person",
+    "slug": "nusrat-kabir",
+    "title": "Nusrat Kabir",
+    "category": "Electrical Engineering",
+    "role": "Electrical designer",
+    "summary": "Electrical designer",
+    "body": "Nusrat maps how rooms will be used before marking power points and lighting controls on the plan.",
+    "scope": "Lighting and distribution layouts",
+    "pictures": [
+      [
+        "face4",
+        "Illustrative portrait of Nusrat Kabir"
+      ]
+    ],
+    "position": 27
+  },
+  {
+    "kind": "person",
+    "slug": "nabil-hossain",
+    "title": "Nabil Hossain",
+    "category": "Plumbing Engineering",
+    "role": "Plumbing coordinator",
+    "summary": "Plumbing coordinator",
+    "body": "Nabil follows water and drainage routes through a building section to identify where shafts need more space.",
+    "scope": "Water services and drainage",
+    "pictures": [
+      [
+        "face5",
+        "Illustrative portrait of Nabil Hossain"
+      ]
+    ],
+    "position": 28
+  },
+  {
+    "kind": "person",
+    "slug": "tania-akter",
+    "title": "Tania Akter",
+    "category": "Surveying",
+    "role": "Survey coordinator",
+    "summary": "Survey coordinator",
+    "body": "Tania links field sketches and photographs to the survey drawing. She tracks which boundaries still need clarification.",
+    "scope": "Site levels and mapping",
+    "pictures": [
+      [
+        "face6",
+        "Illustrative portrait of Tania Akter"
+      ]
+    ],
+    "position": 29
+  },
+  {
+    "kind": "person",
+    "slug": "imran-chowdhury",
+    "title": "Imran Chowdhury",
+    "category": "Construction Management",
+    "role": "Site coordinator",
+    "summary": "Site coordinator",
+    "body": "Imran records handovers between trades and checks that inspection requests refer to the current drawing issue.",
+    "scope": "Work sequencing and site records",
+    "pictures": [
+      [
+        "face7",
+        "Illustrative portrait of Imran Chowdhury"
+      ]
+    ],
+    "position": 30
+  },
+  {
+    "kind": "person",
+    "slug": "samira-noor",
+    "title": "Samira Noor",
+    "category": "Quality Control",
+    "role": "Review coordinator",
+    "summary": "Review coordinator",
+    "body": "Samira turns review observations into a short list of decisions, each linked to a drawing and a person responsible for follow-up.",
+    "scope": "Revision control and inspection logs",
+    "pictures": [
+      [
+        "face8",
+        "Illustrative portrait of Samira Noor"
+      ]
+    ],
+    "position": 31
+  },
+  {
+    "kind": "article",
+    "slug": "what-a-column-grid-tells-a-homeowner",
+    "title": "What a column grid tells a homeowner",
+    "category": "Structures",
+    "summary": "Start with the room you want to keep open.",
+    "body": "A drawing full of small rectangles can look like a technical afterthought. Put it next to the furniture layout and follow one line of columns from the ground floor upwards. Does the entrance stay clear? Where would a parked car turn?\n\nAsk the architect and structural designer to mark the same opening on their respective drawings. If a support moves between levels, ask how that change is being considered and which drawing records the decision.\n\nA clean plan is a useful starting point. Only a project-specific design review can establish whether the structure is suitable.",
+    "pictures": [
+      [
+        "p7-1",
+        "Concrete frame viewed from inside"
+      ]
+    ],
+    "position": 32
+  },
+  {
+    "kind": "article",
+    "slug": "what-arrives-with-a-soil-report",
+    "title": "What arrives with a soil report?",
+    "category": "Ground",
+    "summary": "The location plan is a good first page to read.",
+    "body": "Imagine two holes with similar names at opposite ends of a plot. Without a key, a log of soil layers tells you little about where the observations apply. Match each log to its point on the site drawing and note the date of the visit.\n\nLook for a distinction between field observations, laboratory results and the specialist’s interpretation. Ask whether the proposed building described in the report is still the one being considered.\n\nIf the footprint or use changes, take the revised brief back to the geotechnical team before relying on earlier conclusions.",
+    "pictures": [
+      [
+        "s10",
+        "Field investigation rig"
+      ]
+    ],
+    "position": 33
+  },
+  {
+    "kind": "article",
+    "slug": "a-home-through-the-hours",
+    "title": "A home through the hours",
+    "category": "Architecture",
+    "summary": "Test the plan against an ordinary day.",
+    "body": "At breakfast someone is cooking while another person is leaving for work. In the afternoon a child may need a quiet table. At night a guest might need to reach a bathroom without passing a bedroom.\n\nDraw three routes over a copy of the floor plan. Mark the doors that open into each other and the places where two activities need the same space. Then repeat the exercise on a rainy day with wet shoes and bags.\n\nTake the marked plan to a design discussion. A specific conflict is often easier to resolve than a general request for more space.",
+    "pictures": [
+      [
+        "p0-2",
+        "Light through a courtyard screen"
+      ]
+    ],
+    "position": 34
+  },
+  {
+    "kind": "article",
+    "slug": "above-the-finished-ceiling",
+    "title": "Above the finished ceiling",
+    "category": "Building services",
+    "summary": "A neat ceiling plan can hide a crowded section.",
+    "body": "A light fitting, duct and pipe can occupy the same place on three separate plans. A cross-section shows the height each one needs and how the structure limits the space available.\n\nChoose one busy point, perhaps where a corridor meets a service shaft. Ask the design team to draw the crossing and indicate how someone would reach a valve after the ceiling closes.\n\nRecord the answer on the coordinated set. A later equipment change is a reason to revisit that section with the relevant specialists.",
+    "pictures": [
+      [
+        "p11-2",
+        "Pipework and valves"
+      ]
+    ],
+    "position": 35
+  },
+  {
+    "kind": "article",
+    "slug": "reading-levels-on-a-survey",
+    "title": "Reading levels on a survey",
+    "category": "Surveying",
+    "summary": "Start with the reference behind the numbers.",
+    "body": "A figure beside a point means little without the reference level and unit. Find the survey legend, the date and the note describing the reference point. Then follow the marked levels from the road to the proposed entrance.\n\nLook for gaps where the drawing ends before an important feature, such as a drain or a neighbouring access path. Ask the surveyor what could be observed and what lay beyond the agreed boundary.\n\nKeep this information with the drawing when sharing it. Removing the title block can remove the context needed to interpret the survey.",
+    "pictures": [
+      [
+        "p10-2",
+        "Edge of a landscaped pond"
+      ]
+    ],
+    "position": 36
+  },
+  {
+    "kind": "article",
+    "slug": "a-better-site-review-note",
+    "title": "A better site review note",
+    "category": "Construction",
+    "summary": "Write a note the next trade can act on.",
+    "body": "“Check the opening” is hard to follow several days later. A useful note gives a floor, a room or grid reference, the drawing revision and a description of what the reviewer observed.\n\nAttach a context photograph and a closer view when permitted. Separate the observation from any proposed change and identify who should respond. A photograph alone does not establish acceptance.\n\nWhen an answer arrives, record the reference and date beside the original question. Keep outstanding items visible through the next coordination meeting.",
+    "pictures": [
+      [
+        "p3-2",
+        "Interior of a workshop"
+      ]
+    ],
+    "position": 37
+  }
+]

@@ -2,11 +2,14 @@
   {% for post in articles %}
   <article>
     {% if post.asset %}<figure>
-      {% include 'parts/image.html' with image=post preview=True %}
+      <a href="{% url 'core:article' post.slug %}" aria-label="Read {{ post.title }}">{% include 'parts/image.html' with image=post preview=True %}</a>
       {% if post.image_credit %}<figcaption>{{ post.image_credit }}</figcaption>{% endif %}
     </figure>{% endif %}
-    <h2><a href="{% url 'core:article' post.slug %}">{{ post.title }} ↗</a></h2>
-    <p>{{ post.description }}</p>
+    <div>
+      <p class="tag">{{ post.category.title }}</p>
+      <h2><a href="{% url 'core:article' post.slug %}">{{ post.title }} <span aria-hidden="true">↗</span></a></h2>
+      <p>{{ post.description }}</p>
+    </div>
   </article>
-  {% empty %}<p>No matching articles.</p>{% endfor %}
+  {% empty %}{% include "parts/empty.html" with section="articles" %}{% endfor %}
 </div>

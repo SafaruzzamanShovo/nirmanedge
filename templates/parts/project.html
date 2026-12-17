@@ -6,11 +6,12 @@
       {% include "parts/elevation.html" %}
     {% endif %}
   </a>{% endif %}
-  <div>
+  <div class="feature-copy">
     <p class="tag">{{ item.get_status_display }} · {{ item.year }}</p>
     <h2 class="display">{{ item.title }}</h2>
     <p>{{ item.location }}</p>
+    {% if item.category %}<p class="classification">{{ item.category }}</p>{% endif %}
     <a class="textlink" href="{% url 'core:project' item.slug %}">View {% if item.status == 'proposed' %}proposal{% else %}project{% endif %} ↗</a>
   </div>
 </article>
-{% empty %}<p class="wrap">No matching projects.</p>{% endfor %}
+{% empty %}{% include 'parts/empty.html' with section='projects' %}{% endfor %}

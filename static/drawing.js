@@ -6,7 +6,6 @@ if (drawing) {
   reveal.onclick = () => {
     const built = drawing.classList.toggle("built");
     reveal.textContent = built ? "Show blueprint" : "Reveal building";
-    
   };
   drawing.querySelectorAll("[data-note]").forEach(marker => {
     marker.setAttribute("role", "button");

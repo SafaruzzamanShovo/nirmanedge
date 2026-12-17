@@ -41,7 +41,7 @@
         {% for item in updates %}
           <a class="ne-row" href="{{ item.url }}">
             <span>{{ item.title }}<small>{{ item.type }}</small></span>
-            <small>{{ item.updated_at|date:"j M, H:i" }}</small>
+            <small>{% if item.state %}{{ item.state }}<br>{% endif %}{{ item.updated_at|date:"j M, H:i" }}</small>
           </a>
         {% empty %}<p>No content yet.</p>{% endfor %}
       </section>

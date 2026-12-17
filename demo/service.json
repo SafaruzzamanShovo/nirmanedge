@@ -1,0 +1,232 @@
+[
+  {
+    "kind": "service",
+    "slug": "structural-design",
+    "title": "Trace the load path",
+    "summary": "A room layout becomes a structural question wherever an opening interrupts a beam or a column changes position.",
+    "body": "A room layout becomes a structural question wherever an opening interrupts a beam or a column changes position.",
+    "scope": "Review the framing grid, intended uses, ground information and support conditions.",
+    "considerations": "Early coordination identifies conflicts between columns and circulation.",
+    "deliverables": "Framing plans, design notes and reinforcement details for the agreed elements.",
+    "process": "Confirm uses → compare framing options → coordinate openings → issue reviewed drawings.",
+    "faq": "Can the columns move?|A change affects adjacent spans and supports. Ask the designer to review the revised layout.\nWhat should the brief include?|Identify large openings, future floors under consideration and unusually heavy equipment.",
+    "category": "Proposed scope",
+    "services": [
+      "structural-design"
+    ],
+    "pictures": [
+      [
+        "s0",
+        "Reinforcement cage at a concrete joint"
+      ]
+    ],
+    "position": 1
+  },
+  {
+    "kind": "service",
+    "slug": "architectural-design",
+    "title": "Start with a daily journey",
+    "summary": "Trace a visitor from the street to the front door and a resident from the kitchen to a shaded outdoor space.",
+    "body": "Trace a visitor from the street to the front door and a resident from the kitchen to a shaded outdoor space.",
+    "scope": "Compare room adjacencies, daylight, privacy and access for alternative layouts.",
+    "considerations": "A section can expose overlooking or shading questions a plan alone leaves open.",
+    "deliverables": "Concept plans, elevations, sections and a schedule of spaces.",
+    "process": "Walk the site → agree the room brief → compare options → refine a preferred layout.",
+    "faq": "Are renders included?|Agree on the number of views and level of detail before commissioning them.\nCan I bring a sketch?|Yes. Mark what must stay and where alternatives are welcome.",
+    "category": "Proposed scope",
+    "services": [
+      "architectural-design"
+    ],
+    "pictures": [
+      [
+        "s1",
+        "Scale model of a courtyard building"
+      ]
+    ],
+    "position": 2
+  },
+  {
+    "kind": "service",
+    "slug": "interior-solution",
+    "title": "Judge finishes in context",
+    "summary": "Light changes how a surface looks. A sample beside the intended flooring can settle a choice faster than a page of swatches.",
+    "body": "Light changes how a surface looks. A sample beside the intended flooring can settle a choice faster than a page of swatches.",
+    "scope": "Coordinate furniture, storage, lighting, finishes and service points.",
+    "considerations": "Layouts checked against actual furniture leave fewer surprises at installation.",
+    "deliverables": "Furniture layout, material schedule and selected joinery elevations.",
+    "process": "Measure rooms → map activities → sample finishes → coordinate fittings.",
+    "faq": "What if I am keeping furniture?|Bring dimensions, photographs and notes on where each item is used.\nDoes design include purchasing?|Confirm procurement and installation responsibilities separately.",
+    "category": "Proposed scope",
+    "services": [
+      "interior-solution"
+    ],
+    "pictures": [
+      [
+        "s2",
+        "Interior materials and lighting samples"
+      ]
+    ],
+    "position": 3
+  },
+  {
+    "kind": "service",
+    "slug": "detailed-engineering-assessment",
+    "title": "Document what is known",
+    "summary": "An assessment starts with the reason for the investigation. A change of use poses a different question from a visible defect.",
+    "body": "An assessment starts with the reason for the investigation. A change of use poses a different question from a visible defect.",
+    "scope": "Compare available records, accessible conditions and any agreed testing by specialists.",
+    "considerations": "A record of limitations helps the owner distinguish observations from conclusions.",
+    "deliverables": "Survey notes, condition photographs and a report identifying unresolved questions.",
+    "process": "Define the question → collect records → inspect → agree further investigation → report.",
+    "faq": "Are photographs enough?|They help locate an issue. A professional must decide what inspection and testing are needed.\nWhat if drawings are missing?|Identify the gaps so the assessor can scope measured surveys or further tests.",
+    "category": "Proposed scope",
+    "services": [
+      "detailed-engineering-assessment"
+    ],
+    "pictures": [
+      [
+        "s3",
+        "Close inspection of a concrete surface"
+      ]
+    ],
+    "position": 4
+  },
+  {
+    "kind": "service",
+    "slug": "project-vetting",
+    "title": "Read the drawing sets together",
+    "summary": "A door, beam and service crossing may each look reasonable on separate sheets. A coordinated check asks how they fit together.",
+    "body": "A door, beam and service crossing may each look reasonable on separate sheets. A coordinated check asks how they fit together.",
+    "scope": "Track drawing revisions, scope boundaries and cross-discipline discrepancies.",
+    "considerations": "A shared comment register makes unresolved decisions easy to find.",
+    "deliverables": "Marked drawings, review register and a list of open actions.",
+    "process": "Freeze the reviewed issue → compare disciplines → log queries → review responses.",
+    "faq": "Is this an approval?|A technical review does not confer regulatory approval.\nWhich version should I send?|Include the revision register and the issue intended for review.",
+    "category": "Proposed scope",
+    "services": [
+      "project-vetting"
+    ],
+    "pictures": [
+      [
+        "s4",
+        "Coordinating drawing revisions at a desk"
+      ]
+    ],
+    "position": 5
+  },
+  {
+    "kind": "service",
+    "slug": "mep-design",
+    "title": "Make space for maintenance",
+    "summary": "Building services need routes through a building and working space around equipment.",
+    "body": "Building services need routes through a building and working space around equipment.",
+    "scope": "Study utility inputs, distribution, plant access and interfaces with structure and ceilings.",
+    "considerations": "Coordinated sections make crowded crossings easier to resolve.",
+    "deliverables": "Service layouts, riser diagrams and equipment schedules for agreed systems.",
+    "process": "List equipment → reserve routes → check crossings → coordinate access.",
+    "faq": "When should services enter the design?|Discuss major equipment and shafts while room layouts can still change.\nWhat information helps?|List appliances, operating hours and any backup requirements.",
+    "category": "Proposed scope",
+    "services": [
+      "mep-design"
+    ],
+    "pictures": [
+      [
+        "s5",
+        "Ducts and pipework above a ceiling"
+      ]
+    ],
+    "position": 6
+  },
+  {
+    "kind": "service",
+    "slug": "soil-investigation",
+    "title": "Connect the sample to the site",
+    "summary": "A soil record is useful when its location, depth and investigation method travel with it.",
+    "body": "A soil record is useful when its location, depth and investigation method travel with it.",
+    "scope": "Agree investigation objectives, field access, sample records and laboratory programme with a geotechnical specialist.",
+    "considerations": "Site-specific evidence helps the design team identify uncertainties below ground.",
+    "deliverables": "Location plan, field logs, test results and an interpretation within the agreed scope.",
+    "process": "Review the site → agree investigation → record fieldwork → interpret results.",
+    "faq": "Can a neighbouring report be used?|It provides context. A specialist should establish what evidence this particular site needs.\nHow many boreholes are needed?|The investigation plan depends on the site, proposed structure and available information.",
+    "category": "Proposed scope",
+    "services": [
+      "soil-investigation"
+    ],
+    "pictures": [
+      [
+        "s6",
+        "Soil samples arranged in a tray"
+      ]
+    ],
+    "position": 7
+  },
+  {
+    "kind": "service",
+    "slug": "land-surveying",
+    "title": "Give drawings a shared reference",
+    "summary": "A site plan should make it clear how road levels, nearby features and the proposed footprint relate.",
+    "body": "A site plan should make it clear how road levels, nearby features and the proposed footprint relate.",
+    "scope": "Record agreed points, levels, visible features and survey reference information.",
+    "considerations": "The same base drawing can support comparison across disciplines.",
+    "deliverables": "Topographic plan, spot levels and notes on reference points and exclusions.",
+    "process": "Agree extent → establish references → observe features → check and issue.",
+    "faq": "Does a survey prove ownership?|A physical survey alone cannot establish legal title.\nWhere should measurements extend?|Discuss adjoining roads, access and drainage features before fieldwork.",
+    "category": "Proposed scope",
+    "services": [
+      "land-surveying"
+    ],
+    "pictures": [
+      [
+        "s7",
+        "Survey instrument on a field tripod"
+      ]
+    ],
+    "position": 8
+  },
+  {
+    "kind": "service",
+    "slug": "plan-approval",
+    "title": "Organise the submission",
+    "summary": "The submission package depends on the site, the proposed use and the reviewing authority.",
+    "body": "The submission package depends on the site, the proposed use and the reviewing authority.",
+    "scope": "Identify the authority, index available documents and track requests for revisions.",
+    "considerations": "A document register helps the owner see which items still require action.",
+    "deliverables": "Proposed submission checklist, drawing index and query log.",
+    "process": "Identify authority → check current requirements → coordinate sheets → track comments.",
+    "faq": "Can approval be guaranteed?|Only the relevant authority determines the outcome.\nIs there a fixed timeline?|Review timing depends on the authority and any requests for information.",
+    "category": "Proposed scope",
+    "services": [
+      "plan-approval"
+    ],
+    "pictures": [
+      [
+        "s8",
+        "Drawing sets and site documentation"
+      ]
+    ],
+    "position": 9
+  },
+  {
+    "kind": "service",
+    "slug": "construction-management",
+    "title": "Keep decisions attached to the work",
+    "summary": "A construction issue is easier to follow when a drawing reference, location and responsible person appear together.",
+    "body": "A construction issue is easier to follow when a drawing reference, location and responsible person appear together.",
+    "scope": "Coordinate work sequences, inspection points, drawing issues and site reporting.",
+    "considerations": "A dated record helps follow a question through to resolution.",
+    "deliverables": "Look-ahead plan, site notes, inspection register and progress reports.",
+    "process": "Agree responsibilities → plan activities → record inspections → close open actions.",
+    "faq": "Is supervision continuous?|Agree on attendance, inspection points and responsibilities in writing.\nHow are changes recorded?|Use a dated instruction linked to the affected documents and track its review.",
+    "category": "Proposed scope",
+    "services": [
+      "construction-management"
+    ],
+    "pictures": [
+      [
+        "s9",
+        "Site team reviewing plans during construction"
+      ]
+    ],
+    "position": 10
+  }
+]

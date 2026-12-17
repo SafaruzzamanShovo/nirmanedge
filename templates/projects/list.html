@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
-{% include 'parts/intro.html' with label="Portfolio" %}
+{% include 'parts/intro.html' with label="Portfolio" heading="Projects" lead="See each project from the street, from above and in detail. Check its location and current stage." %}
 {% include 'parts/search.html' %}
 {% include 'parts/project.html' %}
 {% include 'parts/pagination.html' %}
+{% if studies_preview %}{% include 'demo/collection.html' with entries=studies_preview heading='Concept portfolio' %}{% endif %}
 {% endblock %}

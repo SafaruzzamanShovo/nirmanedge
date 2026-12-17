@@ -6,32 +6,37 @@ The owner selected A's cinematic presentation with C's interactive blueprint on 
 
 Open with an architectural study, the company identity and a direct route to services. Move from the scope of the practice to the service index and drawing, the proposal and editorial guides. Give each interior page a specific heading and a clear route to the next decision. Keep the proposal status next to its name. The [content inventory](CONTENT_INVENTORY.md) governs publication.
 
-## Tokens
+## Visual language
+
+Treat each page as a spread with a clear reading order. Set the practice name and compact navigation on a warm paper masthead. Place a precise sans-serif headline against an italic second line. Reserve the dark field for service exploration and contact emphasis. The [review](DESIGN_REVIEW.md) explains how the interior layouts differ.
 
 | Element | Specification |
 | --- | --- |
-| Paper and ink | #F8F8F4 background with #102439 text |
-| Drawing field | #081B30, 36 px grid, white headings, #79F8E8 notes |
-| Warm accent | #FF8946 for short rules and emphasis, dark ink on filled controls |
-| Typography | Locally hosted Manrope for editorial text, Space Grotesk for annotations, Georgia italic for emphasis |
-| Scale | Body 1–1.25 rem, display 2.25–5.45 rem, cover up to 10.4 rem. Fluid clamp rules in assets/main.css |
-| Rhythm | 4 px increments for small details. Section spacing 3.5–8 rem. Grid gaps 1.5–6 rem. 5vw outer gutter with 1512 px maximum content width |
-| Movement | 180 ms feedback, 460 ms heading entrance, 650 ms manual cover fade and one 1.52 s proposal reveal. No autoplay carousel |
+| Paper, ink and dark field | #FAF9F6, #14232C and #102637 |
+| Signal and contrast | #FF652B for marks and controls with dark text, #BA4017 on light ground, #AAEBE9 on navy |
+| Type | Local Space Grotesk for display and technical details, Georgia italic for emphasis and Manrope for prose. Retain Bengali system fallbacks and avoid forcing Latin tracking onto Bangla. |
+| Measure | Body 1–1.25 rem. Cover 4–9.25 rem on desktop and 2.65–6 rem on smaller screens. Keep the summary around 36 characters per line. |
+| Grid | 5.55vw gutters expanding beyond 1664 px of content, section padding 3.5–8 rem and gaps 1.5–6 rem |
+| Feedback | 180 ms controls, manual 650 ms crossfade after decoding and one 1.52 s proposal reveal |
 
-Use orange on dark fields and dark text on paper. Never rely on colour alone to convey a selection. Keep the overlay behind cover text. Check new crops on narrow screens and light slides. Test keyboard focus using both the blue outline and white surround.
+Build assets/main.css as a single stylesheet. Foundation holds global defaults, cover handles the opening composition and editorial contains the interior layouts. Keep contact and navigation actions recognisable with text and visible focus. Never convey status through colour alone.
+
+## Cover
+
+The desktop drawing and rendering share a 2:1 artboard. Keep the silhouette registered when cropping. Below 901 px, stack the copy and the image with controls in reach. The comparison starts at 54 percent of its track on Cantilever. Keep its native range, SVG and divider aligned. Arrow keys adjust it, Escape returns focus to the disclosure, and without script the rendering remains visible. The other studies retain their original imagery. assets/studies.js inserts secondary image templates on request and preserves the current study during loading. Changing the lead slide in admin takes precedence over the default pairing.
 
 ## Responsive components
 
 - In templates/parts, brand, intro, image, study, project, articles, index and drawing components accept view context. Page templates inherit base.html. The two error pages use a smaller shell without data or script dependencies.
-- A compact navigation disclosure replaces the horizontal links at 900 px. Escape restores focus. Without scripts the links remain visible. Main content comes before the repeated contact invitation and footer.
-- At 900 px most split sections stack. Gallery, editorial and project columns stack by 640 px. Preserve proposal image proportions. Use responsive WebP widths of 640, 1024 and source width. See [asset register](ASSET_INVENTORY.md).
+- A compact navigation disclosure replaces the horizontal links at 900 px. Escape restores focus. Without scripts a native disclosure provides the links. Main content comes before the repeated contact invitation and footer.
+- At 900 px most split sections stack. Gallery, editorial and project columns stack by 640 px. Preserve proposal image proportions. Use responsive WebP widths of 560 for phone gallery previews, 640, 1024 and source width. See [asset register](ASSET_INVENTORY.md).
 - Filter service rows by design, review or site. Native disclosure elements retain detail links without JavaScript. Keep filtering independent of the SVG. All drawing markers support Enter and Space. Illustrations must never be presented as project drawings.
 - The native image dialog supports Escape, previous and next buttons and arrow keys. With no script, ordinary image links open full-size views. Respect reduced motion throughout.
 - Keep visible form labels and linked errors. A successful submission redirects to an acknowledgement. A requested consultation date awaits confirmation. Keep personal data out of success messages. Keep phone and email links available independently.
 
 ## Motion
 
-The featured Kamal Palace corner view uses a decorative perspective trace aligned to the 640 ? 800 derivative of p5. The lines describe visible edges only. Keep the proposed label. An uploaded replacement or different cover automatically omits this overlay. The separate four-storey services model is illustrative.
+The featured Kamal Palace corner view uses a decorative perspective trace aligned to the 640 × 800 derivative of p5. The lines describe visible edges only. Keep the proposed label. An uploaded replacement or different cover automatically omits this overlay. The separate four-storey services model is illustrative.
 
 Keep the image in normal flow. Trace construction guides, frame, glazing and balconies, then wipe away the drawing. Keyboard focus completes the reveal immediately. Use the existing native scroll position with no pinning. The process connector follows reading progress and the study image moves within a clipped frame by at most two percent in each direction.
 

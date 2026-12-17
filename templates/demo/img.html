@@ -1,0 +1,6 @@
+{% if frame %}
+<img src="{% url 'demo-art' frame.pk 'full' %}" alt="{{ frame.image_alt }}"
+     {% if not frame.image %}srcset="{% url 'demo-art' frame.pk 'small' %} {% widthratio frame.width 2 1 %}w, {% url 'demo-art' frame.pk 'full' %} {{ frame.width }}w" sizes="{{ sizes|default:'(max-width: 760px) 94vw, 48vw' }}"{% endif %}
+     width="{{ frame.width }}" height="{{ frame.height }}" decoding="async"
+     {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+{% endif %}

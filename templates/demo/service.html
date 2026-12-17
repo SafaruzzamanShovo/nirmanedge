@@ -1,0 +1,12 @@
+<section class="wrap sample-service">
+  <figure>{% include "demo/img.html" with frame=supplement.pictures.all.0 eager=True %}
+    <figcaption>Illustration · Proposed scope for company review</figcaption>
+  </figure>
+  <div><h2>{{ supplement.title }}</h2><p>{{ supplement.body }}</p>
+  <dl class="facts">
+    <dt>Scope</dt><dd>{{ supplement.scope }}</dd>
+    <dt>Benefit</dt><dd>{{ supplement.considerations }}</dd>
+    <dt>Typical deliverables</dt><dd>{{ supplement.deliverables }}</dd>
+    <dt>Process</dt><dd>{{ supplement.process }}</dd>
+  </dl></div>
+</section>

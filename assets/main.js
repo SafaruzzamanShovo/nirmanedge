@@ -1,3 +1,5 @@
+import "./studies.js";
+
 const header = document.querySelector(".mast");
 const menu = document.querySelector("#menu");
 const nav = document.querySelector("#nav");
@@ -24,29 +26,7 @@ document.addEventListener("keydown", event => {
 });
 for (const type of ["focusin", "click"]) {
   document.addEventListener(type, event => {
-    if (!header.contains(event.target)) setMenu(false);
-  });
-}
-
-const slides = Array.from(document.querySelectorAll(".slide"));
-if (slides.length > 1) {
-  const controls = document.querySelector(".controls");
-  controls.hidden = false;
-  controls.style.setProperty("--slides", slides.length);
-  let index = 0;
-  controls.querySelectorAll("button").forEach((button, position) => {
-    button.onclick = () => {
-      slides[index].classList.remove("active");
-      index = (index + slides.length + (position ? 1 : -1)) % slides.length;
-      controls.style.setProperty("--selected", index);
-      const slide = slides[index];
-      const deferred = slide.querySelector("template");
-      if (deferred) deferred.replaceWith(deferred.content);
-      slide.classList.add("active");
-      document.querySelector("#count").textContent = String(index + 1).padStart(2, "0");
-      document.querySelector(".rail small").textContent =
-        slide.dataset.caption;
-    };
+    if (header.classList.contains("expanded") && !header.contains(event.target)) setMenu(false);
   });
 }
 
@@ -65,20 +45,33 @@ if (filters) {
     summary.onfocus = show;
     summary.onpointerleave = summary.onblur = summary.onclick = clear;
   }
-  buttons.forEach((button, index) => {
+  const guide = filters.nextElementSibling;
+  for (const shortcut of document.querySelectorAll("[data-need]")) {
+    shortcut.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const button = [...buttons].find(item => item.dataset.group === shortcut.dataset.need);
+      if (!button) return;
+      event.preventDefault();
+      button.click();
+      button.focus({preventScroll:true});
+      document.getElementById("expertise").scrollIntoView();
+    };
+  }
+  buttons.forEach(button => {
     button.onclick = () => {
       if (preview) preview.textContent = "";
       buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
       items.forEach(item => {
-        item.hidden = index !== 0 && item.dataset.category !== button.textContent;
+        item.hidden = !!button.dataset.group && item.dataset.category !== button.dataset.group;
       });
+      guide.textContent = button.dataset.guide || "";
     };
   });
 }
 
 const gallery = document.querySelector("dialog");
 if (gallery?.showModal) {
-  const links = Array.from(document.querySelectorAll(".gallery a"));
+  const links = Array.from(document.querySelectorAll(".gallery a[data-caption]"));
   const [close, prev, next] = gallery.querySelectorAll("button");
   const image = gallery.querySelector("img");
   image.onload = () => {
@@ -108,6 +101,20 @@ if (gallery?.showModal) {
   prev.onclick = () => display(index - 1);
   next.onclick = () => display(index + 1);
   close.onclick = () => gallery.close();
+  // Only take a single horizontal gesture, leaving vertical pans and pinch zoom native.
+  let start;
+  image.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  image.addEventListener("touchcancel", () => {start = null;});
+  image.addEventListener("touchend", event => {
+    if (!start || event.touches.length) return;
+    const point = event.changedTouches[0];
+    const dx = point.clientX - start.clientX;
+    const dy = point.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(48, Math.abs(dy)*2)) display(index + (dx < 0 ? 1 : -1));
+  }, {passive:true});
   gallery.onkeydown = event => {
     if (event.key === "ArrowRight") next.click();
     if (event.key === "ArrowLeft") prev.click();
@@ -123,7 +130,7 @@ if (result && location.hash === "#result") result.focus();
 // Leave core controls independent of the optional desktop effects bundle.
 const motionURL = document.currentScript.dataset.motion;
 const desktopMotion = matchMedia("(min-width: 901px) and (prefers-reduced-motion: no-preference)");
-const target = document.querySelector(".cover, .gallery, .study, .process");
+const target = document.querySelector("#expertise .drawing, .cover, .gallery, .study, .process");
 if (target && "IntersectionObserver" in window && !navigator.connection?.saveData) {
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting) || !desktopMotion.matches) return;
@@ -132,7 +139,7 @@ if (target && "IntersectionObserver" in window && !navigator.connection?.saveDat
     const script = document.createElement("script");
     script.src = motionURL;
     document.head.append(script);
-  }, {rootMargin: "400px"});
+  }, {rootMargin: "180px"});
   function observe() {
     observer.disconnect();
     if (desktopMotion.matches) observer.observe(target);

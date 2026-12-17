@@ -1,6 +1,66 @@
-# QA report | 2026-12-16
+# QA report | 2026-12-17
 
-## Current release review | 16 December 2026
+## Final presentation review | 17 December 2026
+
+The [internal review](FINAL_DESIGN_REVIEW.md) scores the work and lists the remaining release checks. The interactive viewer in .qa/review.html compares public and demo captures at 1440 and 390 px. Keep it beside the four jury-before and jury-final directories. Review files remain local and ignored.
+
+- Minified frontend build, Django system check, migration drift check and static collection passed. Deployment settings reported security.W005 and W021. Subdomain coverage and preload policy remain unresolved.
+- All 45 tests passed in 155.047 seconds with RUN_BROWSER_TESTS=1. Seven demo tests passed separately in demo mode, including synthetic admin editing. The normal suite includes permissions, forms, mail isolation, publication, 322 public renders across 14 sizes, 40 internal GETs and automated accessibility checks. Expected 403 and 429 responses are intentional.
+- Chrome 159 with Playwright opened all 23 public and 50 demo routes at 1440 and 390 px, before and after the work. Final sweep decoded 17 public and 158 demo image instances per size with no failed image or page requests, horizontal overflow or script errors. Visual inspection covered comparison sheets, selected full-size pages, the 320 px counter, service filtering, mobile menu, form and enlarged views.
+- Tested range input with arrow keys, Escape and emulated touch. A simulated horizontal drag moved the initial 54 to 16. A left swipe advanced Kamal Palace to 2 of 5 and the demonstration house to 2 of 3. Verified keyboard focus after choosing a service route, reduced motion, JavaScript disabled and existing gallery controls. The proposal trace recorded eleven layouts totalling 1.06 ms and no observed shifts.
+- Demo-mode test client query counts for page HTML were 8 on home, 7 on portfolio, 6 on team, 7 on Brick Veil House, 7 on journal and 8 on MEP Design. Media requests are separate.
+- The first simulated mobile homepage run returned 89 performance and 410 ms total blocking time. A long style/layout task was attributed to the model script. Reserved its aspect ratio and enabled browser deferral for the offscreen model. Follow-up performance was 99, TBT 40 ms. Final measurements below are a separate run with the gallery adjustments included.
+
+| Lighthouse 13.8 mobile | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | Transfer |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home | 99 | 100 | 100 | 100 | 2.0 s | 0 | 30 ms | 282 KiB |
+| Structural Design | 99 | 100 | 100 | 100 | 0.8 s | 0 | 130 ms | 73 KiB |
+| Kamal Palace | 100 | 100 | 100 | 100 | 1.8 s | 0 | 30 ms | 290 KiB |
+
+Local loopback with isolated SQLite, debug off, compressed manifest storage and demo disabled. Reports are .qa/jury-lh-home.html, .qa/jury-lh-services.html and .qa/jury-lh-project.html. Scores vary by run. Real-user performance including INP, physical phone testing, assistive technology, non-Chromium engines and production infrastructure were unverified. No production actions were taken.
+
+## Demonstration collection | 17 December 2026
+
+- Built minified CSS and JavaScript, reviewed and applied demo.0001 and team.0002 locally. Django check passed with no migration drift. Production settings returned the same two HSTS warnings (security.W005 and W021).
+- Normal mode with RUN_BROWSER_TESTS=1 passed 45 tests in 168.032 s including the existing 322-render matrix and 40 internal GETs. With DEMO_MODE=True the seven demo tests also passed, including the added synthetic admin image replacement, denied staff access, repeat seeding, draft image access, guarded removal, and production exclusion. Confirmed deletion ran solely in the isolated test database.
+- Local seeding added 37 entries. The next run added zero. The audit verified 61 pictures. Dry-run removal made no changes. One draft access test returned 404 as intended.
+- The first new sitemap assertion used a non-indexable host and encountered the expected staging 404. Configured the test to use an indexable test host. Resolved a missing preview route in the test environment by using the local startup flag for URL registration. Production always sets this flag false. Fixed gallery spacing, restricted lightbox bindings to captioned links and balanced three-item related rows.
+- Final tests/demo.mjs run decoded images on 23 normal and 50 preview pages at 1440, 390 and 320 px (219 renders). Each width recorded 17 and 158 image instances respectively. No failed decodes, overflow, unexpected demo routes, page errors or HTTP failures. Exercised the department filter, FAQ disclosure, linked service, gallery wrap and keyboard dismissal. Desktop and phone captures in .qa/populated-public and .qa/populated-demo. Reviewed comparative sheets, individual mobile details and the generated asset sheet. Earlier captures in .qa/after show the prior design.
+- Six additional demo pages at 390 px and device scale 2 returned zero axe violations in the selected WCAG A/AA rules. A local resource timing sample 700 ms after load recorded initial encoded image weights of 220 KiB on Projects, 211 KiB on Team, 333 KiB on Brick Veil House, 55 KiB on MEP Design, 22 KiB on the fictional architecture profile and 216 KiB on Journal. Lazy images can load later. These are loopback samples. No new Lighthouse, production network, field or real-device measurements.
+- Fullscreen AI artwork has finite detail. No real staff, client, project completion or engineering suitability can be inferred from generated imagery. See [demo guide](DEMO_CONTENT_GUIDE.md).
+
+## Premium redesign | 16 December 2026
+
+Local working tree on premium-redesign following checkpoint df3d24c. See [design review](DESIGN_REVIEW.md) for the baseline critique and artwork decisions.
+
+### Verification
+
+- npm run build passed. Django system checks passed, migration drift check found no changes and static collection completed.
+- All 38 tests passed in 72.806 seconds using the virtual environment with RUN_BROWSER_TESTS=1 and manage.py test --noinput. Synthetic data covered publication, forms, CSRF, rate limits, admin operations and permissions. Expected rejection logs were present.
+- Chrome 159 via Playwright rendered 23 public pages at 14 sizes for 322 combinations. Widths included 320, 360, 375, 390, 430, 768, 844 landscape, 901, 1024, 1280, 1366, 1440, 1920 and 2560 px. Checked 40 internal GETs. No final matrix failures. The suite includes keyboard navigation, mobile menu, gallery, service controls, reduced motion and script fallback checks.
+- The public matrix ran axe on 23 routes plus an invalid submission at both 390 and 1440 px. Automated checks cannot certify conformance. Desktop and phone screenshots were captured for all sitemap pages, with visual review of the cover, representative interior layouts and interaction states.
+- Fixed mid-word navigation wrapping at 901 px, improved form ordering and kept the previous study visible while the next one decodes. Added regression tests for navigation and the drawing switch.
+- Django production settings check returned security.W005 and security.W021. Confirm HTTPS coverage across all subdomains and the domain owner's preload decision before changing HSTS policy.
+
+### Local performance
+
+Lighthouse 13.8.0, simulated mobile, loopback server with debug disabled, isolated seed data and hashed WhiteNoise assets. One final measurement per route. Reports are in .qa/lh-home.html, .qa/lh-services.html and .qa/lh-project.html.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | Transfer |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home | 99 | 100 | 100 | 100 | 2.0 s | 0 | 80 ms | 343 KiB |
+| Structural Design | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms | 71 KiB |
+| Kamal Palace | 100 | 100 | 100 | 100 | 1.8 s | 0 | 0 ms | 287 KiB |
+
+The first redesigned project run missed the 2.5 s target at 2.6 s and 514 KiB. Rechecked after introducing 560 px phone previews. The opening image adds weight compared with the earlier homepage. Local runs can vary.
+
+In a separate Chrome Event Timing probe on the development server, the first desktop building toggle went from 216 to 32 ms after simplifying the repeated SVG glazing fill. The largest recorded click or tap durations across nine actions per viewport were 80 ms at 1440 px and 112 ms at 390 px. This sample covers drawing view, study navigation, disclosure, model and filter actions. The proposal reveal trace reported eight layouts totalling 0.656 ms and no recorded shifts.
+
+### Unverified
+
+No field data, including real-user INP. No live deployment, external delivery, production database, physical device, assistive technology, full zoom audit or cross-engine certification. Field performance, real network conditions and additional Bangla content need separate review. No customer messages sent.
+
+## Pre-redesign release review | 16 December 2026
 
 **Local result**
 

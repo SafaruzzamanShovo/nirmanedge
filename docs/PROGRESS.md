@@ -105,3 +105,17 @@ Keep indexing off until authorized launch. Confirm host routing, staging access 
 ## 2026-12-16 | Full local QA review
 
 Completed 207 public page and viewport combinations, 40 internal GET checks, dashboard coverage at all nine requested sizes, axe-core scans, keyboard and visual checks and fresh Lighthouse measurements. Fixed form error alignment, keyboard access to related actions, deprecated admin popup cleanup and standalone favicon handling. The final 38-test suite passed. See the [QA report](QA_REPORT.md) for failures, fixes, evidence and limitations. Production deployment checks retain W005 and W021 pending domain review. No live changes or outbound delivery.
+
+## 2026-12-16 | Premium redesign
+
+Implemented the [new visual system](DESIGN_SYSTEM.md) locally on premium-redesign. Reworked the public templates, added the labelled Cantilever illustration and aligned drawing switch, service schematics, case study previews, contact guidance and dashboard status cues. Retained the Django schema, public routes and content controls. The original website remains tagged v1.0-before-redesign.
+
+The [review](DESIGN_REVIEW.md) covers the five iterations. All 38 tests passed, including the 322-render browser matrix. See [QA](QA_REPORT.md) for Lighthouse results and remaining checks. Pending work includes release review of illustrative imagery, approved portraits and advisor details, real-device and field measurements, and the HSTS decision. No deployment.
+
+## 2026-12-17 | Local demonstration collection
+
+Created a separate Django collection for twelve fictional case studies, nine profiles, ten proposed service supplements and six articles. Added local-only admin editing, private image delivery, original WebPs, audit and removal commands and optional advisor details. Preserved authentic entries and the proposed Kamal Palace status. Production demo access stays off. See the [demo guide](DEMO_CONTENT_GUIDE.md), [replacement guide](CONTENT_REPLACEMENT_GUIDE.md) and [QA report](QA_REPORT.md). All 45 tests passed and both local modes were captured. Remaining items include authentic portraits and project originals, business review of service scope and device testing. No deployment.
+
+## 2026-12-17 | Final presentation review
+
+Completed the [five-cycle design review](FINAL_DESIGN_REVIEW.md), rendering and drawing comparison, service shortcuts, mobile gallery gestures, revised contact actions and editorial preview layouts. Captured both modes in .qa/review.html. All 45 tests passed, plus seven in the demo configuration. See [QA](QA_REPORT.md) for lab scores, fixes and limits. Remaining release work includes authentic imagery, owner sign-off, assistive technology testing and infrastructure checks. No production or business record changes.

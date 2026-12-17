@@ -41,7 +41,10 @@ def project_detail(request: HttpRequest, slug: str) -> HttpResponse:
             if new_slug:
                 return permanent(request, reverse("core:project", args=[new_slug]))
         raise Http404
+    # The legacy inventory cites a year already shown in the project facts.
+    summary = project.description.removesuffix(f" The project page lists {project.year}.")
     return render(request, "projects/detail.html", {
+        "summary": summary,
         "title": f"{project.title} ({project.get_status_display()})",
         "project": project, "seo": project,
     })

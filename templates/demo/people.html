@@ -1,0 +1,18 @@
+{% if departments %}
+<section id="sample-team" class="wrap samples">
+  <div class="section-row"><h2 class="display">Studio directory</h2><p class="tag">Demo · Fictional profiles</p></div>
+  <form method="get" action="#sample-team" class="lookup">
+    <label>Demo department<select name="department"><option value="">All departments</option>
+    {% for dep in departments %}<option{% if request.GET.department == dep %} selected{% endif %}>{{ dep }}</option>{% endfor %}
+    </select></label>
+    <button class="solid">Filter</button><a href="{% url 'core:team' %}#sample-team" class="textlink">Reset</a>
+  </form>
+  {% for entry in studies_preview %}
+  <a href="{{ entry.get_absolute_url }}" class="portrait-row">
+    {% include 'demo/img.html' with frame=entry.pictures.all.0 sizes="160px" %}
+    <div><p class="tag">{{ entry.category }}</p><h3>{{ entry.title }} ↗</h3><p>{{ entry.role }}</p></div>
+    <p>{{ entry.scope }}</p>
+  </a>
+  {% empty %}<p>No demo profiles match this department.</p>{% endfor %}
+</section>
+{% endif %}

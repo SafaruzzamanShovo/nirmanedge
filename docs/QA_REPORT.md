@@ -1,5 +1,12 @@
 # QA report | 2026-12-17
 
+## Pre-release corrections | 17 December 2026
+
+- Minified build, Django check and migration drift check passed. The production settings check reported the same security.W005 and W021.
+- All 47 tests passed across parallel runs, 43 without a browser and 4 with Chrome. The seven demo tests also passed with DEMO_MODE=True. New tests cover distinct visitors behind a proxy, forged and malformed X-Forwarded-For values, the header being ignored by default and the project metadata.
+- The motion test first failed in the parallel run and in two of three runs alone. It compared the study image position before the next animation frame. It now waits for the image to move and passed five consecutive runs. No animation source changed.
+- The proxy setting was tested with synthetic headers only. No real proxy was used.
+
 ## Final presentation review | 17 December 2026
 
 The [internal review](FINAL_DESIGN_REVIEW.md) scores the work and lists the remaining release checks. The interactive viewer in .qa/review.html compares public and demo captures at 1440 and 390 px. Keep it beside the four jury-before and jury-final directories. Review files remain local and ignored.

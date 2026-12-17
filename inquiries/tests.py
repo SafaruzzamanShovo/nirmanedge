@@ -49,6 +49,25 @@ class ContactTests(TestCase):
         self.assertEqual(response.status_code, 429)
         self.assertEqual(Inquiry.objects.count(), 1)
 
+    @override_settings(INQUIRY_LIMIT=1)
+    def test_limit_behind_proxy(self):
+        def send(number, forwarded):
+            data = {**self.data, "email": f"visitor{number}@example.com"}
+            return self.client.post(
+                self.url, data, headers={"X-Forwarded-For": forwarded},
+            ).status_code
+
+        with self.settings(TRUST_PROXY=True):
+            self.assertEqual(send(1, "192.0.2.1"), 302)
+            self.assertEqual(send(2, "192.0.2.2"), 302)
+            # A forged leading entry cannot reset the limit.
+            self.assertEqual(send(3, "198.51.100.9, 192.0.2.1"), 429)
+            # Malformed values share the proxy's own address.
+            self.assertEqual(send(4, "invalid"), 302)
+            self.assertEqual(send(5, ""), 429)
+        # Without a trusted proxy the header is ignored.
+        self.assertEqual(send(6, "192.0.2.77"), 429)
+
     @override_settings(INQUIRY_NOTIFY_TO="desk@example.com")
     def test_consultation_and_notification(self):
         url = self.url + "/consultation"

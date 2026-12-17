@@ -5,7 +5,7 @@ NirmanEdge Engineering Consultants is an engineering consultancy in Cumilla, Ban
 ## Scope and preservation
 
 - Inspect the workspace, applicable instructions, Git status, existing targets and dependencies before editing. Preserve unrelated work and existing environments. Never reset or stage unrelated changes.
-- This phase is configuration and documentation only. Await an implementation request before scaffolding Django, installing packages or building UI. Leave the live site, DNS and external services untouched.
+- The Django application, public pages and administration are implemented locally. Extend them in place. Leave the live site, DNS and external services untouched.
 - Prefer free and open-source tools. No purchases, subscriptions, paid APIs, premium templates, billable resources or unverified third-party skills. Check redistribution rights even for free assets.
 - Keep secrets, environment files, customer records, dumps and private media out of Git, reports, logs and screenshots. Check variable presence without displaying values.
 

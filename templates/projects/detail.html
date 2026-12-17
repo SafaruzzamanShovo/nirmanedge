@@ -10,7 +10,7 @@
     {% if project.category %}<div><dt>Category</dt><dd>{{ project.category }}</dd></div>{% endif %}
     <div><dt>Stage</dt><dd>{{ project.get_status_display }}</dd></div>
   </dl>
-  {% if summary %}<p>{{ summary }}</p>{% endif %}
+  {% if project.summary %}<p>{{ project.summary }}</p>{% endif %}
   {% if project.public_client %}<p>Client · {{ project.public_client }}</p>{% endif %}
   {% if project.project_type %}<p>Project type · {{ project.project_type }}</p>{% endif %}
   {% if project.design_scope %}<p>Design scope · {{ project.design_scope }}</p>{% endif %}

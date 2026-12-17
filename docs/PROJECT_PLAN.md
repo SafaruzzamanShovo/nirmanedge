@@ -1,6 +1,6 @@
 # Project plan
 
-The aim is to help a prospective client understand what NirmanEdge does, see credible evidence and reach the right person. The development scaffold is in place. Public design and content remain pending.
+The aim is to help a prospective client understand what NirmanEdge does, see credible evidence and reach the right person. The local site, administration and redesign are in place. Owner sign-off, approved portraits and credentials, and release rehearsal remain pending. See [progress](PROGRESS.md).
 
 | Milestone | Work | Exit evidence |
 | --- | --- | --- |

@@ -36,7 +36,11 @@ command including Gunicorn (gunicorn config.wsgi:application). Inject a unique
 DJANGO_SECRET_KEY, comma-separated DJANGO_ALLOWED_HOSTS and a PostgreSQL
 DATABASE_URL. The production module ignores local .env files. Supply
 DJANGO_CSRF_TRUSTED_ORIGINS only for approved cross-origin requests. Enable
-DJANGO_TRUST_PROXY only behind a trusted proxy that replaces X-Forwarded-Proto.
+DJANGO_TRUST_PROXY only behind a trusted proxy that replaces X-Forwarded-Proto
+and sets or appends the visitor address in X-Forwarded-For. The enquiry limit
+then uses the last X-Forwarded-For entry, so this supports exactly one proxy hop.
+With a CDN in front of another proxy, restore the visitor address at the inner
+proxy first. Leaving it off behind a proxy makes all visitors share one limit.
 Review subdomain HTTPS coverage and preload eligibility before extending HSTS.
 
 Run npm ci and npm run build before collectstatic --noinput. WhiteNoise serves

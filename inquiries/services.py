@@ -1,10 +1,12 @@
 from datetime import timedelta
 from functools import partial
+from ipaddress import ip_address
 
 from django.conf import settings
 from django.core.mail import send_mail
 from django.db import transaction
 from django.db.models import F
+from django.http import HttpRequest
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
 
@@ -14,6 +16,19 @@ from .models import Submission, SubmissionWindow
 
 class RateLimited(Exception):
     pass
+
+
+def client_address(request: HttpRequest) -> str:
+    """Return the peer address, or the hop recorded by the single trusted proxy."""
+    peer = request.META.get("REMOTE_ADDR") or "unknown"
+    if not settings.TRUST_PROXY:
+        return peer
+    # Earlier entries come from the visitor and can be forged.
+    recorded = request.META.get("HTTP_X_FORWARDED_FOR", "").rpartition(",")[2].strip()
+    try:
+        return str(ip_address(recorded))
+    except ValueError:
+        return peer
 
 
 def reserve_slot(identity: str) -> None:

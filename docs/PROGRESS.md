@@ -119,3 +119,9 @@ Created a separate Django collection for twelve fictional case studies, nine pro
 ## 2026-12-17 | Final presentation review
 
 Completed the [five-cycle design review](FINAL_DESIGN_REVIEW.md), rendering and drawing comparison, service shortcuts, mobile gallery gestures, revised contact actions and editorial preview layouts. Captured both modes in .qa/review.html. All 45 tests passed, plus seven in the demo configuration. See [QA](QA_REPORT.md) for lab scores, fixes and limits. Remaining release work includes authentic imagery, owner sign-off, assistive technology testing and infrastructure checks. No production or business record changes.
+
+## 2026-12-17 | Pre-release corrections
+
+Committed the redesign and demo collection as a checkpoint on premium-redesign. The enquiry limit can now use the visitor address recorded by one trusted proxy, off by default. Removed the audit note about the project year from the Kamal Palace metadata without editing the stored record. Uninstalled the unused Alpine, htmx and Lucide packages. Updated the outdated phase statements in AGENTS.md and the project plan. See [QA](QA_REPORT.md).
+
+Confirm with the owner whether the Kamal Palace wording "two-unit residential building" means two units per floor, since the approved renderings show a multi-storey building. Configure and rehearse the production proxy before enabling DJANGO_TRUST_PROXY. No deployment.

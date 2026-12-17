@@ -32,7 +32,8 @@ def metadata(context) -> dict:
         if route == "advisor":
             summary = f"Meet {record.title}, {record.role} at {company} in Cumilla."
         if route != "home":
-            summary = record.description or summary or f"Explore {title} from {company}."
+            description = record.summary if route == "project" else record.description
+            summary = description or summary or f"Explore {title} from {company}."
         title = record.seo_title or title
         summary = record.meta_description or summary
 

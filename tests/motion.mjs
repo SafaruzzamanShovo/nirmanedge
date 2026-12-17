@@ -92,7 +92,8 @@ try {
   const start = await page.locator(".study img").evaluate(img=>img.style.transform);
   await scroll(page,".process",350);
   await page.waitForFunction(()=>parseFloat(document.querySelector(".process li").style.getPropertyValue("--draw"))>0);
-  assert.notEqual(await page.locator(".study img").evaluate(img=>img.style.transform),start);
+  // The first step may already be drawn before the scroll, so wait for the image itself to move.
+  await page.waitForFunction(before=>document.querySelector(".study img").style.transform!==before,start);
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.waitForFunction(()=>!document.querySelector(".study img").style.transform);
   await page.goto("/project/kamal-palace");

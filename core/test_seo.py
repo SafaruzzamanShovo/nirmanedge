@@ -56,6 +56,11 @@ class SearchTests(TestCase):
         self.assertEqual(len(titles), len(urls))
         self.assertEqual(len(descriptions), len(urls))
 
+    def test_project_summary_omits_audit_note(self):
+        response = self.client.get("/project/kamal-palace")
+        self.assertContains(response, "proposed two-unit residential building")
+        self.assertNotContains(response, "The project page lists")
+
     def test_local_facts_and_safe_json(self):
         site = SiteSettings.objects.get()
         html = self.client.get("/contact-us").content.decode()

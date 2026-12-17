@@ -8,10 +8,7 @@
     "js": "esbuild assets/main.js assets/motion.js --bundle --outdir=static/build"
   },
   "dependencies": {
-    "alpinejs": "3.17.6",
-    "gsap": "3.15.1",
-    "htmx.org": "2.0.11",
-    "lucide": "1.93.0"
+    "gsap": "3.15.1"
   },
   "devDependencies": {
     "@fontsource-variable/manrope": "5.3.2",

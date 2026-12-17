@@ -93,6 +93,9 @@ LOGGING = {
     },
 }
 
+# Enable only behind one trusted proxy. See docs/DEPLOYMENT.md.
+TRUST_PROXY = False
+
 INQUIRY_LIMIT = 5
 INQUIRY_WINDOW_SECONDS = 900
 INQUIRY_NOTIFY_TO = env("INQUIRY_NOTIFY_TO", default="")

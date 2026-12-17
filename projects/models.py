@@ -61,6 +61,11 @@ class Project(Content):
             raise ValidationError({"client_name": "Enter the approved client name."})
 
     @property
+    def summary(self) -> str:
+        """Public description without the audit note on the year, shown separately."""
+        return self.description.removesuffix(f" The project page lists {self.year}.")
+
+    @property
     def public_client(self) -> str:
         return self.client_name if self.client_permission else ""
 

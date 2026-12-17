@@ -7,7 +7,7 @@ from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods
 
 from .forms import ConsultationForm, SubmissionForm
-from .services import RateLimited, submit
+from .services import RateLimited, client_address, submit
 
 
 @sensitive_post_parameters()
@@ -22,7 +22,7 @@ def contact(request: HttpRequest, consultation: bool = False) -> HttpResponse:
     status = 200
     if form.is_bound and form.is_valid():
         try:
-            submit(form, request.META.get("REMOTE_ADDR", "unknown"))
+            submit(form, client_address(request))
         except RateLimited:
             form.add_error(None, "Too many requests. Please try again in 15 minutes.")
             status = 429

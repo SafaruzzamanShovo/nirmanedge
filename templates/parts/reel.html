@@ -1,0 +1,12 @@
+{% for item in projects %}
+<section class="reel">
+  <div class="inner head">
+    <div><p class="tag">{{ item.get_status_display }} · {{ item.year }}</p><h2 class="display">{{ item.title }}</h2></div>
+    <p>{{ item.summary }}</p>
+    <a class="pill" href="{% url 'core:project' item.slug %}">View {% if item.status == 'proposed' %}proposal{% else %}project{% endif %} ↗</a>
+  </div>
+  {% if item.gallery %}<div class="film" tabindex="0" role="region" aria-label="{{ item.title }} views">
+    {% for view in item.gallery %}<figure>{% include "parts/image.html" with image=view sizes="(max-width: 900px) 100vw, 70vw" %}<figcaption>{{ view.title }}</figcaption></figure>{% endfor %}
+  </div>{% endif %}
+</section>
+{% endfor %}

@@ -2,6 +2,7 @@
 {% load static %}
 {% block content %}
 <div class="case">
+  {% if project.gallery %}{% include "parts/image.html" with image=project.gallery|last priority=True sizes="100vw" %}{% endif %}
   {% include 'parts/intro.html' with parent="projects" parent_label="Projects" label=project.get_status_display heading=project.title %}
   <div class="project-meta">
   <dl>
@@ -17,7 +18,7 @@
   {% for service in project.public_services %}<a class="textlink" href="{% url 'core:service' service.slug %}">{{ service.title }} ↗</a>{% endfor %}
   </div>
 </div>
-<div class="gallery wrap">
+<div class="gallery inner">
   {% for image in project.gallery %}
   <figure>
     <a href="{{ image.image_url }}" data-caption="{{ image.title }}" aria-label="Enlarge {{ image.title }}">

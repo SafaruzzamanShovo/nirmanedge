@@ -46,7 +46,7 @@ PROPOSAL_IMAGES = (
 PORTRAITS = tuple(
     Image(key, *size, f"Portrait of {name}", f"Portrait, {name}", single=True)
     for key, name, size in (
-        ("nazmul-shakib", "Md.Nazmul Shakib", (480, 600)),
+        ("nazmul-shakib", "Md.Nazmul Shakib", (960, 1200)),
         ("shariful-badhon", "Shariful Islam Badhon", (480, 600)),
         ("hossain-ridoy", "Nur Hossain Ridoy", (480, 600)),
         ("shakib-hossen", "Md. Shakib Hossen", (480, 600)),

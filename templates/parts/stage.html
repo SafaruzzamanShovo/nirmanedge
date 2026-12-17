@@ -1,0 +1,18 @@
+{# Ten services, one at a time, as the page scrolls. Without scripts or on small screens it is a swipeable row. #}
+{% if services %}
+<section id="expertise" class="stage" data-stage>
+  <div class="pin">
+    <div class="names">
+      <h2 class="display">Complete engineering solutions</h2>
+      <ol role="list">{% for s in services %}<li><button type="button">{{ s.title }}</button></li>{% endfor %}</ol>
+      <a class="pill" href="{% url 'core:services' %}">All services ↗</a>
+    </div>
+    <div class="slides">
+      {% for s in services %}<article{% if forloop.first %} class="on"{% endif %}>
+        {% include "parts/discipline.html" with key=s.seed_key %}
+        <div><h3>{{ s.title }}</h3><p>{{ s.description }}</p><a href="{% url 'core:service' s.slug %}">Explore this service<span class="sr-only">: {{ s.title }}</span> ↗</a></div>
+      </article>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

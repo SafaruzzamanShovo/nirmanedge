@@ -1,12 +1,9 @@
+{# One panel is open at a time on wide screens. Focus opens a panel for keyboard and touch. #}
 {% if members %}
-<section class="wrap people">
-  <h2 class="display">The people behind the drawings</h2>
-  <ul role="list" class="faces">
-    {% for person in members %}
-    <li>{% if person.asset %}{% include "parts/image.html" with image=person sizes="(max-width: 640px) 50vw, 25vw" %}{% else %}<span class="initials" aria-hidden="true">{{ person.initials }}</span>{% endif %}
-      <div><h3>{{ person.title }}</h3><p>{{ person.role }}</p></div></li>
-    {% endfor %}
-    <li class="more"><a href="{% url 'core:team' %}">Team and qualifications <span aria-hidden="true">↗</span></a></li>
+<section class="inner crew">
+  <div class="section-row"><h2 class="display">The people behind the drawings</h2><a class="pill" href="{% url 'core:team' %}">Team and qualifications ↗</a></div>
+  <ul role="list">
+    {% for person in members %}<li tabindex="0">{% if person.asset %}{% include "parts/image.html" with image=person %}{% else %}<span class="initials" aria-hidden="true">{{ person.initials }}</span>{% endif %}<div><h3>{{ person.title }}</h3><p>{{ person.role }}</p>{% if person.description %}<p>{{ person.description }}</p>{% endif %}</div></li>{% endfor %}
   </ul>
 </section>
 {% endif %}

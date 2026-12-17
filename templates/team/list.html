@@ -1,21 +1,23 @@
 {% extends "base.html" %}
 {% block content %}
-{% include "parts/intro.html" with label="People" lead=site.team_intro %}
+{% include "parts/intro.html" with scene="concrete" label="People" lead=site.team_intro %}
 {% regroup members by department as groups %}
 {% if groups %}
 <nav class="departments" aria-label="Departments">
   {% for group in groups %}<a href="#group-{{ group.grouper.pk }}">{{ group.grouper }} <span aria-hidden="true">↓</span></a>{% endfor %}
 </nav>
 {% endif %}
+<div class="inner rosters">
 {% for group in groups %}
-<section class="wrap pair roster" id="group-{{ group.grouper.pk }}">
+<section class="roster" id="group-{{ group.grouper.pk }}">
   <h2 class="display">{{ group.grouper }}</h2>
   <div>
     {% for person in group.list %}
-    <article class="person">{% if person.asset %}{% include "parts/image.html" with image=person %}{% else %}<span aria-hidden="true">{{ person.initials }}</span>{% endif %}<div><h3>{{ person.title }}</h3><p>{{ person.role }}</p>{% if person.description %}<p>{{ person.description }}</p>{% endif %}</div></article>
+    <article class="person glow">{% if person.asset %}{% include "parts/image.html" with image=person %}{% else %}<span aria-hidden="true">{{ person.initials }}</span>{% endif %}<div><h3>{{ person.title }}</h3><p>{{ person.role }}</p>{% if person.description %}<p>{{ person.description }}</p>{% endif %}</div></article>
     {% endfor %}
   </div>
 </section>
 {% endfor %}
+</div>
 {% if demo_mode %}{% include 'demo/people.html' %}{% endif %}
 {% include "parts/advisor.html" %}{% endblock %}

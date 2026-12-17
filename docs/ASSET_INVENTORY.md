@@ -133,7 +133,7 @@ Local inspection found one published staff image and seven initials, plus an adv
 | Asset | Source and terms |
 | --- | --- |
 | static/mark.svg, templates/parts/mark.html, static/office/wordmark.svg | Redrawn as vectors from the company logo on the live site. Replaces the invented N mark. |
-| static/images/people/*.webp | Portraits published on the live site, cropped to 480 × 600. Backdrops were evened to white. The advisor cutout is 269 × 409. |
+| static/images/people/*.webp | Portraits published on the live site, cropped to 480 × 600. Backdrops were evened to white. The advisor cutout is 269 × 409. nazmul-shakib.webp is 960 × 1200, made from the photo the owner uploaded in the administration, with only the background replaced by white at the owner's request. |
 | static/images/cover-*.webp | Colour regrade of the existing AI cantilever study with a smoothed sky |
 | static/fonts | Archivo and Ubuntu Bold, SIL Open Font License and Ubuntu Font Licence. Licence files sit beside them. |
 | static/images/share.jpg | Rendered by tests/share.mjs from the assets above |

@@ -1,30 +1,30 @@
 {% extends "base.html" %}
 {% block content %}
-{% include "parts/intro.html" with parent="services" parent_label="Services" label=service.category lead=service.description %}
+<div class="opening">
+  {% include "parts/intro.html" with parent="services" parent_label="Services" label=service.category lead=service.description %}
+  <figure>
+    {% include "parts/discipline.html" with key=service.seed_key %}
+    <figcaption>Illustrative study</figcaption>
+  </figure>
+</div>
 {% if supplement %}{% include 'demo/service.html' %}{% endif %}
-<section class="wrap split brief">
-  <div>
-    <p class="tag">Project brief</p>
-    <h2 class="display">What to prepare</h2>
+<section class="inner brief">
+  <div class="glow">
+    <div><p class="tag">Project brief</p><h2 class="display">What to prepare</h2></div>
     <p>{{ service.brief }}</p>
     <a class="solid" href="{% url 'core:contact' %}?service={{ service.slug }}">Discuss this service ↗</a>
   </div>
-  <figure class="diagram drafting">
-    {% include "parts/discipline.html" with key=service.seed_key %}
-    <figcaption>Illustrative study <span>{{ service.title }}</span></figcaption>
-  </figure>
 </section>
 {% if supplement %}{% include 'demo/faq.html' %}{% endif %}
-<details class="model-study drafting">
+<details class="model-study">
   <summary>Explore the building model</summary>
   {% include 'parts/drawing.html' %}
 </details>
 {% for image in service.gallery %}{% include 'parts/study.html' with priority=False %}{% endfor %}
-<section class="wrap pair">
-  <div><h2 class="tag">Related services</h2></div>
-  <div>
-    {% for item in related %}<a class="row" href="{% url 'core:service' item.slug %}">{{ item.title }} <span>↗</span></a>{% endfor %}
-    <a class="textlink" href="{% url 'core:services' %}">All services ↗</a>
-  </div>
+<section class="inner">
+  <div class="section-row"><h2 class="display">Related services</h2><a class="pill" href="{% url 'core:services' %}">All services ↗</a></div>
+  <ul class="sheet near" role="list">
+    {% for item in related %}<li class="glow"><a href="{% url 'core:service' item.slug %}">{% include "parts/discipline.html" with key=item.seed_key %}<h3>{{ item.title }}</h3></a></li>{% endfor %}
+  </ul>
 </section>
 {% endblock %}

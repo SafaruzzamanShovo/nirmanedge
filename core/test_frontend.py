@@ -157,6 +157,16 @@ class Pages(TestCase):
             self.assertContains(self.client.get(url), "Synthetic sample")
             self.assertContains(self.client.get(url), item.image.url)
 
+    def test_whatsapp_consultation(self):
+        for name in ("contact", "consultation"):
+            response = self.client.get(reverse(f"core:{name}"))
+            self.assertContains(
+                response, 'href="https://wa.me/8801620602180?text=Hello%20NirmanEdge', count=2,
+            )
+        # The opening text must stay valid in the query string of any stored link.
+        SiteSettings.objects.update(whatsapp="https://wa.me/8801000000000")
+        self.assertContains(self.client.get(reverse("core:contact")), "wa.me/8801000000000?text=")
+
     def test_dynamic_home(self):
         settings = SiteSettings.objects.get()
         settings.headline = "Revised headline"

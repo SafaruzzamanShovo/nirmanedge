@@ -36,7 +36,8 @@
   {% include "parts/outline.html" %}
   <div><p class="display">Every remarkable project begins with a vision.</p>
   <p>Tell us about the site, the building you have in mind or the drawings you already have.</p>
-  <a class="solid" href="{% url 'core:contact' %}">{{ site.contact_heading }} <span aria-hidden="true">↗</span></a></div>
+  <a class="solid" href="{% url 'core:contact' %}">Start a project <span aria-hidden="true">↗</span></a>
+  {% include "parts/whatsapp.html" %}</div>
 </section>
 {% endif %}
 <footer>
@@ -48,7 +49,7 @@
   </nav>
   <address><span class="office-label">Cumilla office</span>{{ site.address }}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
     {% for phone in site.phones.splitlines %}<a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a><br>{% endfor %}
-    {% if site.whatsapp %}<a href="{{ site.whatsapp }}">WhatsApp ↗</a>{% endif %}
+    {% include "parts/whatsapp.html" %}
   </address>
   <div class="end"><small>© {% now "Y" %} {{ site.title }}</small><a href="#top">Back to top ↑</a></div>
 </footer>

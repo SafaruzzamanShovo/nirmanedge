@@ -1,9 +1,9 @@
 {# The company mark has four pieces. Each principle adds one, so the last shows it complete. #}
 {% if values %}
-<section class="wrap principles">
+<section class="inner">
   <h2 class="display">Core principles that guide us</h2>
-  <ul role="list">
-    {% for item in values %}<li>{% include "parts/mark.html" %}<h3>{{ item.title }}</h3><p>{{ item.description }}</p></li>{% endfor %}
-  </ul>
+  <div class="cards">
+    {% for item in values %}<article class="glow">{% include "parts/mark.html" %}<h3>{{ item.title }}</h3><p>{{ item.description }}</p></article>{% endfor %}
+  </div>
 </section>
 {% endif %}

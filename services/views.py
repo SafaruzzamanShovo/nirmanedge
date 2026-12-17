@@ -8,7 +8,7 @@ from .models import Service, ServiceImage
 def service_list(request: HttpRequest) -> HttpResponse:
     return render(request, "services/list.html", {
         "title": "Engineering services", "services": Service.objects.published().only(
-            "title", "description", "slug", "category",
+            "title", "description", "slug", "category", "seed_key",
         ),
     })
 
@@ -20,6 +20,6 @@ def service_detail(request: HttpRequest, slug: str) -> HttpResponse:
     return render(request, "services/detail.html", {
         "title": service.title, "service": service, "seo": service,
         "related": services.filter(category=service.category).exclude(pk=service.pk).only(
-            "title", "slug",
+            "title", "slug", "seed_key",
         ),
     })

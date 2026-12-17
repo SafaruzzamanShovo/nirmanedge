@@ -1,7 +1,11 @@
-<header class="intro{% if lead %} has-lead{% endif %}">
+{# "scene" names a bundled study for the backdrop. #}
+{% load static %}
+<header class="intro{% if lead %} has-lead{% endif %}{% if scene %} shot{% endif %}">
+  {% if scene %}<img class="backdrop" src="{% static 'images/'|add:scene|add:'-1024.webp' %}" srcset="{% static 'images/'|add:scene|add:'-640.webp' %} 640w, {% static 'images/'|add:scene|add:'-1024.webp' %} 1024w{% if scene != 'concrete' %}, {% static 'images/'|add:scene|add:'-1672.webp' %} 1672w{% endif %}" sizes="100vw" width="1024" height="{% if scene == 'concrete' %}512{% else %}576{% endif %}" alt="" decoding="async" fetchpriority="high">{% elif drawn %}{% include "parts/outline.html" %}{% endif %}
   <div>
     <p class="tag">{% if parent %}<a href="{% url 'core:'|add:parent %}">{{ parent_label }} /</a>{% endif %} {{ label|default:"NirmanEdge" }}</p>
     <h1>{% with name=heading|default:title %}{{ name }}{% if name|last not in ".?!" %}<span class="dot">.</span>{% endif %}{% endwith %}</h1>
   </div>
   {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  {% if scene %}<small class="credit">AI architectural study</small>{% endif %}
 </header>

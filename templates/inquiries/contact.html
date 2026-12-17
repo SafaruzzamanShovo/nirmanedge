@@ -1,13 +1,23 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="enquiry">
 {% if consultation %}
-  {% include 'parts/intro.html' with label="Contact" heading="Request a consultation" %}
+  {% include 'parts/intro.html' with scene="dusk" label="Contact" heading="Request a consultation" lead="Message us on WhatsApp, call the office or send the form." %}
 {% else %}
-  {% include 'parts/intro.html' with label="Contact" heading=site.contact_heading %}
+  {% include 'parts/intro.html' with scene="dusk" label="Contact" heading=site.contact_heading lead="Message us on WhatsApp, call the office or send the form." %}
 {% endif %}
-<nav aria-label="Contact options" class="contact-options">{% with phone=site.phones.splitlines.0 %}{% if phone %}<a href="tel:{{ phone|cut:' ' }}">Call the office ↗</a>{% endif %}{% endwith %}<a href="#office">Office details ↓</a></nav>
-<div class="split wrap contact">
+<div class="inner contact">
+  <address id="office">
+    <div class="direct">
+      <h2>Talk to us on WhatsApp</h2>
+      <p>Ask for a consultation. The chat opens with a short message you can edit.</p>
+      {% include "parts/whatsapp.html" with label="Start WhatsApp chat" %}
+    </div>
+    <h2 class="tag">Call or write</h2>
+    {% for phone in site.phones.splitlines %}<a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a>{% endfor %}
+    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <h2 class="tag">Cumilla office</h2>
+    <p>{{ site.address }}</p>
+  </address>
   <form id="enquiry-form" method="post" action="{{ request.path }}#result" novalidate>
     {% csrf_token %}
     {% for field in form.hidden_fields %}{{ field }}{% endfor %}
@@ -38,14 +48,5 @@
     {% endfor %}
     <button class="solid" type="submit">{% if consultation %}Request consultation{% else %}Send enquiry{% endif %} →</button>
   </form>
-  <address id="office">
-    <h2 class="tag">Cumilla office</h2>
-    <p>{{ site.address }}</p>
-    <h2 class="tag">Call or write</h2>
-    {% for phone in site.phones.splitlines %}<a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a>{% endfor %}
-    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-    <a href="{{ site.whatsapp }}">WhatsApp ↗</a>
-  </address>
-</div>
 </div>
 {% endblock %}

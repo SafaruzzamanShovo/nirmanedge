@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
-{% include "parts/intro.html" with label="The practice" heading="About us" lead=site.description %}
-<section class="story wrap split">
-  {% include "parts/study.html" with priority=True %}
+{% include "parts/intro.html" with scene="dusk" label="The practice" heading="About us" lead=site.description %}
+<section class="inner story split">
+  {% include "parts/study.html" %}
   <div>
     <h2 class="display">{{ site.about_heading }}</h2>
     {{ site.about_text|linebreaks }}
-    <a class="textlink" href="{% url 'core:services' %}">Explore services ↗</a>
-    <a class="textlink" href="{% url 'core:team' %}">Meet the team ↗</a>
+    <a class="pill" href="{% url 'core:services' %}">Explore services ↗</a>
+    <a class="pill" href="{% url 'core:team' %}">Meet the team ↗</a>
   </div>
 </section>
 {% include "parts/values.html" %}

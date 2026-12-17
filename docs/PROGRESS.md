@@ -139,3 +139,11 @@ Corrected Kamal Palace to two units on each floor in the seed, import and local 
 ## 2026-12-17 | Sections below the cover redesigned
 
 The owner kept the cover and asked for a new design everywhere else with smaller type. Added ten isometric service figures, a service sheet, a project mosaic, a principles row built from the logo, a compact team grid, an advisor panel with ground layers, and a closing drawing that returns to the cover building. The building model moved from the homepage to Services. Inner pages share a short sky heading. The cover and header render pixel for pixel as before.
+
+## 2026-12-17 | Cinematic design across the site
+
+The owner compared three complete local homepages and chose the first. It now covers every page, and the preview routes are removed. The header and cover on the homepage stay light. The headline had inherited the dark theme's pale text in the preview and is dark again. The cover gained a single opening sequence.
+
+Md.Nazmul Shakib's uploaded photo now has the same plain background as the other portraits. The cutout is bundled, the record points to it and the original upload is untouched. WhatsApp buttons open the stored company number with an editable consultation message on Contact, Consultation, the closing invitation and the footer.
+
+Remaining: the owner should confirm that the WhatsApp number, which comes from the live site and differs from the three call numbers, is monitored (I05). Larger originals for two team members and the advisor are still welcome.

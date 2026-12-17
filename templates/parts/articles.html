@@ -1,6 +1,6 @@
 <div class="articles">
   {% for post in articles %}
-  <article>
+  <article class="glow">
     {% if post.asset %}<figure>
       <a href="{% url 'core:article' post.slug %}" aria-label="Read {{ post.title }}">{% include 'parts/image.html' with image=post preview=True %}</a>
       {% if post.image_credit %}<figcaption>{{ post.image_credit }}</figcaption>{% endif %}

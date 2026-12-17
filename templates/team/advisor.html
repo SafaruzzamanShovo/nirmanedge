@@ -1,24 +1,19 @@
 {% extends "base.html" %}
 {% block content %}
-<article class="split wrap advisor">
+<article class="inner sage advisor">
+  {% if advisor.asset %}<div class="bust">{% include "parts/figures/strata.html" %}{% include "parts/image.html" with image=advisor priority=True %}</div>{% else %}
+  <div class="bust" aria-hidden="true">{% include "parts/figures/strata.html" %}<span class="initials">{{ advisor.initials }}</span></div>{% endif %}
   <div>
     <p class="tag"><a href="{% url 'core:team' %}">Our team /</a> {{ advisor.role }}</p>
     <h1 class="display">{{ advisor.title }}</h1>
     <p>{{ advisor.role }}, {{ site.title }}<br>{{ site.location }}</p>
     {% if advisor.description %}{{ advisor.description|linebreaks }}{% endif %}
-    <a class="textlink" href="{% url 'core:team' %}">Meet our team ↗</a>
+    <a class="pill" href="{% url 'core:team' %}">Meet our team ↗</a>
   </div>
-  {% if advisor.asset %}<div class="bust">{% include "parts/figures/strata.html" %}{% include "parts/image.html" with image=advisor priority=True %}</div>{% else %}
-  <div class="monogram drafting" aria-hidden="true">
-    <svg viewBox="0 0 400 400" fill="none" stroke="currentColor">
-      <path d="M24 320 200 42 376 320ZM24 80 200 358 376 80ZM200 0V400M0 200H400" opacity=".22"/>
-      <circle cx="200" cy="200" r="158" stroke-dasharray="1 7"/>
-      <path d="M24 320H376M200 35V49M193 42H207" stroke="#28aae1"/>
-    </svg>{{ advisor.initials }}</div>{% endif %}
 </article>
-<div class="wrap credentials">
+<div class="inner credentials">
 {% for heading,lines in credentials %}
-<section class="credential">
+<section class="credential glow">
   <h2>{{ heading }}</h2><ul role="list">{% for line in lines %}{% if line %}<li>{{ line }}</li>{% endif %}{% endfor %}</ul>
 </section>
 {% endfor %}

@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
-{% include "parts/intro.html" with label="Expertise" lead=site.services_intro %}
-<section class="wrap drafting service-list" aria-label="Services">{% include "parts/index.html" with top_level=True %}</section>
-<section class="wrap model-intro">
+{% include "parts/intro.html" with drawn=True label="Expertise" lead=site.services_intro %}
+<section class="inner service-list" aria-label="Services">{% include "parts/index.html" with top_level=True %}</section>
+<section class="inner model-intro">
   <div><h2 class="display">See how a building goes together</h2><p>Select a marker for the roof, glazing or slab, then reveal the finished building.</p></div>
   {% include "parts/drawing.html" %}
 </section>

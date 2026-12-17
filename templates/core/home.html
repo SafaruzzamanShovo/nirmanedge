@@ -1,58 +1,25 @@
 {% extends "base.html" %}
 {% block layout %}home{% endblock %}
 {% block content %}
-<section class="cinema{% if not studies %} no-study{% endif %}" aria-label="Architectural studies">
-  {% if show_cover %}
-    {% include "parts/cantilever.html" %}
-  {% endif %}
-  {% for image in studies %}
-    <div class="slide{% if forloop.first and not show_cover %} active{% endif %}" {% if not forloop.first or show_cover %}aria-hidden="true"{% endif %} data-caption="{{ image.image_credit }}{% if image.image_credit %} · {% endif %}{{ image.title }}">
-      {% if not forloop.first or show_cover %}
-        <template>{% include 'parts/image.html' with sizes="(max-width: 900px) 100vw, 72vw" %}</template>
-      {% else %}
-        {% include 'parts/image.html' with priority=True sizes="100vw" %}
-      {% endif %}
-    </div>
-  {% endfor %}
-  <div class="hero-copy">
-    <p class="tag">{{ site.location }}</p>
-    <h1>{{ site.headline }}<br><em>{{ site.emphasis }}</em><span class="dot">.</span></h1>
-    <p class="hero-summary">Infrastructure, engineered with conviction. Structural and architectural design, site investigation and construction management.</p>
-    <div class="hero-actions">
-      <a href="#expertise" class="solid">Explore services <span aria-hidden="true">↓</span></a>
-      <a href="{% url 'core:projects' %}" class="textlink">View projects <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
-  <div class="rail">
-    <div class="controls" hidden>
-      <button aria-label="Previous study">←</button><button aria-label="Next study">→</button>
-      <span id="count">01</span><i></i><span id="total"></span>
-    </div>
-    <small aria-live="polite">{% if show_cover %}AI architectural study · Cantilever{% elif studies %}{{ studies.0.image_credit }}{% if studies.0.image_credit %} · {% endif %}{{ studies.0.title }}{% endif %}</small>
-  </div>
-</section>
-<section class="wrap practice">
-  <div>
+{% include "parts/cover.html" %}
+<section class="scene">
+  {% if practice_image.asset %}{% include "parts/image.html" with image=practice_image sizes="100vw" %}{% endif %}
+  <div class="inner">
     <h2 class="display">{{ site.practice_title }}</h2>
-    <p>{{ site.practice_text }}</p>
-    <a class="textlink" href="{% url 'core:about' %}">About the practice ↗</a>
-    <a class="textlink" href="{% url 'core:team' %}">Meet our team ↗</a>
+    <div class="glass"><p>{{ site.practice_text }}</p><a href="{% url 'core:about' %}">About the practice ↗</a></div>
   </div>
-  {% if practice_image.asset %}<figure>{% include "parts/image.html" with image=practice_image sizes="(max-width: 900px) 100vw, 55vw" %}{% if practice_image.image_credit %}<figcaption>{{ practice_image.image_credit }}</figcaption>{% endif %}</figure>{% endif %}
+  {% if practice_image.image_credit %}<small class="credit">{{ practice_image.image_credit }}</small>{% endif %}
 </section>
-<section id="expertise" class="wrap drafting">
-  <h2 class="display">Complete engineering solutions</h2>
-  {% include "parts/index.html" %}
-</section>
-{% if projects %}{% include "parts/project.html" %}{% endif %}
+{% include "parts/stage.html" %}
+{% include "parts/reel.html" %}
 {% if studies_preview %}{% include 'demo/collection.html' with entries=studies_preview heading='Selected concepts' %}{% endif %}
 {% include "parts/values.html" %}
 {% include "parts/people.html" %}
 {% include "parts/advisor.html" %}
 {% include "parts/strengths.html" %}
 {% if articles %}
-<section class="wrap journal">
-  <div class="section-row"><h2 class="display">Project guides</h2><a class="textlink" href="{% url 'core:blog' %}">All articles ↗</a></div>
+<section class="inner journal">
+  <div class="section-row"><h2 class="display">Project guides</h2><a class="pill" href="{% url 'core:blog' %}">All articles ↗</a></div>
   {% include "parts/articles.html" %}
 </section>
 {% endif %}

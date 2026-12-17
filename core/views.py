@@ -16,12 +16,12 @@ def favicon(request: HttpRequest) -> HttpResponse:
     return redirect(static("mark.svg"))
 
 
-def home(request: HttpRequest) -> HttpResponse:
+def home_context() -> dict:
     studies = list(HeroSlide.objects.published())
     # The linework only accompanies the original study sequence. An editor's
     # replacement or reordered first slide takes precedence.
     cover = bool(studies and studies[0].bundled_image == "dusk" and not studies[0].image)
-    return render(request, "core/home.html", {
+    return {
         "title": "Engineering Consultants",
         "studies": studies, "show_cover": cover,
         # The cover drawing replaces the first study, which then introduces the practice.
@@ -31,7 +31,11 @@ def home(request: HttpRequest) -> HttpResponse:
         "articles": public_articles()[:2],
         "values": CoreValue.objects.published(), "strengths": Strength.objects.published(),
         "members": public_team(), "advisor": Advisor.objects.published().first(),
-    })
+    }
+
+
+def home(request: HttpRequest) -> HttpResponse:
+    return render(request, "core/home.html", home_context())
 
 
 def about(request: HttpRequest) -> HttpResponse:

@@ -1,4 +1,5 @@
 import "./studies.js";
+import "./stage.js";
 
 const header = document.querySelector(".mast");
 const menu = document.querySelector("#menu");

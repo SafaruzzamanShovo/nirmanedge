@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
-{% include "parts/intro.html" with label="Our approach" heading="Why clients choose NirmanEdge" lead=site.why_intro %}
+{% include "parts/intro.html" with scene="court" label="Our approach" heading="Why clients choose NirmanEdge" lead=site.why_intro %}
 {% include "parts/strengths.html" with listed=True %}
-<section class="wrap split path">
+<section class="inner split path">
   <div>
     <h2 class="display">How a project takes shape</h2>
     <ol class="process" role="list">
@@ -10,8 +10,8 @@
       <li><h3>{{ step.title }}</h3><p>{{ step.description }}</p></li>
       {% endfor %}
     </ol>
-    <a class="textlink" href="{% url 'core:services' %}">Compare services ↗</a>
+    <a class="pill" href="{% url 'core:services' %}">Compare services ↗</a>
   </div>
-  {% include "parts/study.html" with priority=True %}
+  {% include "parts/study.html" %}
 </section>
 {% endblock %}

@@ -49,10 +49,17 @@ try {
       }
       await page.getByLabel("Next study").click();
       assert.equal(await page.locator("#count").innerText(),"02");
+      const names=page.locator("[data-stage] .names button");
+      if(width===1440){
+        await names.nth(6).click();
+        await page.waitForFunction(()=>document.querySelector("[data-stage] article.on h3").textContent==="Soil Investigation");
+        assert.equal(await page.locator("[data-stage] article:not([inert])").count(),1);
+      } else assert.equal(await page.locator("[data-stage] article:not([inert])").count(),10);
+      await page.goto("/services");
       await page.locator(".filters button").last().click();
       assert.equal(await page.locator(".sheet li:visible").count(),3);
       const service=await page.locator(".sheet a:visible").first().getAttribute("href");
-      await page.goto("/services");
+      await page.locator("[data-note]").first().scrollIntoViewIfNeeded();
       await page.locator("[data-note]").first().press("Enter");
       assert.match(await page.locator("#note").innerText(),/Roof/);
       await page.locator(".drawing button").click();
@@ -70,6 +77,10 @@ try {
         await page.locator(".confirmation").waitFor();
         assert.match(await page.locator(".confirmation").innerText(), /received your enquiry/);
       }
+      await page.goto("/contact-us");
+      const chat=page.locator(".direct .whatsapp");
+      assert(await chat.isVisible());
+      assert.match(await chat.getAttribute("href"),/^https:\/\/wa\.me\/\d+\?text=Hello%20NirmanEdge/);
       await page.goto("/project/kamal-palace");
       await page.locator(".gallery a").first().click();
       await page.keyboard.press("ArrowLeft");

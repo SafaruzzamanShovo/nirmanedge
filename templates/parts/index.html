@@ -8,7 +8,7 @@
   <p class="filter-guide" role="status" aria-atomic="true"></p>
   <ul class="sheet" role="list">
     {% for s in services %}
-    <li data-category="{{ s.category }}">
+    <li class="glow" data-category="{{ s.category }}">
       <a href="{% url 'core:service' s.slug %}">
         {% include "parts/discipline.html" with key=s.seed_key %}
         {% if top_level %}<h2>{{ s.title }}</h2>{% else %}<h3>{{ s.title }}</h3>{% endif %}

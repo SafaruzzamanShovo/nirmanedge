@@ -27,7 +27,6 @@
 .intro h1{letter-spacing:-.055em}
 .intro .tag{flex-wrap:wrap;row-gap:3px}
 .display{font-family:var(--type)}
-.practice>div>p:not(.tag),.brief>div>p:not(.tag),.story p,.path li p,.prose p,.feature-copy p:not(.tag),.articles article p:not(.tag){color:#3f4c52}
 .textlink{font-size:.9375rem;font-weight:620;gap:12px}
 .solid{font-size:1rem;background:var(--accent);color:#101c21;gap:18px}
 .solid:hover{background:var(--night);color:white}
@@ -91,7 +90,6 @@ dialog{color:var(--paper)}
 .roster{scroll-margin-top:20px}
 .roster .tag{position:sticky;top:1.5rem}
 .person>span{font:600 1.75rem var(--type);letter-spacing:-.05em;background:var(--warm);color:var(--ink);border-left:2px solid var(--accent)}
-.person p{color:#475861}
 .advisor h1{font:600 var(--h1)/1.08 var(--type)}
 .advisor .monogram{position:relative;background-color:var(--night);isolation:isolate;width:100%;max-width:550px;font:600 clamp(7rem,16vw,16rem)/1 var(--type);color:var(--paper)}
 .monogram:before{content:"";position:absolute;inset:10%;border:1px solid #28aae1aa;border-radius:50%;z-index:-1}

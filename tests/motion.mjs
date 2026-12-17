@@ -29,6 +29,11 @@ try {
   assert.equal(await loaded(page),false);
   const drawingView = page.locator(".trace-switch");
   const divider = page.locator("#cut");
+  // The opening sweep runs once, settles on the slider's own position and stays dark on light.
+  assert(await page.locator(".cinema.scanning").count());
+  assert.equal(await page.locator(".hero-copy h1").evaluate(el=>getComputedStyle(el).color),"rgb(0, 6, 30)");
+  await page.waitForFunction(()=>!document.querySelector(".cinema.scanning"));
+  assert.equal(await page.locator(".cinema").evaluate(el=>getComputedStyle(el).getPropertyValue("--fraction").trim()),"0.54");
   assert(await divider.isVisible());
   await divider.press("ArrowRight");
   assert.equal(await divider.inputValue(), "55");
@@ -43,6 +48,7 @@ try {
   await page.getByLabel("Previous study").click();
   await page.locator(".slide.cantilever.active").waitFor();
   assert.equal(await page.locator(".slide.active").count(),1);
+  await page.goto("/services");
   await page.locator('[data-group="Review"]').press("Enter");
   assert.equal(await page.locator(".sheet li:visible").count(),3);
   assert.match(await page.locator(".filter-guide").innerText(),/Check existing work/);
@@ -51,7 +57,6 @@ try {
   await page.locator(".sheet a").first().hover();
   await page.waitForFunction(()=>getComputedStyle(document.querySelector(".sheet .hi[pathLength]")).animationName==="trace");
   await page.screenshot({path:".qa/motion/service.png"});
-  await page.goto("/services");
   await scroll(page,".drawing",50);
   await page.locator("[data-note]").last().press("Space");
   assert.match(await page.locator("#note").innerText(),/Slab/);
@@ -61,8 +66,10 @@ try {
   assert.equal(await toggle.innerText(),"Show blueprint");
   assert.equal(await page.locator("#slab .roof").evaluate(el=>getComputedStyle(el).fill),"rgb(245, 237, 222)");
   await page.locator(".drawing").screenshot({path:".qa/motion/model.png"});
-  await page.goto("/");
-  await scroll(page,".cover",1050);
+  // The portfolio has one project near the top, so a short window keeps the reveal below the fold.
+  await page.setViewportSize({width:1440,height:420});
+  await page.goto("/project");
+  await scroll(page,".cover",400);
   await page.waitForFunction(()=>document.querySelector('script[src*="motion.js"]'));
   await page.waitForFunction(()=>document.querySelector(".structure path").style.strokeDasharray);
   await page.locator(".cover img").evaluate(img=>img.decode());
@@ -88,6 +95,7 @@ try {
   console.log("Reveal layouts",after.LayoutCount-before.LayoutCount,"layout ms",(after.LayoutDuration-before.LayoutDuration)*1000,
     "shifts",await page.evaluate(()=>JSON.stringify(window.shifts)));
   await page.screenshot({path:".qa/motion/final.png"});
+  await page.setViewportSize({width:1440,height:900});
   await page.goto("/why-us");
   // The study sits below the client reasons, so its motion loads only on approach.
   await scroll(page,".process",850);
@@ -134,7 +142,8 @@ try {
       assert.equal(await mobile.locator("#cut").isVisible(),false);
       await mobile.locator(".fallback-menu summary").tap();
     }
-    assert.equal(await mobile.locator(".sheet a:visible").count(),10);
+    assert.equal(await mobile.locator(".slides a:visible").count(),10);
+    await mobile.goto("/project");
     await mobile.locator(".cover").scrollIntoViewIfNeeded();
     assert.equal(await loaded(mobile),false);
     assert.equal(await mobile.locator(".elevation").isVisible(),false);

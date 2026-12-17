@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
-{% include "parts/intro.html" with label="Project guides" heading="Journal" lead="Practical notes on preparing a brief, reading drawings and discussing a building proposal." %}
+{% include "parts/intro.html" with scene="court" label="Project guides" heading="Journal" lead="Practical notes on preparing a brief, reading drawings and discussing a building proposal." %}
 {% include 'parts/search.html' %}
-<section class="wrap">{% include "parts/articles.html" %}</section>
+<section class="inner">{% include "parts/articles.html" %}</section>
 {% include 'parts/pagination.html' %}
 {% if studies_preview %}{% include 'demo/collection.html' with entries=studies_preview heading='Field notes' %}{% endif %}
 {% endblock %}

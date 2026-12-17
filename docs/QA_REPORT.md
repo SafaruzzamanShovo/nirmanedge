@@ -303,3 +303,11 @@ Lighthouse 13.8.0, Chrome 159, simulated mobile, one final run per page against 
 | /project/kamal-palace | 97 | 100 | 100 | 100 | 2.6 s | 0 | 0 ms | 511 KiB |
 
 The first project run scored 85 with 4.4 s LCP and 1,107 KiB. Smaller WebP previews reduced transfer. An intermediate homepage run scored 77 with 0.564 CLS due to an initially expanded mobile menu. A native collapsed fallback fixed the shift. The initial homepage transfer was 630 KiB. Check the remaining project image delivery opportunity on real networks. The local reports are .qa/lh-home.html, .qa/lh-services.html and .qa/lh-project.html. Windows blocked the local PowerShell script file, so the same Lighthouse CLI measurements ran directly. No execution policy was changed.
+
+## 2026-12-17 | Cinematic design across the site
+
+Django checks and migration drift passed. 51 unit tests passed with the four browser tests skipped there and run separately. All seven demo tests passed. The four Chrome suites passed: 14 viewports across 23 public pages, public workflows, motion and administration. Axe reported no violations on 12 pages at 1440 and 390 pixels.
+
+The suites caught two defects that were fixed and retested: service links whose accessible name omitted their visible text, and hidden link text that widened the homepage below 901 pixels. The motion suite now checks that the cover sweep ends at the slider's position and that the headline stays dark.
+
+The WhatsApp link was checked for its address and message only. No message was sent. Physical phones, other browsers, screen readers and Lighthouse were not run on this design.

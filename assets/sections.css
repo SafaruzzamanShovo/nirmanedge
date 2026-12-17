@@ -116,7 +116,16 @@ main .mark .frame{fill:#fff}
 .crew ul:not(:hover,:focus-within) li:first-child>div,.crew li:is(:hover,:focus)>div{opacity:1}
 .crew li:focus-visible{outline-offset:-4px;box-shadow:none;outline-color:#0054b4}
 
-/* Advisor, a geotechnical engineer in front of ground layers */
+/* Advisor. The figure rises out of the card. */
+.counsel{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.9fr);gap:4vw;align-items:center;margin-top:70px;padding-inline:4vw;border-radius:26px;background:radial-gradient(60% 130% at 16% 100%,#14508a,transparent),#0c1a34}
+.counsel.plain{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);margin-top:0}
+.counsel img{height:400px;width:auto;max-width:none;margin-top:-70px;align-self:end}
+.counsel>div{padding-block:36px}
+main .counsel p:not(.tag){color:#c9d6e8}
+.counsel ul{display:grid;gap:10px}
+.counsel li{background:#ffffff17;border-radius:14px;padding:13px 18px;font-size:.9375rem}
+
+/* The advisor's own page keeps the ground layers behind the portrait. */
 .sage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:center}
 .bust{position:relative;border-radius:var(--round);background:linear-gradient(#0f3d6b,#0a1426);display:grid;justify-items:center;align-items:end;padding-top:50px;overflow:hidden}
 .bust .strata{position:absolute;inset:0;height:100%}
@@ -306,6 +315,11 @@ footer nav a,footer address a:not(.whatsapp){padding-block:5px}
   .brief .solid{justify-self:start}
 }
 @media(max-width:900px){
+  .counsel{grid-template-columns:auto minmax(0,1fr)}
+  .counsel img{grid-row:1/3}
+  .counsel>div{padding-bottom:0}
+  .counsel ul{grid-column:2;padding-bottom:30px}
+  .counsel.plain ul{grid-column:1/-1}
   .scene .inner,.reel .head,.sage,.model-intro,.opening,.contact{grid-template-columns:100%;gap:1.6rem}
   .intro,.intro.has-lead{grid-template-columns:100%;gap:1rem;align-content:end}
   .intro .outline-drawing{width:90%;opacity:.28}
@@ -328,6 +342,10 @@ footer nav a,footer address a:not(.whatsapp){padding-block:5px}
   footer .sign{grid-column:1/-1}
 }
 @media(max-width:640px){
+  .counsel,.counsel.plain{grid-template-columns:100%;gap:0;margin-top:0;padding:8px 24px 0}
+  .counsel>div{padding-block:20px}
+  .counsel ul{grid-column:auto;padding:0 0 24px;order:1}
+  .counsel img{grid-row:auto;height:300px;justify-self:center;order:2;margin:0}
   .feature,.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:10px}
   .feature>*,.mosaic>*{grid-area:auto!important}
   .feature .cover,.feature-copy{grid-column:1/-1!important}

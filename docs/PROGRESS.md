@@ -147,3 +147,7 @@ The owner compared three complete local homepages and chose the first. It now co
 Md.Nazmul Shakib's uploaded photo now has the same plain background as the other portraits. The cutout is bundled, the record points to it and the original upload is untouched. WhatsApp buttons open the stored company number with an editable consultation message on Contact, Consultation, the closing invitation and the footer.
 
 Remaining: the owner should confirm that the WhatsApp number, which comes from the live site and differs from the three call numbers, is monitored (I05). Larger originals for two team members and the advisor are still welcome.
+
+## 2026-12-17 | Advisor card
+
+At the owner's request the advisor block uses the treatment from the second preview: the cutout rises out of a rounded card beside the credentials. The homepage, About and Team share it. The advisor's own page keeps the ground-layer portrait.

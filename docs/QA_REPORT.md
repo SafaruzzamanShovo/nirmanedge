@@ -1,5 +1,14 @@
 # QA report | 2026-12-17
 
+## Identity redesign and live content | 17 December 2026
+
+- Build, Django check and migration drift check passed. All 50 tests passed, 46 in the standard run and the 4 browser tests separately in Chrome. The seven demo tests passed with DEMO_MODE=True.
+- The first matrix run found the cover headline clipped at 320 and 2560 px, and a hidden heading on Why us. Both were corrected and all 14 widths from 320 to 2560 px passed.
+- The motion test expected the Why us image near the top of the page. It now scrolls to the image first and passed three runs.
+- axe checked 12 pages at 1440 and 390 px. An unlabelled closing section was corrected. Some loads appeared unstyled because the development server refused connections when all pages opened at once. Three at a time, every page reported no violations.
+- New tests cover the import of live content, preservation of administrator edits and unpublished principles and reasons. The local database was backed up before the import. A second import changed no records.
+- Lighthouse was not rerun after this redesign. Physical devices, screen readers and engines other than Chrome remain untested.
+
 ## Pre-release corrections | 17 December 2026
 
 - Minified build, Django check and migration drift check passed. The production settings check reported the same security.W005 and W021.

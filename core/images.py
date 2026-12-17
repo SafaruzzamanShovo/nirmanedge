@@ -8,9 +8,13 @@ class Image:
     height: int
     alt: str
     caption: str
+    # Portraits ship as one file sized for their tile.
+    single: bool = False
 
     @property
     def src(self) -> str:
+        if self.single:
+            return f"images/people/{self.key}.webp"
         return f"images/{self.key}-{self.width}.webp"
 
     @property
@@ -39,4 +43,18 @@ PROPOSAL_IMAGES = (
     Image("p3", 1600, 900, "Roof-level view of the proposal", "Roof level"),
     Image("p4", 1600, 900, "Street view of the proposed entrance", "Street entrance"),
 )
-ASSETS = {item.key: item for item in (*STUDIES, *PROPOSAL_IMAGES)}
+PORTRAITS = tuple(
+    Image(key, *size, f"Portrait of {name}", f"Portrait, {name}", single=True)
+    for key, name, size in (
+        ("nazmul-shakib", "Md.Nazmul Shakib", (480, 600)),
+        ("shariful-badhon", "Shariful Islam Badhon", (480, 600)),
+        ("hossain-ridoy", "Nur Hossain Ridoy", (480, 600)),
+        ("shakib-hossen", "Md. Shakib Hossen", (480, 600)),
+        ("safi-rayhan", "Gazi Md. Safi Rayhan", (480, 600)),
+        ("muzahidur-rashid", "Muzahidur Rashid", (480, 600)),
+        ("tofayel-ahmed", "Md Tofayel Ahmed", (480, 600)),
+        ("shahoriar-kobir", "Md Shahoriar kobir", (480, 600)),
+        ("sharifullah-ahmed", "Sharifullah Ahmed", (269, 409)),
+    )
+)
+ASSETS = {item.key: item for item in (*STUDIES, *PROPOSAL_IMAGES, *PORTRAITS)}

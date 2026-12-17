@@ -5,7 +5,7 @@ from .models import SiteSettings
 
 NAV = (
     ("About", "about"), ("Services", "services"), ("Projects", "projects"),
-    ("Team", "team"), ("Approach", "why"), ("Journal", "blog"),
+    ("Team", "team"), ("Why us", "why"), ("Journal", "blog"),
 )
 
 

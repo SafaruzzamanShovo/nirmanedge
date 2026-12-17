@@ -11,6 +11,9 @@
     <h2 class="display">{{ item.title }}</h2>
     <p>{{ item.location }}</p>
     {% if item.category %}<p class="classification">{{ item.category }}</p>{% endif %}
+    {% if item.gallery|length > 1 %}<div class="views">
+      {% for view in item.gallery|slice:"1:5" %}<a href="{% url 'core:project' item.slug %}" tabindex="-1" aria-hidden="true">{% include "parts/image.html" with image=view preview=True sizes="200px" %}</a>{% endfor %}
+    </div>{% endif %}
     <a class="textlink" href="{% url 'core:project' item.slug %}">View {% if item.status == 'proposed' %}proposal{% else %}project{% endif %} ↗</a>
   </div>
 </article>

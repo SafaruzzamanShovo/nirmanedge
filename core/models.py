@@ -173,3 +173,7 @@ class CoreValue(Content):
 
 class ProcessStep(Content):
     pass
+
+
+class Strength(Content):
+    """A reason clients choose the practice."""

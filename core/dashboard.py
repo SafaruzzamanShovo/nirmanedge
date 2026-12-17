@@ -13,7 +13,7 @@ from projects.models import Project, ProjectCategory, ProjectImage
 from services.models import Service, ServiceImage
 from team.models import Advisor, Department, TeamMember
 
-from .models import Content, CoreValue, HeroSlide, ProcessStep, SiteSettings
+from .models import Content, CoreValue, HeroSlide, ProcessStep, SiteSettings, Strength
 
 SECTIONS = (
     ("Inbox", (
@@ -37,6 +37,7 @@ SECTIONS = (
         (HeroSlide, "Hero slides", "panorama"),
         (CoreValue, "Core values", "interests"),
         (ProcessStep, "Process steps", "format_list_numbered"),
+        (Strength, "Client reasons", "verified"),
     )),
     ("Journal", (
         (Article, "Articles", "article"),

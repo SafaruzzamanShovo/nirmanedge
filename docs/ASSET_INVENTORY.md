@@ -127,3 +127,13 @@ Each project uses one column from a single sheet, ordered from context to detail
 ### Existing image review
 
 Local inspection found one published staff image and seven initials, plus an advisor monogram. No approved replacement portraits were available. Existing court and concrete studies recur in journal and practice pages. The five Kamal Palace views remain exclusive to the proposal and its previews. No broken images appeared in the two-mode browser audit. No new stock or third-party image dependencies were added. See [outstanding assets](CONTENT_REPLACEMENT_GUIDE.md).
+
+## Identity and portraits | 17 December 2026
+
+| Asset | Source and terms |
+| --- | --- |
+| static/mark.svg, templates/parts/mark.html, static/office/wordmark.svg | Redrawn as vectors from the company logo on the live site. Replaces the invented N mark. |
+| static/images/people/*.webp | Portraits published on the live site, cropped to 480 × 600. Backdrops were evened to white. The advisor cutout is 269 × 409. |
+| static/images/cover-*.webp | Colour regrade of the existing AI cantilever study with a smoothed sky |
+| static/fonts | Archivo and Ubuntu Bold, SIL Open Font License and Ubuntu Font Licence. Licence files sit beside them. |
+| static/images/share.jpg | Rendered by tests/share.mjs from the assets above |

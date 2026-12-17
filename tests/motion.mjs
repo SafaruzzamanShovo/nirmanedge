@@ -88,6 +88,8 @@ try {
     "shifts",await page.evaluate(()=>JSON.stringify(window.shifts)));
   await page.screenshot({path:".qa/motion/final.png"});
   await page.goto("/why-us");
+  // The study sits below the client reasons, so its motion loads only on approach.
+  await scroll(page,".process",850);
   await page.waitForFunction(()=>document.querySelector(".study img").style.transform);
   const start = await page.locator(".study img").evaluate(img=>img.style.transform);
   await scroll(page,".process",350);

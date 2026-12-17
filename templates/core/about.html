@@ -10,15 +10,7 @@
     <a class="textlink" href="{% url 'core:team' %}">Meet the team ↗</a>
   </div>
 </section>
-{% if values %}
-<section class="wrap pair">
-  <h2 class="tag">Core values</h2>
-  <div class="prose">{% for item in values %}<h3>{{ item.title }}</h3><p>{{ item.description }}</p>{% endfor %}</div>
-</section>
-{% endif %}
-<section class="wrap pair drafting purpose">
-  <h2 class="tag">Our work</h2>
-  <div><p class="display">{{ site.practice_text }}</p>
-  <a href="{% url 'core:why' %}" class="textlink">How we approach a project ↗</a></div>
-</section>
+{% include "parts/values.html" %}
+{% include "parts/people.html" %}
+{% include "parts/advisor.html" %}
 {% endblock %}

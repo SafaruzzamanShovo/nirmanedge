@@ -17,7 +17,7 @@
   <div class="hero-copy">
     <p class="tag">{{ site.location }}</p>
     <h1>{{ site.headline }}<br><em>{{ site.emphasis }}</em><span class="dot">.</span></h1>
-    <p class="hero-summary">Structural and architectural design, site investigation and construction management.</p>
+    <p class="hero-summary">Infrastructure, engineered with conviction. Structural and architectural design, site investigation and construction management.</p>
     <div class="hero-actions">
       <a href="#expertise" class="solid">Explore services <span aria-hidden="true">↓</span></a>
       <a href="{% url 'core:projects' %}" class="textlink">View projects <span aria-hidden="true">↗</span></a>
@@ -41,18 +41,22 @@
     </nav>
   </div>
   <div>
-    <h2 class="display">{{ site.practice_title }}</h2>
+    <h2 class="display statement">{{ site.practice_title }}</h2>
     <p>{{ site.practice_text }}</p>
     <a class="textlink" href="{% url 'core:about' %}">About the practice ↗</a>
     <a class="textlink" href="{% url 'core:team' %}">Meet our team ↗</a>
   </div>
 </section>
 <section id="expertise" class="wrap split drafting">
-  <div><h2 class="tag">Engineering services</h2>{% include "parts/index.html" %}</div>
+  <div><h2 class="display">Complete engineering solutions</h2>{% include "parts/index.html" %}</div>
   {% include "parts/drawing.html" %}
 </section>
 {% if projects %}{% include "parts/project.html" %}{% endif %}
 {% if studies_preview %}{% include 'demo/collection.html' with entries=studies_preview heading='Selected concepts' %}{% endif %}
+{% include "parts/values.html" %}
+{% include "parts/people.html" %}
+{% include "parts/advisor.html" %}
+{% include "parts/strengths.html" %}
 {% if articles %}
 <section class="wrap journal">
   <div class="section-row"><h2 class="display">Project guides</h2><a class="textlink" href="{% url 'core:blog' %}">All articles ↗</a></div>

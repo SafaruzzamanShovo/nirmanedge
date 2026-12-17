@@ -127,3 +127,16 @@ Kamal Palace is a proposed two-unit residential building in Kuchaitoli, Cumilla 
 These decisions supersede earlier holds only for the specified fields. The owner approved the audited team names and roles, advisor name, proposed Kamal Palace summary and business contact details. The owner also confirmed republication rights for all five project images. The implementation brief names the ten services, including Detailed Engineering Assessment. The original audit wording is retained above for comparison.
 
 Qualifications, registration identifiers, customer identity, biographies, portraits and unsupported performance claims remain excluded. The two blog guides are original editorial content. The structured audit file remains a staging source. Field-level approval is recorded separately from its original record-wide holds.
+
+## Owner publication decisions | 17 December 2026
+
+The owner asked for the information from every section of https://nirmanedge.bd/ on this website. This supersedes the 16 December exclusions for the values, the client reasons, member education, portraits, and the advisor's education, project experience, training, memberships and enlistment numbers. The copy was read from the seven live pages on 17 December 2026. Wording lives in core/content.py and services/content.py, with light grammar corrections.
+
+| Section | Treatment |
+| --- | --- |
+| Welcome, values, services, contact and closing invitation | Live wording, shortened where sentences repeat |
+| Why clients choose NirmanEdge | Live headings. The live descriptions are filler, so each note points to a listed service or person instead. |
+| Team | Education as listed. Shariful Islam Badhon has none on the live site. |
+| Advisor | Shown without Dr. because the same page says Ph.D. scholar. See I03. |
+| Architecture Team | Omitted. The live heading has no people under it. |
+| Kamal Palace client | Withheld. The live page names a private customer. |

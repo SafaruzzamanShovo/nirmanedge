@@ -5,8 +5,10 @@ from django.templatetags.static import static
 from blog.views import public_articles
 from projects.views import public_projects
 from services.models import Service
+from team.models import Advisor
+from team.views import public_team
 
-from .models import CoreValue, HeroSlide, ProcessStep
+from .models import CoreValue, HeroSlide, ProcessStep, Strength
 
 
 def favicon(request: HttpRequest) -> HttpResponse:
@@ -25,12 +27,15 @@ def home(request: HttpRequest) -> HttpResponse:
         "services": Service.objects.published().only("title", "description", "slug", "category"),
         "projects": public_projects()[:1],
         "articles": public_articles()[:2],
+        "values": CoreValue.objects.published(), "strengths": Strength.objects.published(),
+        "members": public_team(), "advisor": Advisor.objects.published().first(),
     })
 
 
 def about(request: HttpRequest) -> HttpResponse:
     return render(request, "core/about.html", {
         "title": "About us", "values": CoreValue.objects.published(),
+        "members": public_team(), "advisor": Advisor.objects.published().first(),
         "image": HeroSlide.objects.published().filter(seed_key="court").first(),
     })
 
@@ -38,5 +43,6 @@ def about(request: HttpRequest) -> HttpResponse:
 def why(request: HttpRequest) -> HttpResponse:
     return render(request, "core/why.html", {
         "title": "Why choose us", "steps": ProcessStep.objects.published(),
+        "strengths": Strength.objects.published(),
         "image": HeroSlide.objects.published().filter(seed_key="concrete").first(),
     })

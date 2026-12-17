@@ -1,17 +1,17 @@
 {% load static %}
 {% if image.asset %}
-{% if preview and not image.image %}
+{% if preview and not image.image and not image.asset.single %}
 <picture>
   <source media="(max-width: 480px)" srcset="{% static image.asset.preview %}">
 {% endif %}
-<img src="{{ image.image_url }}"
-     {% if not image.image %}
+<img {% if image.asset.single and not image.image %}class="portrait" {% endif %}src="{{ image.image_url }}"
+     {% if not image.image %}{% if not image.asset.single %}
      srcset="{% static image.asset.small %} 640w, {% static image.asset.medium %} 1024w, {{ image.image_url }} {{ image.asset.width }}w"
-     sizes="{{ sizes|default:'(max-width: 760px) 100vw, 50vw' }}"
+     sizes="{{ sizes|default:'(max-width: 760px) 100vw, 50vw' }}"{% endif %}
      width="{{ image.asset.width }}" height="{{ image.asset.height }}"
      {% else %}
      width="{{ image.image.width }}" height="{{ image.image.height }}"
      {% endif %}
      decoding="async" alt="{{ image.image_alt }}" {% if priority %}fetchpriority="high" loading="eager"{% else %}loading="lazy" fetchpriority="low"{% endif %}>
-{% if preview and not image.image %}</picture>{% endif %}
+{% if preview and not image.image and not image.asset.single %}</picture>{% endif %}
 {% endif %}

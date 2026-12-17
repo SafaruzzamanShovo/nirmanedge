@@ -4,22 +4,22 @@ The owner selected A's cinematic presentation with C's interactive blueprint on 
 
 ## Reading order
 
-Open with an architectural study, the company identity and a direct route to services. Move from the scope of the practice to the service index and drawing, the proposal and editorial guides. Give each interior page a specific heading and a clear route to the next decision. Keep the proposal status next to its name. The [content inventory](CONTENT_INVENTORY.md) governs publication.
+Open with an architectural study, the company identity and a direct route to services. Continue through the practice statement, service index and drawing, the proposal, the four principles, the people, the advisor, the client reasons and the guides. Give each interior page a specific heading and a clear route to the next decision. Keep the proposal status next to its name. The [content inventory](CONTENT_INVENTORY.md) governs publication.
 
 ## Visual language
 
-Treat each page as a spread with a clear reading order. Set the practice name and compact navigation on a warm paper masthead. Place a precise sans-serif headline against an italic second line. Reserve the dark field for service exploration and contact emphasis. The [review](DESIGN_REVIEW.md) explains how the interior layouts differ.
+Treat each page as a spread with a clear reading order. Colour and geometry come from the company logo: sky blue and near-black ink on white. One typeface carries the site, wider in headings and normal in text. Reserve the dark field for services, the proposal and the principles. Solid blue belongs to the advisor and the closing invitation, never to two adjoining sections. The [review](DESIGN_REVIEW.md) explains how the interior layouts differ.
 
 | Element | Specification |
 | --- | --- |
-| Paper, ink and dark field | #FAF9F6, #14232C and #102637 |
-| Signal and contrast | #FF652B for marks and controls with dark text, #BA4017 on light ground, #AAEBE9 on navy |
-| Type | Local Space Grotesk for display and technical details, Georgia italic for emphasis and Manrope for prose. Retain Bengali system fallbacks and avoid forcing Latin tracking onto Bangla. |
-| Measure | Body 1–1.25 rem. Cover 4–9.25 rem on desktop and 2.65–6 rem on smaller screens. Keep the summary around 36 characters per line. |
+| Paper, ink and dark field | #FFFFFF, #00061E and #071127 |
+| Signal and contrast | #28AAE1 for marks and controls with dark text, #0A6A99 for text on light ground, #8FD6F6 on navy |
+| Type | Local Archivo variable, 112 percent width for headings. Ubuntu Bold appears in the logo only. Retain Bengali system fallbacks and avoid forcing Latin tracking onto Bangla. |
+| Measure | Body 1–1.25 rem. Cover 3.2–6.6 rem on desktop and 1.85–5 rem on smaller screens. Keep the summary around 36 characters per line. |
 | Grid | 5.55vw gutters expanding beyond 1664 px of content, section padding 3.5–8 rem and gaps 1.5–6 rem |
 | Feedback | 180 ms controls, manual 650 ms crossfade after decoding and one 1.52 s proposal reveal |
 
-Build assets/main.css as a single stylesheet. Foundation holds global defaults, cover handles the opening composition and editorial contains the interior layouts. Keep contact and navigation actions recognisable with text and visible focus. Never convey status through colour alone.
+Build assets/main.css as a single stylesheet. Foundation holds global defaults, cover handles the opening composition, editorial contains the interior layouts and brand, loaded last, sets the identity and the content sections. Keep contact and navigation actions recognisable with text and visible focus. Never convey status through colour alone.
 
 ## Cover
 
@@ -35,6 +35,8 @@ The desktop drawing and rendering share a 2:1 artboard. Keep the silhouette regi
 - Keep visible form labels and linked errors. A successful submission redirects to an acknowledgement. A requested consultation date awaits confirmation. Keep personal data out of success messages. Keep phone and email links available independently.
 
 ## Motion
+
+The logo has four pieces and the practice names four principles. Each principle reached while scrolling puts its piece in place. Without script the logo is complete. The practice statement, advisor portrait and closing line use CSS scroll timelines and show their final state where those are unsupported or motion is reduced.
 
 The featured Kamal Palace corner view uses a decorative perspective trace aligned to the 640 × 800 derivative of p5. The lines describe visible edges only. Keep the proposed label. An uploaded replacement or different cover automatically omits this overlay. The separate four-storey services model is illustrative.
 

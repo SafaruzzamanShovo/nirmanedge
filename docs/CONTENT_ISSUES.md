@@ -32,3 +32,12 @@ Confirm preferred languages, service area, business history, publication roles, 
 ## Resolution update | 16 December 2026
 
 The owner approved the proposal summary, its five images, team names and roles, advisor name and business contact information. This narrows I02 through I06. The live-source academic claims, completion status, client disclosure, operating hours and other imagery remain outside this approval. The implementation uses the owner-specified Detailed Engineering Assessment spelling.
+
+## Resolution update | 17 December 2026
+
+The owner's request to carry over every live section closes the publication question in I10 and the education and portrait questions in I04 and I07. These stay open:
+
+- I03: confirm whether the advisor holds a doctorate. The site says Ph.D. scholar until then.
+- I04: supply the Managing Director's education and the architecture roster.
+- I06: confirm each person agrees to portrait use here. Larger originals are needed for Md. Shakib Hossen, Md Shahoriar kobir and the advisor.
+- I02: confirm whether Kamal Palace has two units in total or two per floor.

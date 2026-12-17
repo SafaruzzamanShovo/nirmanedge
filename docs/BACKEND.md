@@ -43,3 +43,7 @@ Notifications are disabled when INQUIRY_NOTIFY_TO is empty. Set that single staf
 ## Routes and query shape
 
 Use q, category and status on /project. Status accepts proposed, ongoing or completed. On /blog use q, category and tag. Taxonomy filters take slugs. Both lists paginate six records per page and preserve filters. The service index filters the full list in the browser. The project list prefetches public gallery rows, and detail adds a filtered service prefetch. Public project search excludes client fields. See [QA](QA_REPORT.md) for query counts and browser checks.
+
+## Live website content
+
+`python manage.py import_site_content` updates a database created before 17 December 2026. It fills blank fields, replaces text still equal to the earlier seed, and leaves administrator edits alone. It is safe to repeat. New databases get the same copy from seed_nirmanedge. Edit the client reasons under Website, Client reasons in the administration.

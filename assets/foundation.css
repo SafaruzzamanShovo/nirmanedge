@@ -1,13 +1,14 @@
-@font-face{font-family:Manrope;src:url(../concepts/manrope-latin-wght-normal.woff2);font-weight:200 800;font-display:swap}
-@font-face{font-family:Space;src:url(../concepts/space-grotesk-latin-wght-normal.woff2);font-weight:300 700;font-display:swap}
+@font-face{font-family:Archivo;src:url(../fonts/archivo-latin-wdth-normal.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Ubuntu;src:url(../fonts/ubuntu-latin-700-normal.woff2);font-weight:700;font-display:swap}
 :root{
-  --night:#102637; --paper:#faf9f6; --ink:#14232c; --aqua:#aaebe9;
-  --rust:#ba4017; --warm:#eeece6; --accent:#ff652b; --ease:cubic-bezier(.22,.7,.25,1);
-  --orange:#ff8946; --line:#17304944; --gutter:max(5.55vw,(100vw - 1664px)/2);
+  --type:Archivo,"Noto Sans Bengali","Nirmala UI",Arial,sans-serif;
+  --night:#071127; --paper:#ffffff; --ink:#00061e; --aqua:#8fd6f6;
+  --rust:#0a6a99; --warm:#eaf4fb; --accent:#28aae1; --ease:cubic-bezier(.22,.7,.25,1);
+  --orange:#28aae1; --line:#00061e26; --gutter:max(5.55vw,(100vw - 1664px)/2);
   --space:clamp(3.5rem,7vw,8rem); --gap:clamp(1.5rem,5vw,6rem);
   scroll-behavior:smooth;
 }
-body{font:500 clamp(1rem,1.22vw,1.25rem)/1.65 Manrope,"Noto Sans Bengali","Nirmala UI",Arial,sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
+body{font:500 clamp(1rem,1.22vw,1.25rem)/1.65 var(--type);color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
 button,summary{cursor:pointer}
 button,a{touch-action:manipulation}
 button{min-height:44px}
@@ -29,10 +30,10 @@ a:hover{text-decoration:underline;text-underline-offset:.26em}
 .outline:focus-visible{outline-style:solid}
 .outline:hover,.solid{background:var(--orange);color:#101e2d;border-color:var(--orange)}
 .solid{display:inline-flex;justify-content:center;font-weight:700;padding:14px 24px;margin-top:24px}
-.solid:hover{background:#ffa571}
+.solid:hover{background:#7dcdf0}
 .dot{color:var(--accent)}
 .tag,.rail small,figcaption,.filters,summary span,.drawing #note{
-  font:500 .82rem/1.45 Space,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase
+  font:500 .82rem/1.45 var(--type);letter-spacing:.1em;text-transform:uppercase
 }
 .tag{display:flex;align-items:center;gap:14px;align-self:start}
 .tag:before{content:"";width:30px;height:2px;background:var(--accent);flex:none}
@@ -41,7 +42,7 @@ a:hover{text-decoration:underline;text-underline-offset:.26em}
 p:not(.tag){max-width:58ch}
 p+p,h1+p,h2+p,h3+p,.display+p{margin-top:1.35rem}
 .textlink{display:inline-flex;align-items:center;min-height:46px;margin:24px 24px 0 0;border-bottom:1px solid}
-.textlink:hover{text-decoration:none;border-color:#c6520d}
+.textlink:hover{text-decoration:none;border-color:#0a6a99}
 .wrap,.feature,.band{padding:var(--space) var(--gutter)}
 .pair,.split,.articles,footer,.gallery{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}
 .pair{grid-template-columns:1fr 2fr}
@@ -54,7 +55,7 @@ p+p,h1+p,h2+p,h3+p,.display+p{margin-top:1.35rem}
 }
 .drafting .tag,.drafting .textlink,.drawing button{color:var(--aqua)}
 .drafting .tag:before{background:currentColor}
-footer{background:#051426;color:white;font-size:1rem;padding:var(--space) var(--gutter) 22px;grid-template-columns:1fr 1fr 1fr}
+footer{background:#00061e;color:white;font-size:1rem;padding:var(--space) var(--gutter) 22px;grid-template-columns:1fr 1fr 1fr}
 footer nav{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}
 footer nav a,footer address a,.end a{display:inline-block;padding-block:10px}
 address{font-style:normal}
@@ -119,10 +120,10 @@ dialog img{width:100%;height:calc(94dvh - 152px);object-fit:contain}
 .roster{padding-block:clamp(36px,5vw,88px)}
 .person{justify-content:start;gap:clamp(16px,3vw,44px)}
 .person+.person{border-top:1px solid var(--line);margin-top:32px;padding-top:32px}
-.person>span,.monogram{display:grid;place-items:center;flex:none;color:var(--aqua);background-color:var(--night);width:clamp(60px,8vw,144px);aspect-ratio:1;font:500 clamp(18px,2.2vw,42px) Space,sans-serif;letter-spacing:-.05em}
+.person>span,.monogram{display:grid;place-items:center;flex:none;color:var(--aqua);background-color:var(--night);width:clamp(60px,8vw,144px);aspect-ratio:1;font:500 clamp(18px,2.2vw,42px) var(--type);letter-spacing:-.05em}
 .person p{margin-top:6px;font-size:1rem}
 .advisor h1{margin-top:26px}
-.monogram{width:85%;justify-self:center;border:1px solid var(--line);font:italic 17vw Georgia,serif}
+.monogram{width:85%;justify-self:center;border:1px solid var(--line);font:600 17vw var(--type)}
 .contact{align-items:start}
 .contact address{font-size:clamp(1.1rem,1.8vw,2rem)}
 .contact address p{max-width:26ch;margin-bottom:44px}
@@ -190,7 +191,7 @@ input,textarea,select{width:100%;border:1px solid #586779;background:white;paddi
 .cover{position:relative}
 .cover picture,.gallery picture,.articles picture{display:block;height:100%}
 .elevation{display:none;visibility:hidden;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
-  color:#8fe9f2;background-color:#081b30ed;clip-path:inset(0)}
+  color:#8fe9f2;background-color:#071127ed;clip-path:inset(0)}
 .study{overflow:clip}
 .service-preview{display:none}
 .process li{position:relative;padding:0 0 2.5rem 2rem}

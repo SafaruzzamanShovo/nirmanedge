@@ -1,0 +1,162 @@
+/* NirmanEdge identity. One typeface in two widths, the logo blue and its ink. */
+:root{--blue:#28aae1;--deep:#00061e}
+body{font-weight:430;letter-spacing:-.003em}
+h1,h2,h3,.display,.solid,.study-nav{font-stretch:112%!important}
+.display,.intro h1,.cinema h1{font-weight:640!important;letter-spacing:-.035em!important}
+.tag,figcaption,.rail small,.filters,.project-meta dt,.office-label,.drawing figcaption,.trace-switch{letter-spacing:0!important;text-transform:none!important;font-family:var(--type);font-weight:560}
+.tag{font-size:1rem;color:#33415c}
+.tag:before{content:none}
+.drafting .tag{color:var(--aqua)}
+.textlink{border-bottom-width:2px;border-color:var(--blue)}
+/* Logo */
+.mark{overflow:visible}
+.mark .sky{fill:var(--blue)}
+.mark .frame{fill:var(--deep)}
+:is(footer,.drafting,.failure) .mark .frame{fill:#fff}
+.brand{font-family:Ubuntu,var(--type);font-weight:700;text-transform:uppercase;color:var(--blue);letter-spacing:.005em;gap:12px;font-size:clamp(21px,1.75vw,28px)}
+.mast .brand span{color:#0b7fb3}
+.brand svg.mark{width:auto;height:2em}
+.brand small{color:var(--deep);letter-spacing:.075em;font-size:.4em;font-weight:700;margin-top:4px}
+:is(footer,.failure) .brand small{color:#fff}
+.mast .outline:hover{background:var(--blue)}
+/* Cover */
+.cinema{background:#dae6f4}
+.hero-copy{max-width:58%}
+.hero-copy .tag{font-size:1.05rem;letter-spacing:0}
+.cinema h1{font-size:clamp(3.2rem,5.5vw,6.6rem);line-height:1;text-wrap:balance}
+.cinema h1 em{font:inherit;font-stretch:inherit;letter-spacing:inherit}
+.hero-copy .hero-summary{max-width:34ch;color:#1d2b45}
+.hero-actions .solid{min-height:60px}
+/* Statement fills with ink as it is read */
+.practice .display{max-width:20ch;font-size:clamp(2.1rem,4.3vw,5rem);line-height:1.06}
+.start-here .tag{font-size:1.35rem;font-weight:640;color:var(--ink)}
+#expertise h2.display{font-size:clamp(2.1rem,3.7vw,4.2rem);max-width:12ch;margin-bottom:1.1em}
+/* Featured project, on the deepest ink so the rendering carries the light */
+.feature{background:var(--deep);color:#fff;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,96px)}
+.feature h2{font:640 clamp(3rem,6.4vw,7.6rem)/.96 var(--type);letter-spacing:-.04em;color:#fff}
+.feature .feature-copy p:not(.tag){color:#c3cfe2}
+.feature .feature-copy .tag{color:var(--aqua)}
+.feature .textlink{color:#fff}
+.views{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:2.5rem}
+.views a,.views picture{display:block}
+.views img{width:100%;aspect-ratio:1;object-fit:cover;height:auto}
+/* Four values, four pieces of the mark */
+.principles{display:grid;grid-template-columns:1fr 1.15fr;gap:var(--gap);align-items:start;background-color:#071127}
+.assembly{position:sticky;top:8vh;display:grid;place-items:center;height:min(84vh,820px)}
+.assembly .mark{height:78%;width:auto;max-width:100%}
+.principles li{padding:clamp(34px,5.4vw,92px) 0;border-top:1px solid var(--line)}
+.principles ul{margin-top:clamp(30px,5vw,80px)}
+.principles h3{font-size:clamp(2rem,3.7vw,4.2rem);font-weight:640;letter-spacing:-.035em;line-height:1.04}
+.principles li p{font-size:clamp(1.1rem,1.45vw,1.5rem);color:#c3d3e8;margin-top:.8rem;max-width:34ch}
+.assembling .mark path{fill:transparent;stroke:#5f86ab;stroke-width:4;stroke-dasharray:14 12}
+.assembling .mark .sky.placed{fill:var(--blue);stroke:var(--blue);stroke-dasharray:none}
+.assembling .mark .frame.placed{fill:#fff;stroke:#fff;stroke-dasharray:none}
+.principles li.current h3{color:var(--blue)}
+/* Portraits: white studio backdrops multiply into one brand tint */
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.1vw,20px);margin-top:clamp(32px,4.6vw,76px)}
+.faces li{position:relative;background:#cfe8f6;display:flex;flex-direction:column;isolation:isolate}
+.faces img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+/* Only the bundled white-backdrop portraits blend. Uploaded photographs stay untouched. */
+:is(.faces,.person) .portrait{mix-blend-mode:multiply}
+.faces li>div{background:#fff;padding:14px 4px 20px;flex:1}
+.faces h3{font-size:clamp(1.02rem,1.2vw,1.3rem);font-weight:640;line-height:1.2;letter-spacing:-.015em}
+.faces p{font-size:.95rem;color:#44516a;margin-top:4px;line-height:1.4}
+.faces li:first-child{grid-area:span 2/span 2}
+.faces li:first-child img{height:100%;min-height:0;flex:1;aspect-ratio:auto;object-position:50% 18%}
+.faces li:first-child>div{flex:none}
+.faces li:first-child h3{font-size:clamp(1.3rem,2vw,2.2rem)}
+.initials{display:grid;place-items:center;aspect-ratio:4/5;font:640 3rem var(--type)}
+.faces .more{background:var(--blue)}
+.faces .more a{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,1.6vw,28px);font-weight:640;font-size:clamp(1.15rem,1.9vw,2.1rem);line-height:1.08;letter-spacing:-.025em;font-stretch:112%;color:var(--deep)}
+.faces .more a:hover{background:var(--deep);color:#fff;text-decoration:none}
+.more span{align-self:flex-end;font:1.5em/1 Arial}
+/* Advisor stands on the logo blue */
+.counsel{background:var(--blue);color:var(--deep);display:grid;grid-template-columns:1fr 1.15fr;gap:var(--gap);padding:clamp(40px,5vw,90px) var(--gutter) 0;align-items:end;overflow:hidden}
+.counsel>img{height:clamp(380px,39vw,620px);width:auto;justify-self:center;max-width:none}
+.counsel>div{padding-bottom:clamp(40px,5vw,90px);align-self:center}
+.counsel>div:only-child{grid-column:1/-1}
+.counsel .tag{color:var(--deep)}
+.counsel .display{margin-top:.2em;font-size:clamp(2.5rem,5.3vw,6.2rem);line-height:.98}
+.counsel p:not(.tag){font-size:clamp(1.1rem,1.4vw,1.5rem);max-width:36ch}
+.counsel ul{margin-top:2rem;max-width:34rem}
+.counsel li{border-top:1px solid #00061e55;padding:.8rem 0;font-weight:600}
+.counsel .textlink{border-color:var(--deep)}
+/* Reasons */
+.strengths .display{max-width:15ch}
+.strengths ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3.5vw,64px);margin-top:clamp(32px,4.6vw,76px)}
+.strengths li{border-top:3px solid var(--deep);padding:1.2rem 0 clamp(2.2rem,4vw,4.4rem)}
+.strengths li:hover{border-color:var(--blue)}
+.strengths li :is(h2,h3){font-size:clamp(1.3rem,1.75vw,1.9rem);font-weight:640;letter-spacing:-.025em;line-height:1.15}
+.strengths li p{color:#44516a;margin-top:.7rem;max-width:34ch}
+.strengths.listed{padding-top:0;border-top:0}
+.strengths.listed ul{margin-top:0}
+.path{border-top:1px solid var(--line);padding-top:var(--space)}
+.path .display{margin-bottom:1em}
+/* Closing band and footer */
+.band{background:var(--blue);border:0;display:flex;align-items:end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+main:has(>.counsel:last-child)+.band{background:#fff}
+main:has(>.counsel:last-child)+.band a.solid{background:var(--blue);color:var(--deep)}
+main:has(>.counsel:last-child)+.band a.solid:hover{background:var(--deep);color:#fff}
+.band .display{max-width:14ch;font-size:clamp(2.5rem,6.2vw,7.4rem);line-height:.98}
+.band a.solid{background:var(--deep);color:#fff;font-size:clamp(1rem,1.3vw,1.3rem);padding:20px 28px;margin:0;gap:24px}
+.band a.solid:hover{background:#fff;color:var(--deep)}
+.band a span{color:inherit}
+footer .sign p{margin-top:1.2rem;max-width:22ch;color:#b8c6dc}
+footer .brand{font-size:clamp(24px,2.3vw,36px)}
+#nav>a,footer a:not(.brand){display:inline-flex;align-items:center;min-height:26px}
+/* Team page */
+.roster h2.display{font-size:clamp(1.7rem,2.7vw,3rem)}
+.roster>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,44px)}
+.person{display:flex;flex-direction:column;align-items:stretch;gap:0;isolation:isolate;background:#cfe8f6}
+.person+.person{border:0;margin:0;padding:0}
+.person>img{width:100%;aspect-ratio:4/5;height:auto;object-position:50% 18%;background:#cfe8f6}
+.person>span{width:100%;aspect-ratio:4/5;height:auto;border:0;background:#cfe8f6;font-size:4rem}
+.person>div{padding:16px 0 12px;background:#fff;flex:1}
+.person h3{font-size:clamp(1.2rem,1.65vw,1.8rem);font-weight:640}
+.person p+p{margin-top:2px;color:#0a6a99;font-size:.98rem}
+.advisor .display{font-size:clamp(2.6rem,5.6vw,6.6rem)!important}
+.advisor>img{height:clamp(360px,40vw,600px);width:auto;justify-self:center;align-self:end}
+.wrap.advisor{background:var(--blue);padding-bottom:0}
+.wrap.advisor>div{padding-bottom:var(--space)}
+.wrap.advisor .tag{color:var(--deep)}
+.credential h2{font-size:clamp(1.6rem,2.6vw,2.9rem)}
+.credential li:before{content:none}
+.credential li{font-weight:560;font-size:1.1rem}
+@media(max-width:900px){
+  .hero-copy{max-width:100%}
+  .cinema h1{font-size:clamp(1.85rem,9.6vw,5rem)}
+  .principles,.counsel{grid-template-columns:100%}
+  .assembly{height:auto;top:0;position:relative}
+  .assembly .mark{height:44vw;max-height:300px;justify-self:start}
+  .counsel>img{grid-row:2;height:min(96vw,460px)}
+  .counsel>div{padding-bottom:0}
+  .strengths ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature{grid-template-columns:100%}
+  footer .sign{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .faces{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faces li:first-child img{aspect-ratio:1;flex:none;height:auto}
+  .strengths ul{grid-template-columns:100%}
+  .strengths li{padding-bottom:1.8rem}
+  .band{align-items:start;flex-direction:column}
+  .roster>div{gap:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .assembling .mark path{transition:fill .5s var(--ease),stroke .5s var(--ease)}
+  .principles h3,.strengths li{transition:color .3s,border-color .3s}
+  .faces img{transition:transform .6s var(--ease)}
+  .faces li{overflow:hidden}
+  .faces li:hover img{transform:scale(1.025)}
+  .person:hover>:is(img,span){box-shadow:0 4px var(--blue)}
+  /* Scroll-linked effects stay in CSS. Browsers without support show the final state. */
+  @supports(animation-timeline:view()){
+    .statement{background:linear-gradient(90deg,var(--ink) 50%,#7c8ba3 50%) 100% 0/200% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:read linear both;animation-timeline:view();animation-range:entry 60% cover 48%}
+    .counsel>img{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+    .band .display{animation:settle-in linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  }
+}
+@keyframes read{to{background-position:0 0}}
+@keyframes rise{from{transform:translateY(90px)}}
+@keyframes settle-in{from{transform:translateX(-3%)}}
+.drawing figcaption,.rail small,figcaption{font-size:.85rem}

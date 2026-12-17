@@ -8,8 +8,8 @@
     <title>{{ title }} · Local preview | NirmanEdge</title>
     <meta name="robots" content="noindex,nofollow">
   {% else %}{% include "parts/metadata.html" %}{% endif %}
-  <link rel="preload" href="{% static 'concepts/manrope-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'concepts/space-grotesk-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/archivo-latin-wdth-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/ubuntu-latin-700-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="{% static 'mark.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'build/main.css' %}">
   <script defer data-motion="{% static 'build/motion.js' %}" src="{% static 'build/main.js' %}"></script>
@@ -32,20 +32,21 @@
 {% block content %}{% endblock %}
 </main>
 {% if request.resolver_match.url_name != 'contact' and not consultation %}
-<div class="band">
-  <p class="tag">Get in touch</p>
-  <a class="display" href="{% url 'core:contact' %}">{{ site.contact_heading }} <span aria-hidden="true">↗</span></a>
-</div>
+<section class="band" aria-label="Start a project">
+  <p class="display">Every remarkable project begins with a vision.</p>
+  <a class="solid" href="{% url 'core:contact' %}">{{ site.contact_heading }} <span aria-hidden="true">↗</span></a>
+</section>
 {% endif %}
 <footer>
-  {% include "parts/brand.html" %}
+  <div class="sign">{% include "parts/brand.html" %}<p>Infrastructure, engineered with conviction.</p></div>
   <nav aria-label="Footer">
     {% for label,key in nav %}<a href="{% url 'core:'|add:key %}">{{ label }}</a>{% endfor %}
     <a href="{% url 'core:consultation' %}">Consultation</a>
     <a href="{% url 'core:contact' %}">Contact</a>
   </nav>
   <address><span class="office-label">Cumilla office</span>{{ site.address }}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
-    {% with phone=site.phones.splitlines.0 %}<a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a>{% endwith %}
+    {% for phone in site.phones.splitlines %}<a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a><br>{% endfor %}
+    {% if site.whatsapp %}<a href="{{ site.whatsapp }}">WhatsApp ↗</a>{% endif %}
   </address>
   <div class="end"><small>© {% now "Y" %} {{ site.title }}</small><a href="#top">Back to top ↑</a></div>
 </footer>

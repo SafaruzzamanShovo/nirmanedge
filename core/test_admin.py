@@ -90,7 +90,7 @@ class OfficeTests(TestCase):
             self.assertEqual(self.client.post(link(allowed, "delete", allowed.objects.first().pk),
                                               {"post": "yes"}).status_code, 403)
         self.login("Project Manager", "Editors")
-        draft = CoreValue.objects.first()
+        draft = CoreValue.objects.create(title="Draft value", slug="draft-value", is_published=False)
         self.action(CoreValue, "publish", draft)
         draft.refresh_from_db()
         self.assertFalse(draft.is_published)

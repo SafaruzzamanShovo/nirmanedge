@@ -125,3 +125,9 @@ Completed the [five-cycle design review](FINAL_DESIGN_REVIEW.md), rendering and 
 Committed the redesign and demo collection as a checkpoint on premium-redesign. The enquiry limit can now use the visitor address recorded by one trusted proxy, off by default. Removed the audit note about the project year from the Kamal Palace metadata without editing the stored record. Uninstalled the unused Alpine, htmx and Lucide packages. Updated the outdated phase statements in AGENTS.md and the project plan. See [QA](QA_REPORT.md).
 
 Confirm with the owner whether the Kamal Palace wording "two-unit residential building" means two units per floor, since the approved renderings show a multi-storey building. Configure and rehearse the production proxy before enabling DJANGO_TRUST_PROXY. No deployment.
+
+## 2026-12-17 | Identity redesign and live website content
+
+Rebuilt the visual identity around the company's real logo, with its blue and ink, one variable typeface and a regraded cover. Added the welcome copy, four principles, team portraits and education, advisor profile and six client reasons from the live website. Client reasons are a new editable model. The administration, favicon and share image follow the same identity.
+
+Existing databases need migrate and then import_site_content. The earlier Manrope, Space Grotesk and cantilever files remain in static but public pages no longer load the fonts. Open questions are in CONTENT_ISSUES.md.

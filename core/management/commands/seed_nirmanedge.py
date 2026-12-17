@@ -5,8 +5,9 @@ from django.utils.text import slugify
 
 from blog.content import ARTICLES
 from blog.models import Article, Category, Tag
-from core.images import STUDIES, Image
-from core.models import Content, CoreValue, HeroSlide, ProcessStep, SiteSettings
+from core.content import ADVISOR as ADVISOR_PROFILE, PEOPLE, SITE, STRENGTHS, VALUES
+from core.images import ASSETS, STUDIES, Image
+from core.models import Content, CoreValue, HeroSlide, ProcessStep, SiteSettings, Strength
 from projects.content import PROJECTS
 from projects.models import Project, ProjectCategory, ProjectImage
 from services.content import SERVICES
@@ -53,22 +54,18 @@ class Command(BaseCommand):
             address="8/3, Cumilla Heart, Pubali Chattar, Kandirpar, Cumilla",
             email="nirmanedge@gmail.com", whatsapp="https://wa.me/8801620602180",
             phones="+88 01402 536 486\n+88 01710 330 386\n+88 01521 301 685",
-            headline="Engineering", emphasis="that endures",
-            practice_title="Engineering and architecture in Cumilla, Bangladesh.",
-            practice_text="NirmanEdge Engineering Consultants brings site investigation, building design and construction management together.",
             description="NirmanEdge Engineering Consultants is an engineering consultancy based in Cumilla, Bangladesh.",
-            about_text="A building begins with a piece of land. Surveying describes its boundaries, soil investigation explores the ground and architectural planning looks at how people will use the space.\n\nOur services also cover structural and MEP design, project review, plan approval assistance and construction management.",
-            why_intro="A single building raises questions across several disciplines. Choose the expertise that fits your next decision.",
             meta_description="Engineering and architectural services in Cumilla, Bangladesh.",
+            **SITE,
         )
         for i, image in enumerate(STUDIES):
             self.insert(
                 HeroSlide, image.key, image.caption, position=i,
                 image_credit="AI architectural study", **asset_fields(image),
             )
-        # Review-only value statements from the original inventory.
-        for i, title in enumerate(("Precision", "Quality", "Reliability", "Safety")):
-            self.insert(CoreValue, slugify(title), title, position=i, is_published=False)
+        for model, items in ((CoreValue, VALUES), (Strength, STRENGTHS)):
+            for i, (title, text) in enumerate(items):
+                self.insert(model, slugify(title), title, description=text, position=i)
         steps = (
             ("Understanding a site", "Land surveying and soil investigation address two different questions. What are the boundaries of the plot, and what lies below it?"),
             ("Connecting design decisions", "A layout affects more than room sizes. Consider how the structure and the mechanical, electrical and plumbing systems fit within the same plan."),
@@ -102,11 +99,16 @@ class Command(BaseCommand):
                     Department, slugify(person.group), person.group, position=i,
                 )
             if groups[person.group]:
+                key = slugify(person.name)
+                portrait, education = PEOPLE[key]
                 self.insert(
-                    TeamMember, slugify(person.name), person.name, role=person.role,
-                    department=groups[person.group], position=i,
+                    TeamMember, key, person.name, role=person.role, description=education,
+                    department=groups[person.group], position=i, **asset_fields(ASSETS[portrait]),
                 )
-        self.insert(Advisor, "advisor", ADVISOR.name, role=ADVISOR.role)
+        self.insert(
+            Advisor, "advisor", ADVISOR.name, role=ADVISOR.role,
+            **ADVISOR_PROFILE, **asset_fields(ASSETS["sharifullah-ahmed"]),
+        )
         category, _ = self.insert(Category, "guides", "Project guides")
         tag, _ = self.insert(Tag, "planning", "Planning")
         if category:

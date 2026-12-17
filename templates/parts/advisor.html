@@ -1,0 +1,12 @@
+{% if advisor %}
+<section class="counsel">
+  {% if advisor.asset %}{% include "parts/image.html" with image=advisor %}{% endif %}
+  <div>
+    <p class="tag">Our honourable advisor</p>
+    <h2 class="display">{{ advisor.title }}</h2>
+    <p>{{ advisor.description }}</p>
+    {% if advisor.experience %}<ul role="list" aria-label="Project experience">{% for line in advisor.experience.splitlines %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+    <a class="textlink" href="{% url 'core:advisor' %}">See full credentials ↗</a>
+  </div>
+</section>
+{% endif %}

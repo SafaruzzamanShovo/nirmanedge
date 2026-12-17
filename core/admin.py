@@ -6,7 +6,7 @@ from django.utils import timezone
 from django.utils.html import format_html
 from unfold.admin import ModelAdmin
 
-from .models import CoreValue, HeroSlide, Illustrated, ProcessStep, SiteSettings
+from .models import CoreValue, HeroSlide, Illustrated, ProcessStep, SiteSettings, Strength
 
 
 class VisibilityFilter(admin.SimpleListFilter):
@@ -40,7 +40,7 @@ class ImagePreview:
         return "—"
 
 
-@admin.register(HeroSlide, CoreValue, ProcessStep)
+@admin.register(HeroSlide, CoreValue, ProcessStep, Strength)
 class EditorialAdmin(ImagePreview, ModelAdmin):
     list_display = ("title", "publication", "position", "publish_at", "updated_at")
     list_filter = (VisibilityFilter,)

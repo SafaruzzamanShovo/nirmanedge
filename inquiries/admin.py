@@ -1,5 +1,8 @@
+from urllib.parse import quote
+
 from django.contrib import admin
 from django.db import transaction
+from django.utils.html import format_html
 from unfold.admin import ModelAdmin
 
 from .models import ConsultationRequest, Inquiry
@@ -19,8 +22,15 @@ class SubmissionAdmin(ModelAdmin):
         return False
 
     def get_readonly_fields(self, request, obj=None):
-        return [field.name for field in self.model._meta.fields
-                if field.name not in ("status", "is_read")]
+        return ["reply", *(field.name for field in self.model._meta.fields
+                           if field.name not in ("status", "is_read"))]
+
+    @admin.display(description="Reply")
+    def reply(self, obj):
+        return format_html(
+            '<a class="ne-reply" href="mailto:{}?subject={}">Reply by email</a>',
+            quote(obj.email), quote("Your message to NirmanEdge"),
+        )
 
     @transaction.atomic
     def set_read(self, request, queryset, value):

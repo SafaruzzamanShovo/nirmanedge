@@ -1,7 +1,7 @@
 {# "listed" is set where the page heading already introduces the reasons. #}
 {% if strengths %}
 <section class="inner reasons{% if listed %} listed{% endif %}">
-  {% if not listed %}<h2 class="display">Why clients choose {{ site.brand|default:"NirmanEdge" }}</h2>{% endif %}
+  {% if not listed %}<h2 class="display">{{ site.strengths_heading }}</h2>{% endif %}
   <div>
     {% for item in strengths %}<article class="glow">{% if listed %}<h2>{{ item.title }}</h2>{% else %}<h3>{{ item.title }}</h3>{% endif %}<p>{{ item.description }}</p></article>{% endfor %}
   </div>

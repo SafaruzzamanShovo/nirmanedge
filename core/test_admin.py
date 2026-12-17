@@ -167,11 +167,13 @@ class OfficeTests(TestCase):
             "images-0-rights_confirmed": "on", "images-0-is_published": "on",
             "images-0-publish_at_0": "2026-01-01", "images-0-publish_at_1": "12:00",
         }
-        self.assertContains(self.client.post(url, data), "supply alternative text")
+        del data["images-0-rights_confirmed"]
+        self.assertContains(self.client.post(url, data), "Confirm image rights")
         self.assertEqual(ProjectImage.objects.count(), 5)
-        data["images-0-image_alt"] = "Sample drawing"
+        data["images-0-rights_confirmed"] = "on"
         self.assertEqual(self.client.post(url, data).status_code, 302)
-        self.assertEqual(self.project.images.get(slug="new-image").position, 2)
+        added = self.project.images.get(slug="new-image")
+        self.assertEqual((added.position, added.image_alt), (2, "New image"))
         self.assertTrue(self.project.services.filter(pk=hidden.pk).exists())
 
     def test_filters_search_and_pagination(self):

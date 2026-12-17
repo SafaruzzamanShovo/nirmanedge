@@ -34,8 +34,8 @@
 {% if request.resolver_match.url_name != 'contact' and not consultation %}
 <section class="band" aria-label="Start a project">
   {% include "parts/outline.html" %}
-  <div><p class="display">Every remarkable project begins with a vision.</p>
-  <p>Tell us about the site, the building you have in mind or the drawings you already have.</p>
+  <div><p class="display">{{ site.closing_heading }}</p>
+  <p>{{ site.closing_text }}</p>
   <a class="solid" href="{% url 'core:contact' %}">Start a project <span aria-hidden="true">↗</span></a>
   {% include "parts/whatsapp.html" %}</div>
 </section>

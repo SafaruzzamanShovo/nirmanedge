@@ -311,3 +311,15 @@ Django checks and migration drift passed. 51 unit tests passed with the four bro
 The suites caught two defects that were fixed and retested: service links whose accessible name omitted their visible text, and hidden link text that widened the homepage below 901 pixels. The motion suite now checks that the cover sweep ends at the slider's position and that the headline stays dark.
 
 The WhatsApp link was checked for its address and message only. No message was sent. Physical phones, other browsers, screen readers and Lighthouse were not run on this design.
+
+## 2026-12-17 | Easier editing and Vercel preparation
+
+62 unit tests passed with the four browser tests skipped there and run separately. All seven demo tests passed. The suite before the final sign-in test, 61 tests, also passed on a temporary local PostgreSQL server. That run first failed because a demo test closed a file response by hand and dropped its connection, which SQLite hides. The test was corrected.
+
+A rehearsal with config.vercel and that PostgreSQL server ran setup_site twice, collected static files and answered public pages, sign-in and the dashboard. Plain HTTP redirected and an unknown host was refused. Cloudinary storage loaded with placeholder credentials and built addresses only. The deployment check reported the two accepted HSTS notices.
+
+In Chrome, three 9.7 MB photos were reduced to 1.9 MB in total and added to a project in one save. Axe found no violations on nine admin screens at 1280 and 390 pixels apart from small sort icons, which were then enlarged.
+
+Nothing was deployed. A real Vercel build, Neon, Cloudinary uploads, outgoing email and physical phones remain unverified.
+
+The four Chrome suites passed: viewports, public workflows, motion and administration. With five suites running together the public one once timed out on a screenshot, and it passed when rerun with one other. The administration suite now opens a folded photo row with the keyboard and adds a row.

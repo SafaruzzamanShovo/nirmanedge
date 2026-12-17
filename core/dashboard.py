@@ -17,26 +17,26 @@ from .models import Content, CoreValue, HeroSlide, ProcessStep, SiteSettings, St
 
 SECTIONS = (
     ("Inbox", (
-        (Inquiry, "Inquiries", "inbox"),
+        (Inquiry, "Messages", "inbox"),
         (ConsultationRequest, "Consultations", "event"),
     )),
     ("Portfolio", (
         (Project, "Projects", "apartment"),
-        (ProjectImage, "Gallery images", "photo_library"),
-        (ProjectCategory, "Project categories", "category"),
+        (ProjectImage, "Project photos", "photo_library"),
+        (ProjectCategory, "Building types", "category"),
     )),
     ("Practice", (
         (Service, "Services", "architecture"),
-        (ServiceImage, "Service images", "image"),
+        (ServiceImage, "Service photos", "image"),
         (TeamMember, "Team members", "groups"),
         (Department, "Departments", "account_tree"),
         (Advisor, "Advisors", "person"),
     )),
     ("Website", (
-        (SiteSettings, "Site settings", "tune"),
-        (HeroSlide, "Hero slides", "panorama"),
-        (CoreValue, "Core values", "interests"),
-        (ProcessStep, "Process steps", "format_list_numbered"),
+        (SiteSettings, "Contact details and texts", "tune"),
+        (HeroSlide, "Homepage pictures", "panorama"),
+        (CoreValue, "Principles", "interests"),
+        (ProcessStep, "How a project takes shape", "format_list_numbered"),
         (Strength, "Client reasons", "verified"),
     )),
     ("Journal", (
@@ -56,6 +56,12 @@ def link(model, action="changelist", pk=None) -> str:
     return reverse(f"admin:{name}_{action}", args=[pk] if pk else None)
 
 
+def site_link() -> str:
+    """There is one settings record, so skip the list and open it."""
+    pk = SiteSettings.objects.values_list("pk", flat=True).first()
+    return link(SiteSettings, "change", pk) if pk else link(SiteSettings)
+
+
 def visible(request: HttpRequest, model) -> bool:
     return admin.site.is_registered(model) and admin.site.get_model_admin(
         model
@@ -69,7 +75,7 @@ def navigation(request: HttpRequest) -> list:
     }]}]
     for section, entries in SECTIONS:
         items = [
-            {"title": title, "icon": icon, "link": link(model)}
+            {"title": title, "icon": icon, "link": site_link() if model is SiteSettings else link(model)}
             for model, title, icon in entries if visible(request, model)
         ]
         if items:
@@ -122,11 +128,13 @@ def overview(request: HttpRequest, context: dict) -> dict:
             })
 
     quick = []
-    for model, label in ((Project, "New project"), (Article, "New article"),
-                         (Service, "New service"), (TeamMember, "Add team member")):
+    for model, label in ((Project, "Add a project"), (TeamMember, "Add a team member"),
+                         (Article, "Write an article"), (Service, "Add a service")):
         if admin.site.get_model_admin(model).has_add_permission(request):
             quick.append((label, link(model, "add"), "add"))
-    for model, label in ((Inquiry, "View inquiries"), (ConsultationRequest, "Consultations")):
+    if admin.site.get_model_admin(SiteSettings).has_publish_permission(request):
+        quick.append(("Change phone, address or homepage text", site_link(), "edit"))
+    for model, label in ((Inquiry, "Read messages"), (ConsultationRequest, "Consultations")):
         if visible(request, model):
             quick.append((label, link(model), "arrow_forward"))
 

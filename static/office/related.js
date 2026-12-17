@@ -34,3 +34,46 @@ window.addEventListener("load", () => {
     });
   }
 });
+
+// The order boxes in a list have no label of their own.
+window.addEventListener("load", () => {
+  for (const input of document.querySelectorAll('#result_list input[name$="-position"]')) {
+    const name = input.closest("tr")?.querySelector(".field-title, th")?.textContent.trim();
+    input.setAttribute("aria-label", "Order for " + (name || "this item"));
+  }
+});
+
+// Unfold opens a folded photo row by mouse only. Make its title a button, with a small picture.
+window.addEventListener("load", () => {
+  const prepare = row => {
+    const title = row.querySelector("h3.cursor-pointer strong");
+    const body = row.querySelector('[x-show="openRow"]');
+    if (!title || !body || title.hasAttribute("role")) return null;
+    title.setAttribute("role", "button");
+    title.tabIndex = 0;
+    title.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      title.click();
+    });
+    const sync = () => title.setAttribute("aria-expanded", String(body.style.display !== "none"));
+    new MutationObserver(sync).observe(body, {attributes:true, attributeFilter:["style"]});
+    sync();
+    const picture = body.querySelector(".ne-thumb");
+    if (picture) {
+      const small = picture.cloneNode();
+      small.className = "ne-row-thumb";
+      small.alt = "";
+      title.prepend(small);
+    }
+    return title;
+  };
+  document.querySelectorAll("[data-inline-type] .form-group:not(.empty-form)").forEach(prepare);
+  document.addEventListener("formset:added", event => {
+    const row = event.target;
+    const title = prepare(row) || row.querySelector?.("h3 strong");
+    setTimeout(() => {
+      if (title?.getAttribute("aria-expanded") === "false") title.click();
+    });
+  });
+});

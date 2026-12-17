@@ -69,7 +69,8 @@ class PreviewTests(TestCase):
         path = f"/demo/art/{image.pk}/full/"
         response = self.client.get(path)
         self.assertEqual(response.status_code, 200)
-        response.close()
+        # Reading to the end closes the file. Calling close() would also drop the test connection.
+        self.assertTrue(b"".join(response.streaming_content))
         item.is_published = False
         item.save()
         self.assertEqual(self.client.get(path).status_code, 404)

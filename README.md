@@ -42,3 +42,4 @@ Start with [AGENTS.md](AGENTS.md) and [progress](docs/PROGRESS.md). The ten [rep
 | How pages should behave | [Design system](docs/DESIGN_SYSTEM.md) |
 | How requests and data flow | [Architecture](docs/ARCHITECTURE.md) |
 | How to prepare a release | [Deployment](docs/DEPLOYMENT.md) |
+| How to host it on Vercel | [Vercel steps](docs/VERCEL.md) |

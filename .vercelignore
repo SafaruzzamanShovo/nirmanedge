@@ -1,0 +1,17 @@
+# Not needed to run the website. The built CSS and JavaScript are in static/build.
+.agents
+.qa
+.vscode
+.venv*
+.env*
+/assets
+/brand-assets
+/docs
+/tests
+node_modules
+/package.json
+/package-lock.json
+/media
+/staticfiles
+*.sqlite3*
+*.log

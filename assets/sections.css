@@ -120,6 +120,7 @@ main .mark .frame{fill:#fff}
 .counsel{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.9fr);gap:4vw;align-items:center;margin-top:70px;padding-inline:4vw;border-radius:26px;background:radial-gradient(60% 130% at 16% 100%,#14508a,transparent),#0c1a34}
 .counsel.plain{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);margin-top:0}
 .counsel img{height:400px;width:auto;max-width:none;margin-top:-70px;align-self:end}
+.counsel img:not(.portrait){height:320px;margin:32px 0;border-radius:var(--round)}
 .counsel>div{padding-block:36px}
 main .counsel p:not(.tag){color:#c9d6e8}
 .counsel ul{display:grid;gap:10px}

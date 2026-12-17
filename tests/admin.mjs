@@ -64,7 +64,14 @@ try {
   assert.equal(await page.locator(".ne-thumb").count(),5);
   await page.evaluate(()=>document.querySelectorAll(".ne-thumb").forEach(img=>img.loading="eager"));
   await page.waitForFunction(()=>[...document.querySelectorAll(".ne-thumb")].every(img=>img.naturalWidth));
+  const photo = page.locator('#images-group strong[role="button"]');
+  assert.equal(await photo.count(),5);
+  assert.equal(await photo.first().getAttribute("aria-expanded"),"false");
+  await photo.first().press("Enter");
   await page.locator("#id_images-0-position").fill("17");
+  assert.equal(await photo.first().getAttribute("aria-expanded"),"true");
+  await page.locator("#images-group .add-row a, #images-group a.add-row").first().click();
+  await page.locator("#id_images-5-title").waitFor();
   await page.locator('button[name="_save"],input[name="_save"]').first().click();
   await page.waitForURL("**/admin/projects/project/");
   await page.getByRole("link",{name:/Kamal Palace/}).first().click();

@@ -44,3 +44,13 @@
 .ne-actions a{flex:1 0 43%;padding:0 7px;font-size:12px}
 .ne-panels h2,.ne-row{padding:14px}
 }
+.ne-photo-note{margin-top:8px;font-weight:600;color:#0a6a99}
+.dark .ne-photo-note{color:#7dcdf0}
+.ne-reply{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:6px;background:#0a6a99;color:#fff;font-weight:600}
+#searchbar-submit{min-width:24px;min-height:24px}
+#result_list input[name$="-position"]{width:72px;min-width:0}
+textarea{field-sizing:content;min-height:0;height:auto}
+#result_list thead a{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}
+.ne-row-thumb{display:inline-block;vertical-align:middle;width:56px;height:40px;object-fit:cover;border-radius:4px;margin-right:12px;pointer-events:none}
+h3 strong[role=button]{cursor:pointer}
+h3 strong[role=button]:focus-visible{outline:3px solid #0a6a99;outline-offset:2px}

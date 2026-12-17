@@ -3,7 +3,7 @@
 <section id="expertise" class="stage" data-stage>
   <div class="pin">
     <div class="names">
-      <h2 class="display">Complete engineering solutions</h2>
+      <h2 class="display">{{ site.services_heading }}</h2>
       <ol role="list">{% for s in services %}<li><button type="button">{{ s.title }}</button></li>{% endfor %}</ol>
       <a class="pill" href="{% url 'core:services' %}">All services ↗</a>
     </div>

@@ -1,11 +1,13 @@
 from pathlib import Path
 from uuid import uuid4
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 from django.db import models
 from django.templatetags.static import static
 from django.utils import timezone
+from django.utils.text import slugify
 from PIL import Image
 
 from .images import ASSETS
@@ -18,6 +20,8 @@ def upload_path(instance, filename: str) -> str:
 def validate_image(value) -> None:
     if getattr(value, "_committed", False):
         return
+    if not settings.UPLOADS_READY:
+        raise ValidationError("Photo storage is not connected yet. Add CLOUDINARY_URL to the host.")
     if value.size > 8 * 1024 * 1024:
         raise ValidationError("Images must be at most 8 MB.")
     formats = {".jpg": "JPEG", ".jpeg": "JPEG", ".png": "PNG", ".webp": "WEBP"}
@@ -73,16 +77,32 @@ class Content(Record):
         ordering = ("position", "pk")
         indexes = [models.Index(fields=["is_published", "publish_at"])]
 
-
     def __str__(self):
         return self.title
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = self.free_slug()
+        return super().save(*args, **kwargs)
+
+    def free_slug(self) -> str:
+        """A web name from the title. Bangla titles have no Latin letters, so use a short code."""
+        base = slugify(self.title)[:160] or uuid4().hex[:10]
+        slug, number = base, 2
+        while type(self).objects.filter(slug=slug).exclude(pk=self.pk).exists():
+            slug, number = f"{base}-{number}", number + 1
+        return slug
 
 
 class Illustrated(Content):
     image = models.ImageField(
         upload_to=upload_path, validators=[validate_image], blank=True,
+        width_field="image_width", height_field="image_height",
         help_text="Only upload cleared, public derivatives without private metadata.",
     )
+    # Stored once at upload. Reading them from remote storage would download the photo.
+    image_width = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    image_height = models.PositiveIntegerField(null=True, blank=True, editable=False)
     bundled_image = models.CharField(
         max_length=30, choices=[(key, img.caption) for key, img in ASSETS.items()],
         blank=True, help_text="Used when no file is uploaded.",
@@ -119,7 +139,10 @@ class Illustrated(Content):
     def image_url(self) -> str:
         if not self.asset:
             return ""
-        return self.image.url if self.image else static(self.asset.src)
+        if not self.image:
+            return static(self.asset.src)
+        # Cloudinary can send a smaller modern format from the same upload.
+        return self.image.url.replace("/image/upload/", "/image/upload/f_auto,q_auto,c_limit,w_1800/", 1)
 
 
 class SiteSettings(Content):
@@ -145,6 +168,20 @@ class SiteSettings(Content):
     )
     contact_heading = models.CharField(max_length=100, default="Discuss a project")
     why_intro = models.TextField(blank=True)
+    hero_text = models.TextField(
+        default="Infrastructure, engineered with conviction. Structural and architectural design, "
+                "site investigation and construction management.",
+    )
+    services_heading = models.CharField(max_length=120, default="Complete engineering solutions")
+    values_heading = models.CharField(max_length=120, default="Core principles that guide us")
+    team_heading = models.CharField(max_length=120, default="The people behind the drawings")
+    strengths_heading = models.CharField(max_length=120, default="Why clients choose NirmanEdge")
+    closing_heading = models.CharField(
+        max_length=160, default="Every remarkable project begins with a vision.",
+    )
+    closing_text = models.TextField(
+        default="Tell us about the site, the building you have in mind or the drawings you already have.",
+    )
 
     class Meta(Content.Meta):
         verbose_name_plural = "site settings"

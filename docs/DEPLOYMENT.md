@@ -1,6 +1,6 @@
 # Release and recovery plan
 
-Production settings exist for isolated validation. No deployment target is configured. Keep the existing website and DNS untouched. Use local isolation or already authorized infrastructure with no new charges.
+Production settings exist for isolated validation. [Vercel](VERCEL.md) is prepared as a target and nothing has been deployed. Keep the existing website and DNS untouched. Use local isolation or already authorized infrastructure with no new charges.
 
 ## Prepare
 

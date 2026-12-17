@@ -151,3 +151,11 @@ Remaining: the owner should confirm that the WhatsApp number, which comes from t
 ## 2026-12-17 | Advisor card
 
 At the owner's request the advisor block uses the treatment from the second preview: the cutout rises out of a rounded card beside the credentials. The homepage, About and Team share it. The advisor's own page keeps the ground-layer portrait.
+
+## 2026-12-17 | Easier editing and Vercel preparation
+
+The administration uses plain labels from core/wording.py, hides fields that a record does not need and groups the rest. Addresses, image descriptions and order numbers fill themselves in. Project photos can be added several at once, and browser code shrinks photos before upload. Seven homepage and closing texts moved from templates to the settings record with their existing wording as defaults. Image dimensions and the plain-portrait check are stored at upload, so pages do not fetch remote files. Signing in without a next address now opens the dashboard instead of a missing page.
+
+Added config/vercel.py, setup_site, vercel.json and VERCEL.md. The built CSS and JavaScript are now committed because the host has no Node.js step.
+
+Remaining for the owner: create the accounts, push and deploy. Vercel's free plan excludes commercial sites, so the hosting plan needs a decision before the real domain moves.

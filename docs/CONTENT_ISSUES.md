@@ -40,4 +40,11 @@ The owner's request to carry over every live section closes the publication ques
 - I03: confirm whether the advisor holds a doctorate. The site says Ph.D. scholar until then.
 - I04: supply the Managing Director's education and the architecture roster.
 - I06: confirm each person agrees to portrait use here. Larger originals are needed for Md. Shakib Hossen, Md Shahoriar kobir and the advisor.
-- I02: confirm whether Kamal Palace has two units in total or two per floor.
+- I02: resolved, see below.
+
+## Owner answers | 17 December 2026
+
+- I02: Kamal Palace has two units on each floor. Public wording corrected.
+- I03: the advisor does not hold the doctorate yet. Keep Ph.D. scholar and omit Dr.
+- I06: the owner approved the team and advisor portraits, qualifications and registration numbers for this website. The small originals of Md. Shakib Hossen, Md Shahoriar kobir and the advisor stay as stand-ins until larger photographs arrive. Never put another or generated face beside a real name.
+- I04 remains open for the Managing Director's education and the architecture roster.

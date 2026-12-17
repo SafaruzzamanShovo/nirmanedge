@@ -97,7 +97,7 @@ Architecture has a heading but no listed profiles. This does not establish wheth
 
 **Proposed caption**
 
-Kamal Palace is a proposed two-unit residential building in Kuchaitoli, Cumilla Sadar. The project page lists 2026.
+Kamal Palace is a proposed residential building with two units on each floor in Kuchaitoli, Cumilla Sadar. The owner confirmed two units per floor on 17 December 2026. The project page lists 2026.
 
 ## Contact
 

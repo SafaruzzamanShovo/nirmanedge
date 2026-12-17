@@ -6,6 +6,8 @@ from django.urls import reverse
 
 from core.content import ADVISOR, PREVIOUS_SITE, SITE, STRENGTHS, VALUES
 from core.models import CoreValue, SiteSettings, Strength
+from projects.content import PREVIOUS_SUMMARIES as PREVIOUS_PROJECTS
+from projects.models import Project
 from services.content import PREVIOUS_SUMMARIES
 from services.models import Service
 from team.models import Advisor, TeamMember
@@ -35,6 +37,7 @@ class SiteContentTests(TestCase):
             description="", bundled_image="", image_alt="", rights_confirmed=False)
         CoreValue.objects.filter(seed_key="quality").update(description="", is_published=False)
         Strength.objects.filter(seed_key="experienced-team").delete()
+        Project.objects.update(description=PREVIOUS_PROJECTS["kamal-palace"])
         Advisor.objects.update(education="Edited education")
 
         run_import()
@@ -44,6 +47,7 @@ class SiteContentTests(TestCase):
         service.refresh_from_db()
         self.assertNotEqual(service.description, PREVIOUS_SUMMARIES[service.seed_key])
         self.assertEqual(Service.objects.get(seed_key="mep-design").description, "Edited scope")
+        self.assertIn("two units on each floor", Project.objects.get().description)
         person = TeamMember.objects.get(seed_key="nur-hossain-ridoy")
         self.assertIn("MIST", person.description)
         self.assertTrue(person.asset)

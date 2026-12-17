@@ -4,6 +4,8 @@ from django.db import transaction
 
 from core.content import ADVISOR, PEOPLE, PREVIOUS_SITE, SITE, STRENGTHS, VALUES
 from core.models import CoreValue, SiteSettings, Strength
+from projects.content import PREVIOUS_SUMMARIES as PREVIOUS_PROJECTS, PROJECTS
+from projects.models import Project
 from services.content import PREVIOUS_SUMMARIES, SERVICES
 from services.models import Service
 from team.models import Advisor, TeamMember
@@ -57,6 +59,10 @@ class Command(BaseCommand):
             if service := Service.objects.filter(seed_key=item.slug).first():
                 self.fill(service, {"description": item.summary},
                           {"description": PREVIOUS_SUMMARIES[item.slug]})
+        for item in PROJECTS:
+            if project := Project.objects.filter(seed_key=item.slug).first():
+                self.fill(project, {"description": item.summary},
+                          {"description": PREVIOUS_PROJECTS[item.slug]})
         for key, (portrait, education) in PEOPLE.items():
             if person := TeamMember.objects.filter(seed_key=key).first():
                 self.fill(person, {"description": education})
